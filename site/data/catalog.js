@@ -1,5 +1,5 @@
 window.ATLAS_DATA = {
-  "updated": "2026-11-23",
+  "updated": "2026-11-30",
   "repoUrl": "https://github.com/Somebo1/Awesome-Panoramic-Depth-SLAM",
   "title": "Panoramic Depth Atlas",
   "description": "Panoramic, fisheye and wide-FOV depth estimation and SLAM literature.",
@@ -14,7 +14,7 @@ window.ATLAS_DATA = {
       "year": 2026,
       "firstYear": 2026,
       "yearConvention": "Formal publication year when identified; otherwise preprint/software year. Check venue/version notes.",
-      "venue": "arXiv preprint 2610.36150v1; submitted 2026-10-26",
+      "venue": "arXiv2610.36150v2; submitted2026-10-26, revised2026-11-20",
       "authors": [
         "Jingong Chen",
         "Qingwen Zhang",
@@ -33,7 +33,7 @@ window.ATLAS_DATA = {
         "University of Cambridge",
         "Karlsruhe Institute of Technology"
       ],
-      "summary": "以已知逐像素射线条件化角度位置编码与立体角损失，直接融合完整 ERP、鱼眼和针孔多视图，预测径向距离、点图和相对位姿；尺度仍不确定，需要相机标定。",
+      "summary": "以已知逐像素射线角坐标同时条件化旋转和绝对位置编码，并采用立体角损失，直接融合完整 ERP、鱼眼和针孔多视图，预测径向距离、点图和相对位姿；尺度仍不确定，需要相机标定。",
       "cameras": [
         "panoramic",
         "fisheye",
@@ -77,7 +77,7 @@ window.ATLAS_DATA = {
       },
       "codeStatus": "released",
       "codeUrl": "https://github.com/Jingong-Chen/Any3R",
-      "paperUrl": "https://arxiv.org/abs/2610.36150v1",
+      "paperUrl": "https://arxiv.org/abs/2610.36150v2",
       "projectUrl": "https://jingong-chen.github.io/Any3R/",
       "weightsUrl": "https://huggingface.co/Jingong/Any3R",
       "license": {
@@ -85,14 +85,16 @@ window.ATLAS_DATA = {
         "weights": "FAIR Noncommercial Research License, inherited from VGGT-Omega; not MIT."
       },
       "evidence": [
-        "https://arxiv.org/abs/2610.36150v1",
-        "https://arxiv.org/html/2610.36150v1",
+        "https://arxiv.org/abs/2610.36150v2",
+        "https://arxiv.org/html/2610.36150v2",
         "https://jingong-chen.github.io/Any3R/",
         "https://github.com/Jingong-Chen/Any3R",
         "https://github.com/Jingong-Chen/Any3R/blob/main/any3r/model.py",
         "https://github.com/Jingong-Chen/Any3R/blob/main/docs/cameras.md",
         "https://github.com/Jingong-Chen/Any3R/blob/main/THIRD_PARTY_NOTICES.md",
-        "https://huggingface.co/Jingong/Any3R"
+        "https://huggingface.co/Jingong/Any3R",
+        "https://github.com/Jingong-Chen/Any3R/blob/922435d87e13d635542fcf04c6827dbed272bd2f/README.md",
+        "https://arxiv.org/abs/2610.36150v1"
       ],
       "notes": [
         "Submitted 2026-10-26; official repository dates inference, weights, demo and evaluation release to 2026-10-31. Actual model, camera and export source files and an ungated model.safetensors listing were verified; weights were not downloaded.",
@@ -102,6 +104,7 @@ window.ATLAS_DATA = {
         "A view set can mix lenses without a calibrated physical stereo baseline. This does not establish a multi-camera rig mode or continuous SLAM, temporal tracking or loop closure.",
         "The full model is restricted to noncommercial research by the VGGT-Omega-derived components and weights even though the top-level LICENSE is MIT.",
         "No direct comparison with DAP was established in the reviewed primary sources. No local model inference or hardware performance validation was performed.",
+        "Overlap backfill: November20 v2 uses angular ray coordinates in both rotary and absolute positional encodings. November23/27 README removes the Any3R* variant and clarifies Acc after Sim(3)+ICP, pose AUC15/30 from max(rotation error,translation-direction error), and FIORD200-degree lens. No new checkpoint/camera mode or metric-scale guarantee; Figure3 stays pinned to v1.",
         "inference_code_weights_demo_and_evaluation_released_2026-10-31; no local inference"
       ],
       "tags": [
@@ -121,7 +124,7 @@ window.ATLAS_DATA = {
       "imu": false,
       "loopClosure": false,
       "nativePanoramic": true,
-      "sourceChecked": "2026-11-02",
+      "sourceChecked": "2026-11-30",
       "publiclyVerified": true,
       "verificationLevel": "L2_original_paper_and_released_source_model_listing_no_local_inference",
       "codeEntry": "any3r/model.py::Any3R.infer; any3r/io.py::prepare_views; demo.py; eval/evaluate.py",
@@ -7133,7 +7136,7 @@ window.ATLAS_DATA = {
       "year": 2026,
       "firstYear": 2026,
       "yearConvention": "Formal publication year when identified; otherwise preprint/software year. Check venue/version notes.",
-      "venue": "arXiv2611.22235v1, submitted2026-11-17; project marked under review",
+      "venue": "arXiv2611.22235v2; submitted2026-11-17, revised2026-11-22; project under review",
       "authors": [
         "Qi Shao",
         "Zhihao Cao",
@@ -7144,8 +7147,8 @@ window.ATLAS_DATA = {
         "Long Hu",
         "Xianzhi Li",
         "Hong Liang",
-        "Baoru Huang",
-        "Liang Li"
+        "Liang Li",
+        "Baoru Huang"
       ],
       "institutions": [
         "Harbin Engineering University",
@@ -7203,7 +7206,7 @@ window.ATLAS_DATA = {
       },
       "codeStatus": "none",
       "codeUrl": "",
-      "paperUrl": "https://arxiv.org/abs/2611.22235v1",
+      "paperUrl": "https://arxiv.org/abs/2611.22235v2",
       "projectUrl": "https://cosphere-slam.github.io/",
       "weightsUrl": "",
       "license": {
@@ -7211,10 +7214,12 @@ window.ATLAS_DATA = {
         "weights": "No verified released checkpoint or checkpoint terms found."
       },
       "evidence": [
-        "https://arxiv.org/abs/2611.22235v1",
-        "https://arxiv.org/html/2611.22235v1",
+        "https://arxiv.org/abs/2611.22235v2",
+        "https://arxiv.org/html/2611.22235v2",
         "https://cosphere-slam.github.io/",
-        "https://github.com/cosphere-slam/cosphere-slam.github.io"
+        "https://github.com/cosphere-slam/cosphere-slam.github.io",
+        "https://arxiv.org/abs/2611.22235v1",
+        "https://arxiv.org/html/2611.22235v1"
       ],
       "notes": [
         "Full-ERP support is explicit. Co-centered cubemap faces are an internal projection, not extra physical stereo. The multi-camera attribute here refers to independent real agent streams, not those virtual faces.",
@@ -7223,7 +7228,8 @@ window.ATLAS_DATA = {
         "Holo360D is split into200 virtual agent trajectories over50 source videos, with5 development and45 test scenes. The360Loc experiment uses18 independent day/night trajectories; neither derived protocol is a newly released raw dataset or independently measured truth.",
         "A100 global map refinement is offline. Per-agent1Hz tracking, local mapping steps and server optimization must not be conflated with one end-to-end real-time rate.",
         "Official project provides an interactive map demo and explicitly promises code/benchmark tools in the future. Its webpage source/assets are not an estimator implementation; no verified full code or weights download was found.",
-        "No verified official estimator code or weights found as checked2026-11-23."
+        "Overlap backfill: November22 v2 changes final author order to Liang Li then Baoru Huang and adds corresponding-author metadata. Full-text diff shows no algorithm/evaluation change. Code remains coming soon; Figure2 remains pinned to v1.",
+        "No verified estimator/weights as checked2026-11-30; v2 revises author metadata."
       ],
       "tags": [
         "ERP",
@@ -7240,7 +7246,7 @@ window.ATLAS_DATA = {
       "imu": false,
       "loopClosure": true,
       "nativePanoramic": true,
-      "sourceChecked": "2026-11-23",
+      "sourceChecked": "2026-11-30",
       "publiclyVerified": true,
       "verificationLevel": "L2_original_paper_and_official_release_review_no_local_estimator_run",
       "codeEntry": "No verified released estimator source entry.",
@@ -7445,7 +7451,7 @@ window.ATLAS_DATA = {
       "institutions": [
         "Eindhoven University of Technology"
       ],
-      "summary": "在DPVO式ERP里程计中加入球面先验可变形特征、跨接缝优化和球面采样，输出相对位姿与稀疏逆径向距离；回环属未来工作，官方仓库目前仍只有README。",
+      "summary": "在DPVO式ERP里程计中加入球面先验可变形特征、跨接缝优化和球面采样，输出相对位姿与稀疏逆径向距离；11月26日已发布训练／评测源码与权重，回环仍属未来工作。",
       "cameras": [
         "panoramic"
       ],
@@ -7464,11 +7470,11 @@ window.ATLAS_DATA = {
       ],
       "pose": true,
       "inputSummary": "An ordered full-ERP RGB video stream, with no supplied depth, IMU or deployment poses.",
-      "outputSummary": "Estimated world-to-camera trajectory and inverse radial range at sparse image patches, jointly optimized in a recurrent patch graph.",
+      "outputSummary": "Camera-to-world trajectory exported by DPVO.terminate, plus sparse inverse radial ranges optimized in an internal world-to-camera patch graph. Exported pose order: tx ty tz qx qy qz qw.",
       "inputs": {
         "frames": "An ordered full-ERP RGB video stream, with no supplied depth, IMU or deployment poses.",
         "projection": "Direct2:1 ERP throughout learned features, correlation and spherical BA; no independent raw-fisheye or pinhole mode verified.",
-        "intrinsics": "Spherical mapping derived from ERP dimensions: fx=W/(2pi), fy=H/pi, principal point at image center; these are not measured pinhole intrinsics.",
+        "intrinsics": "Released equirect_intrinsics: fx=W/(2pi), fy=H/pi, cx=0.75W-0.5, cy=0.5H-0.5 (pixel centers, TartanAirV2 forward azimuth). The360DVO evaluator applies a fixed -90-degree yaw body-frame correction; spherical parameters are not pinhole calibration.",
         "resolution": "Training ERP2048x1024 processed at0.5 scale; inference default192 patches/frame,0.5 scale. On360DVO this gives1920x960 from3840x1920 originals.",
         "extrinsics": "No supplied extrinsics, camera baseline or prebuilt map.",
         "imu": "No",
@@ -7476,7 +7482,7 @@ window.ATLAS_DATA = {
         "synchronization": "Ordered single-camera stream; source video10FPS is distinct from author-reported inference7.1FPS."
       },
       "outputDetails": {
-        "primary": "Estimated world-to-camera trajectory and inverse radial range at sparse image patches, jointly optimized in a recurrent patch graph.",
+        "primary": "Camera-to-world trajectory exported by DPVO.terminate, plus sparse inverse radial ranges optimized in an internal world-to-camera patch graph. Exported pose order: tx ty tz qx qy qz qw.",
         "point_map": "Sparse patch geometry can be backprojected from inverse range; no independent dense-depth or dense point-map product verified.",
         "normal": "No surface-normal output documented.",
         "confidence": "Learned correspondence weights, not an independently calibrated depth-confidence product.",
@@ -7486,20 +7492,29 @@ window.ATLAS_DATA = {
         "pose_output": "Yes: estimated monocular camera trajectory, up to a similarity transform.",
         "runtime": "Author reports7.1FPS with192 patches and1920x960 input on RTX A5000. Full-resolution3840x1920 costs about450ms/frame versus140ms at half scale; no local run."
       },
-      "codeStatus": "none",
+      "codeStatus": "released",
       "codeUrl": "https://github.com/BurakSevsay/DEFDVO",
       "paperUrl": "https://arxiv.org/abs/2611.19095v1",
-      "projectUrl": "https://github.com/BurakSevsay/DEFDVO",
-      "weightsUrl": "",
+      "projectUrl": "https://buraksevsay.github.io/DEFDVO/",
+      "weightsUrl": "https://huggingface.co/buraks1/DEFDVO",
       "license": {
-        "code": "No verified implementation license found.",
-        "weights": "No verified released checkpoint or checkpoint terms found."
+        "code": "MIT implementation; dpvo/lietorch separately BSD-3-Clause. Third-party components retain their terms.",
+        "weights": "Official buraks1/DEFDVO model card declares MIT for DEFDVO.pth; training data/dependencies have separate terms."
       },
       "evidence": [
         "https://arxiv.org/abs/2611.19095v1",
         "https://arxiv.org/html/2611.19095v1",
         "https://github.com/BurakSevsay/DEFDVO",
-        "https://github.com/BurakSevsay/DEFDVO/blob/ebb70e4f793cc53dafcc60a07ae226da9b2dc64b/README.md"
+        "https://github.com/BurakSevsay/DEFDVO/tree/d0f0211c560a686e4994fbe7290e4984257253cd",
+        "https://github.com/BurakSevsay/DEFDVO/releases/tag/v1.0",
+        "https://huggingface.co/buraks1/DEFDVO",
+        "https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/projective_ops.py",
+        "https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/data_readers/tartan.py",
+        "https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/dpvo.py",
+        "https://github.com/BurakSevsay/DEFDVO/blob/main/evaluate_360dvo.py",
+        "https://github.com/BurakSevsay/DEFDVO/blob/main/LICENSE",
+        "https://github.com/BurakSevsay/DEFDVO/blob/main/environment.yml",
+        "https://buraksevsay.github.io/DEFDVO/"
       ],
       "notes": [
         "External full ERP input is explicit. Six TartanAir source views are co-centered render products and do not establish physical stereo input.",
@@ -7507,9 +7522,11 @@ window.ATLAS_DATA = {
         "Training uses TartanAirV2 synthetic ERP only; the real360DVO benchmark supplies SfM references, not independent tracked pose truth. Preserve the two separate TartanAir evaluation splits.",
         "Both pose loss and ATE evaluation are Sim(3)-aligned. The paper reports relative trajectory accuracy, not an unaligned absolute metric guarantee or a direct DAP depth comparison.",
         "Loop closure and global optimization are explicitly future work, so this is VO rather than a verified full loop-closing SLAM system.",
-        "The abstract states code is available, but official main at ebb70e4f793cc53dafcc60a07ae226da9b2dc64b contains only README saying release soon. No estimator, weights or license was verified.",
         "WACV2027 acceptance is author-reported in the arXiv record; do not label future proceedings as already published or create a duplicate conference-version record.",
-        "No verified official estimator code or weights found as checked2026-11-23."
+        "Release update2026-11-30: official November26 commit7e80487cfa18a139a25dbc28420b86d29ff3e829 adds estimator/training/evaluation source; v1.0 and buraks1/DEFDVO publish weights. This replaces the November23 README-only state.",
+        "Released DPVO.terminate inverts the internal world-to-camera state to export camera-to-world poses. equirect_intrinsics uses cx=0.75W-0.5, not the image center;360DVO evaluation adds -90-degree yaw frame correction.",
+        "Source uses unit bearings, inverse radial range and horizontal wrapping; ATE/RPE are Sim(3)-aligned. Code release does not remove monocular scale ambiguity or add loop closure.",
+        "Training/evaluation/inference code released2026-11-26; v1.0 and ungated Hugging Face publish DEFDVO.pth. Actual source and file listings verified; no weights downloaded or model run."
       ],
       "tags": [
         "ERP",
@@ -7525,29 +7542,31 @@ window.ATLAS_DATA = {
       "imu": false,
       "loopClosure": false,
       "nativePanoramic": true,
-      "sourceChecked": "2026-11-23",
+      "sourceChecked": "2026-11-30",
       "publiclyVerified": true,
-      "verificationLevel": "L2_original_paper_and_official_release_review_no_local_estimator_run",
-      "codeEntry": "No verified released estimator source entry.",
-      "environment": "Paper uses DPVO-style recurrent graph, DCNv2, spherical geometry and GPU differentiable BA; training120k steps on H100. No released installable estimator source/weights verified.",
+      "verificationLevel": "L2_original_paper_released_source_environment_license_checkpoint_listing_no_local_inference",
+      "codeEntry": "train.py; evaluate_tartan.py; evaluate_360dvo.py; dpvo/dpvo.py::DPVO.terminate; dpvo/projective_ops.py; dpvo/data_readers/tartan.py::equirect_intrinsics; config/default.yaml",
+      "environment": "Released environment.yml pins Python3.12, torch2.10.0+cu130, torchvision0.25.0, eigen5.0.1, torch-scatter2.1.2; custom CUDA/ERP-BA/correlation extensions require nvcc. Paper training120k steps/H100. No local install/inference.",
       "cameraSupport": [
         {
           "geometry": "panoramic",
           "route": "direct",
-          "availability": "paper",
+          "availability": "released",
           "note": {
             "en": "Direct2:1 ERP throughout learned features, correlation and spherical BA; no independent raw-fisheye or pinhole mode verified.",
             "zh": "特征、相关性与球面BA均处理2:1 ERP；未核实原始鱼眼或独立针孔模式。"
           },
           "evidence": [
             "https://arxiv.org/abs/2611.19095v1",
-            "https://arxiv.org/html/2611.19095v1"
+            "https://arxiv.org/html/2611.19095v1",
+            "https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/projective_ops.py",
+            "https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/data_readers/tartan.py"
           ]
         }
       ],
       "projectionSubtypes": [],
       "additionalSupport": [],
-      "cameraReview": "focused_primary_source_review_2026-11-23",
+      "cameraReview": "released_ERP_source_and_frame_conventions_review_2026-11-30",
       "figure": {
         "thumbnail": "assets/papers/defdvo2026-thumb.webp",
         "image": "assets/papers/defdvo2026.webp",
@@ -7578,6 +7597,448 @@ window.ATLAS_DATA = {
         "pdfSha256": "e876a3ccee7887c06e50edd741aee3e7fec3ef86a171c4c841ba1146e33acd12",
         "imageSha256": "32fc69fd492d00958075c9be6377da7ad101d9e4820710954ce0d5340bd37824",
         "verification": "Original complete page and final WebP/thumbnail visually inspected for identity, boundaries, attribution and readable scientific content."
+      }
+    },
+    {
+      "id": "ds_egodepth_bench",
+      "name": "EgoDepth-Bench",
+      "title": "EgoDepth-Bench: Benchmarking Metric Depth for Egocentric Manipulation",
+      "authors": [
+        "Yuan Gao",
+        "Dongchen Wei",
+        "Xinyang Lin",
+        "Shuhua Cao",
+        "Xueliang Guo",
+        "Zhuohan Li",
+        "Yihao Wang"
+      ],
+      "year": 2026,
+      "venue": "arXiv2611.30734v1, submitted2026-11-23",
+      "cameras": [
+        "fisheye",
+        "wide",
+        "multi"
+      ],
+      "tasks": [
+        "depth"
+      ],
+      "environment": [
+        "indoor"
+      ],
+      "reality": "real",
+      "sensors": [
+        "Six synchronized fisheye RGB cameras",
+        "Five Gemini336L active-IR stereo modules"
+      ],
+      "sensorLabels": {
+        "en": [
+          "Six synchronized fisheye RGB cameras",
+          "Five Gemini336L active-IR stereo modules"
+        ],
+        "zh": [
+          "六路同步鱼眼RGB",
+          "五组Gemini336L主动红外双目"
+        ]
+      },
+      "groundTruth": [
+        "Paper/SDK stereo-derived camera2 Z reference; full access unconfirmed",
+        "Static rig extrinsics, not trajectory GT"
+      ],
+      "groundTruthLabels": {
+        "en": [
+          "Paper/SDK stereo-derived camera2 Z reference; full access unconfirmed",
+          "Static rig extrinsics, not trajectory GT"
+        ],
+        "zh": [
+          "论文／SDK双目重建相机2 Z参考，完整获取待核实",
+          "静态rig外参，不是轨迹GT"
+        ]
+      },
+      "access": "restricted",
+      "homepageUrl": "https://egodepth-bench.github.io/",
+      "paperUrl": "https://arxiv.org/abs/2611.30734v1",
+      "downloadUrl": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench",
+      "license": {
+        "en": "Official README/DATA.md declares dataset CC BY-SA4.0 and original SDK/evaluator Apache-2.0. Unauthenticated Hugging Face API/card returned401; actual archive access and matching terms remain unverified.",
+        "zh": "官方README／DATA.md声明数据CC BY-SA4.0、原SDK／评分器Apache-2.0；未认证Hugging Face API／数据卡返回401，实际压缩包获取和匹配条款待核实。"
+      },
+      "summary": "六路同步原始鱼眼用于真实操作深度评测，相机2米制Z参考来自学习式主动IR双目；完整数值获取未确认，作为待核实新资源。",
+      "details": {
+        "en": {
+          "Scope and projection": "941233 synchronized timestamps,1155 recordings,37 physical sites and8.72hours with five participants. Double-sphere fisheye: camera2 about163deg horizontal/136deg vertical, over200deg diagonal. No full ERP product documented.",
+          "Depth construction": "FoundationStereo estimates five active-IR disparities, fused into camera2 after onboard-depth consistency, visibility and positive-Z filtering. All retained values come from learned IR stereo: authors call this GT, but it is not independent dense laser truth.",
+          "Depth contract": "SDK:512x416 float16 optical-axis Z in metres, promoted to float32; True=valid. Only camera2 has reference depth. Range=Z/unit_ray_z only for positive ray_z. Mean reference support66.9% of pixels;83.1% convex-hull area is not valid-pixel coverage.",
+          "Calibration and time": "Six RGB/five IR stereo modules share30Hz hardware triggering. Per-camera double-sphere parameters, original timestamps and static metric camera-to-rig transforms are documented. Rig extrinsics are not a moving trajectory GT.",
+          "Splits and scoring": "Site-disjoint24/5/8 train/validation/test,609652/134637/196944 timestamps. Training anchors3Hz, validation/test1Hz;6574test anchors. Score0.25–2m reference support, pool pixels per site then weight sites equally, report coverage with error. Oracle target-depth alignment is a separate protocol.",
+          "Physical validation": "Ball-bar spacing499.9903mm: median absolute spacing error1.27mm over1220 accepted reconstructions. This is a selected physical-validation test, not a universal per-pixel millimetre accuracy guarantee.",
+          "Release and access": "Public SDK/evaluator and interactive RGB-depth examples verified. DATA.md describes12-anchor starter and1195 full-release shards,454.75GB compressed; official Hugging Face API and raw card both returned401. No gate bypass, starter/full archive or numeric annotation payload fetched; complete coverage unconfirmed."
+        },
+        "zh": {
+          "范围与投影": "5位参与者，941233个同步时间戳、1155段、37个实体场所、8.72小时。双球鱼眼相机2水平约163度／垂直136度、对角超过200度；未记录完整ERP产品。",
+          "深度构建": "FoundationStereo估计五组主动IR视差，经板载深度一致性、可见性及正Z筛选融合到相机2。保留值全部来自学习式IR双目；作者称GT，但不是独立稠密激光真值。",
+          "深度约定": "SDK为512×416、float16米制光轴Z，读取升float32，True为有效。仅相机2有参考；仅ray_z>0时range=Z／ray_z。平均有效像素66.9%，83.1%凸包面积不是有效覆盖。",
+          "标定与时间": "六路RGB／五组IR双目共用30Hz硬触发；提供逐相机双球参数、原始时间戳及静态米制相机到rig变换，rig外参不是运动轨迹GT。",
+          "划分与评分": "场所互斥训练／验证／测试24／5／8个，对应609652／134637／196944时间戳。训练3Hz、验证测试1Hz锚点，测试6574个；在0.25–2m参考支持上评分，场所内汇总像素后场所等权，误差须带预测覆盖。真值对齐属于另一协议。",
+          "物理验证": "球心距499.9903mm的球杆，1220次通过筛选的重建中位绝对间距误差1.27mm；只说明特定物理验证，不代表普遍逐像素毫米精度。",
+          "发布与获取": "已核实公开SDK／评分器及交互RGB—深度示例；DATA.md描述12锚点入门包及1195完整分片、压缩454.75GB，但官方HF API和原始数据卡均401。未绕过门控、未获取入门／完整包和数值标注，完整覆盖待核实。"
+        }
+      },
+      "notes": {
+        "en": [
+          "Learned active-IR reconstruction and filtering are estimated reference provenance, not independent dense measured truth.",
+          "Static rig calibration, reference-depth oracle alignment and prediction coverage are distinct; full archive access is still unconfirmed.",
+          "Indoor manipulation scenes are documented in paper/site examples; the complete site-by-site environment inventory could not be inspected behind the numeric-data access limit. No additional outdoor scope is inferred."
+        ],
+        "zh": [
+          "学习式主动IR重建和筛选属于估计参考来源，不是独立稠密实测真值。",
+          "静态rig标定、参考深度对齐和预测覆盖需区分；完整包获取仍待核实。",
+          "论文／官网示例明确室内操作场景；完整逐场所环境清单受数值访问限制未核实，不推断额外室外范围。"
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://arxiv.org/abs/2611.30734v1",
+          "title": "Original construction, support and validation scope"
+        },
+        {
+          "url": "https://egodepth-bench.github.io/",
+          "title": "Official examples and protocol"
+        },
+        {
+          "url": "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md",
+          "title": "Official SDK geometry, split and acquisition contract"
+        },
+        {
+          "url": "https://github.com/Chris004869/EgoDepth-Bench",
+          "title": "Actual public SDK and license declarations"
+        },
+        {
+          "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench",
+          "title": "Official data host; unauthenticated API/card401"
+        }
+      ],
+      "checked": "2026-11-30",
+      "collection": "datasets",
+      "localizedSummary": {
+        "en": "Six synchronized native fisheye views and camera2 metric Z references for real manipulation. References come from learned active-IR stereo; complete numeric access is unconfirmed, so this new resource remains pending.",
+        "zh": "六路同步原始鱼眼用于真实操作深度评测，相机2米制Z参考来自学习式主动IR双目；完整数值获取未确认，作为待核实新资源。"
+      },
+      "datasetDetails": {
+        "en": {
+          "Scope and projection": "941233 synchronized timestamps,1155 recordings,37 physical sites and8.72hours with five participants. Double-sphere fisheye: camera2 about163deg horizontal/136deg vertical, over200deg diagonal. No full ERP product documented.",
+          "Depth construction": "FoundationStereo estimates five active-IR disparities, fused into camera2 after onboard-depth consistency, visibility and positive-Z filtering. All retained values come from learned IR stereo: authors call this GT, but it is not independent dense laser truth.",
+          "Depth contract": "SDK:512x416 float16 optical-axis Z in metres, promoted to float32; True=valid. Only camera2 has reference depth. Range=Z/unit_ray_z only for positive ray_z. Mean reference support66.9% of pixels;83.1% convex-hull area is not valid-pixel coverage.",
+          "Calibration and time": "Six RGB/five IR stereo modules share30Hz hardware triggering. Per-camera double-sphere parameters, original timestamps and static metric camera-to-rig transforms are documented. Rig extrinsics are not a moving trajectory GT.",
+          "Splits and scoring": "Site-disjoint24/5/8 train/validation/test,609652/134637/196944 timestamps. Training anchors3Hz, validation/test1Hz;6574test anchors. Score0.25–2m reference support, pool pixels per site then weight sites equally, report coverage with error. Oracle target-depth alignment is a separate protocol.",
+          "Physical validation": "Ball-bar spacing499.9903mm: median absolute spacing error1.27mm over1220 accepted reconstructions. This is a selected physical-validation test, not a universal per-pixel millimetre accuracy guarantee.",
+          "Release and access": "Public SDK/evaluator and interactive RGB-depth examples verified. DATA.md describes12-anchor starter and1195 full-release shards,454.75GB compressed; official Hugging Face API and raw card both returned401. No gate bypass, starter/full archive or numeric annotation payload fetched; complete coverage unconfirmed."
+        },
+        "zh": {
+          "范围与投影": "5位参与者，941233个同步时间戳、1155段、37个实体场所、8.72小时。双球鱼眼相机2水平约163度／垂直136度、对角超过200度；未记录完整ERP产品。",
+          "深度构建": "FoundationStereo估计五组主动IR视差，经板载深度一致性、可见性及正Z筛选融合到相机2。保留值全部来自学习式IR双目；作者称GT，但不是独立稠密激光真值。",
+          "深度约定": "SDK为512×416、float16米制光轴Z，读取升float32，True为有效。仅相机2有参考；仅ray_z>0时range=Z／ray_z。平均有效像素66.9%，83.1%凸包面积不是有效覆盖。",
+          "标定与时间": "六路RGB／五组IR双目共用30Hz硬触发；提供逐相机双球参数、原始时间戳及静态米制相机到rig变换，rig外参不是运动轨迹GT。",
+          "划分与评分": "场所互斥训练／验证／测试24／5／8个，对应609652／134637／196944时间戳。训练3Hz、验证测试1Hz锚点，测试6574个；在0.25–2m参考支持上评分，场所内汇总像素后场所等权，误差须带预测覆盖。真值对齐属于另一协议。",
+          "物理验证": "球心距499.9903mm的球杆，1220次通过筛选的重建中位绝对间距误差1.27mm；只说明特定物理验证，不代表普遍逐像素毫米精度。",
+          "发布与获取": "已核实公开SDK／评分器及交互RGB—深度示例；DATA.md描述12锚点入门包及1195完整分片、压缩454.75GB，但官方HF API和原始数据卡均401。未绕过门控、未获取入门／完整包和数值标注，完整覆盖待核实。"
+        }
+      },
+      "datasetNotes": {
+        "en": [
+          "Learned active-IR reconstruction and filtering are estimated reference provenance, not independent dense measured truth.",
+          "Static rig calibration, reference-depth oracle alignment and prediction coverage are distinct; full archive access is still unconfirmed.",
+          "Indoor manipulation scenes are documented in paper/site examples; the complete site-by-site environment inventory could not be inspected behind the numeric-data access limit. No additional outdoor scope is inferred."
+        ],
+        "zh": [
+          "学习式主动IR重建和筛选属于估计参考来源，不是独立稠密实测真值。",
+          "静态rig标定、参考深度对齐和预测覆盖需区分；完整包获取仍待核实。",
+          "论文／官网示例明确室内操作场景；完整逐场所环境清单受数值访问限制未核实，不推断额外室外范围。"
+        ]
+      },
+      "datasetLicense": {
+        "en": "Official README/DATA.md declares dataset CC BY-SA4.0 and original SDK/evaluator Apache-2.0. Unauthenticated Hugging Face API/card returned401; actual archive access and matching terms remain unverified.",
+        "zh": "官方README／DATA.md声明数据CC BY-SA4.0、原SDK／评分器Apache-2.0；未认证Hugging Face API／数据卡返回401，实际压缩包获取和匹配条款待核实。"
+      },
+      "sourceChecked": "2026-11-30",
+      "aliases": [],
+      "cameraSupport": [
+        {
+          "geometry": "fisheye",
+          "route": "direct",
+          "availability": "documented",
+          "note": {
+            "en": "Paper/SDK documents six native double-sphere fisheye views and physical baselines; full numeric acquisition unconfirmed. Wide diagonal FoV does not imply ERP.",
+            "zh": "论文／SDK明确六路具有物理基线的原始双球鱼眼；完整数值获取未确认，宽对角视场不等于ERP。"
+          },
+          "evidence": [
+            "https://arxiv.org/abs/2611.30734v1",
+            "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md"
+          ]
+        }
+      ],
+      "projectionSubtypes": [],
+      "additionalSupport": [],
+      "nativePanoramic": false,
+      "cameraReview": "focused_primary_source_review_2026-11-30",
+      "annotations": {
+        "depth": {
+          "status": "unknown",
+          "provenance": [
+            "estimated"
+          ],
+          "note": {
+            "en": "Paper/SDK describes camera2 metric Z from learned active-IR stereo with consistency filtering (authors call it GT). Full numeric host returned401, so downloadable depth/mask coverage remains unconfirmed; source is estimated reference, not independent dense measured truth.",
+            "zh": "论文／SDK描述由学习式主动IR双目与一致性筛选生成相机2米制Z（作者称GT）；完整数值入口401，深度／掩码可获取覆盖待核实；来源是估计参考，不是独立稠密实测真值。"
+          }
+        },
+        "trajectory": {
+          "status": "no",
+          "provenance": [],
+          "note": {
+            "en": "Public contract supplies static camera-to-rig extrinsics, not a documented time-varying independent trajectory GT product.",
+            "zh": "公开约定提供静态相机到rig外参，未记录随时间变化的独立轨迹GT产品。"
+          }
+        },
+        "evidence": [
+          "https://arxiv.org/abs/2611.30734v1",
+          "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md",
+          "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench"
+        ],
+        "checked": "2026-11-30"
+      },
+      "curation": {
+        "tier": "pending",
+        "rank": 5,
+        "scope": {
+          "en": "Native fisheye metric depth and coverage in dynamic egocentric manipulation",
+          "zh": "动态第一视角操作的原始鱼眼公制深度与覆盖"
+        },
+        "reason": {
+          "en": "New specialized resource with public SDK and genuine reference previews; complete numeric access unconfirmed after401. Keep learned-stereo provenance and target coverage explicit, after mature benchmarks.",
+          "zh": "新专项资源公开SDK和真实参考预览，但401后完整数值获取未确认；明确学习式双目来源与目标覆盖，排在成熟基准之后。"
+        },
+        "evidence": [
+          {
+            "url": "https://arxiv.org/abs/2611.30734v1",
+            "title": "Original construction, support and validation scope"
+          },
+          {
+            "url": "https://egodepth-bench.github.io/",
+            "title": "Official examples and protocol"
+          },
+          {
+            "url": "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md",
+            "title": "Official SDK geometry, split and acquisition contract"
+          }
+        ],
+        "checked": "2026-11-30"
+      },
+      "figure": {
+        "thumbnail": "assets/datasets/ds_egodepth_bench-thumb.webp",
+        "image": "assets/datasets/ds_egodepth_bench.webp",
+        "paperUrl": "https://arxiv.org/pdf/2611.30734v1",
+        "sourcePageUrl": "https://arxiv.org/abs/2611.30734v1",
+        "sourceType": "paper-pdf",
+        "page": 1,
+        "figureLabel": "Figure 1",
+        "caption": {
+          "en": "Training-site example: six fisheye RGB views and stereo-derived camera2 Z reference. Gray is unsupported; display saturates at0.25–2m. Not independent dense measured truth.",
+          "zh": "训练场所示例：六路鱼眼RGB与双目重建相机2 Z参考；灰色无有效参考，色标在0.25–2m饱和，并非独立稠密实测真值。"
+        },
+        "credit": {
+          "en": "Source: Yuan Gao et al., EgoDepth-Bench, original Figure1; cropped/resized for literature review.",
+          "zh": "来源：Yuan Gao等，EgoDepth-Bench原Figure1；为文献介绍裁剪缩放。"
+        },
+        "kind": "dataset-preview",
+        "verified": true,
+        "cropBox": [
+          311,
+          174,
+          558,
+          326
+        ],
+        "originalCaption": "Fig. 1. EgoDepth-Bench records head-worn interaction at37 physical sites.",
+        "sourceLicense": "Original authors retain figure rights; arXiv nonexclusive-distrib does not establish blanket permissive figure reuse. Software/data terms are separate.",
+        "reviewedAt": "2026-11-30",
+        "selectionNotes": "Original complete page, final WebP and thumbnail individually visually inspected; entire overview/sample panel, legends and labels retained.",
+        "pdfSha256": "f09fc05210dc314eef4876f205fab18d42c9f1d5b6d45ccfbc9d16d9a1d493fb",
+        "imageSha256": "9e0435d8183b1bd143ae4fcafed527113d43dfda4c092f3af2657e3711297bd7",
+        "verification": "Visually checked original full page and final encoded crop/thumbnail for identity, bounds, readable content, labels and reference-vs-estimate wording."
+      }
+    },
+    {
+      "id": "goldslam2026",
+      "collection": "slam",
+      "name": "GOLD-SLAM",
+      "title": "GOLD-SLAM: Gaussian-splatting Omnidirectional LiDAR-Depth SLAM",
+      "year": 2026,
+      "firstYear": 2026,
+      "yearConvention": "Formal publication year when identified; otherwise preprint/software year. Check venue/version notes.",
+      "venue": "arXiv2611.32335v2; submitted2026-11-24, revised2026-11-25; no verified formal venue",
+      "authors": [
+        "Weicong Zhang",
+        "Yuan Huang",
+        "Yu Zheng",
+        "Lin Chenxiao",
+        "Yingying Li",
+        "Lilong Fan",
+        "Liangdong Zhuang",
+        "Yufan Chen",
+        "Ruiping Liu",
+        "Junwei Zheng",
+        "Jiaming Zhang"
+      ],
+      "institutions": [
+        "Hunan University",
+        "Tsinghua University",
+        "China Railway Construction Bridge Engineering Bureau Group Co., Ltd.",
+        "Karlsruhe Institute of Technology",
+        "University of Oxford"
+      ],
+      "summary": "融合完整ERP、LiDAR与IMU，用盲区视觉约束和亮度不确定性改进跟踪，再以DAP辅助初始化及深度感知扩展／剪枝构建球面高斯地图；公制来源为测距，估计器待发布。",
+      "cameras": [
+        "panoramic"
+      ],
+      "scale": "metric",
+      "scaleNote": "Metric geometry anchored by LiDAR ranging with IMU propagation. DAP scale is aligned on LiDAR overlap, not independently measured in blind zones.",
+      "aliases": [
+        "GOLD-SLAM",
+        "GOLD SLAM",
+        "DAEP",
+        "PBU",
+        "3DGS"
+      ],
+      "metricStatus": "metric_lidar_inertial",
+      "depthType": "range",
+      "outputs": [
+        "radial_range",
+        "camera_poses",
+        "gaussian_map",
+        "inertial_state"
+      ],
+      "pose": true,
+      "inputSummary": "Time-aligned full-ERP RGB, metric LiDAR scans and IMU; not an RGB-only depth model.",
+      "outputSummary": "Estimated IMU/world pose, inertial motion state and incremental3D Gaussian map, with rendered ERP RGB and radial depth.",
+      "inputs": {
+        "frames": "Time-aligned full-ERP RGB, metric LiDAR scans and IMU; not an RGB-only depth model.",
+        "projection": "Direct full360x180 ERP for spherical tracking and Gaussian rendering. Dual-fisheye capture hardware does not establish a raw-fisheye estimator interface.",
+        "intrinsics": "Known ERP unit-bearing geometry plus lens calibration, camera-IMU spatial/time offsets and LiDAR-camera extrinsics.",
+        "resolution": "Main:1024x512 ERP at10Hz, mapping keyframe every five frames and up to70 optimization views/round. Embedded:512x256 ERP/DAP.",
+        "extrinsics": "Calibrated metric LiDAR-camera-IMU transforms; no uncalibrated RGB-only mode verified.",
+        "imu": "Required; inertial propagation and LiDAR/visual updates.",
+        "gravity": "Gravity is part of the inertial state.",
+        "synchronization": "Requires timestamps and spatial-temporal alignment; stitching/parallax and synchronization errors remain limitations."
+      },
+      "outputDetails": {
+        "primary": "Estimated IMU/world pose, inertial motion state and incremental3D Gaussian map, with rendered ERP RGB and radial depth.",
+        "point_map": "Gaussian means/covariances and LiDAR-supported geometry; no independent dense point-map head verified.",
+        "normal": "No independent normal prediction head documented.",
+        "confidence": "Patch Brightness Uncertainty weights photometric updates; not calibrated per-pixel depth error bounds.",
+        "camera_parameters": "Poses and inertial state estimated; calibration and sensor extrinsics supplied.",
+        "depth_convention": "Spherical depth R=||P_camera|| is Euclidean radial range, not optical-axis Z. Sparse measured LiDAR supervises covered pixels; DAP predictions aligned by the median LiDAR/prediction ratio initialize blind zones, where depth remains inferred.",
+        "metric_status": "metric_lidar_inertial",
+        "pose_output": "Yes: estimated world-frame IMU pose, velocity, biases and gravity; camera pose follows calibrated transforms. No verified global loop-closure module.",
+        "runtime": "Authors use i7-14700KF/64GB and RTX5090 D v2/24GB. Orin NX16GB asynchronous1x replay: WHOLE completed-sequence means6.40Hz frontend,0.51 mapping keyframes/s, not end-to-end10FPS. Four of37 sequences OOM; mean embedded PSNR19.51 versus main25.31dB, peak device memory14.82GiB. No local run."
+      },
+      "codeStatus": "none",
+      "codeUrl": "https://github.com/InSAI-Lab/GOLD-SLAM",
+      "paperUrl": "https://arxiv.org/abs/2611.32335v2",
+      "projectUrl": "https://insailab.org/gold-slam",
+      "weightsUrl": "",
+      "license": {
+        "code": "No verified estimator implementation license; project/demo assets are not estimator source.",
+        "weights": "No verified GOLD-SLAM checkpoint. DAP and other dependencies retain their terms."
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2611.32335v2",
+        "https://arxiv.org/html/2611.32335v2",
+        "https://insailab.org/gold-slam",
+        "https://github.com/InSAI-Lab/GOLD-SLAM/tree/9bc61aebe080463cd057c3857930b0f770d05941",
+        "https://huggingface.co/datasets/InSAI-Lab/WHOLE",
+        "https://github.com/InSAI-Lab/GOLD-SLAM"
+      ],
+      "notes": [
+        "Full ERP, LiDAR and IMU are external inputs. Dual-fisheye capture hardware does not establish raw-fisheye, pinhole-only or stereo estimator modes.",
+        "LiDAR point-to-plane and inertial propagation anchor metric geometry. Optical-flow bearings from triangulated tracks in LiDAR blind zones supplement PBU-weighted photometric updates.",
+        "DAP predicts blind-zone radial depth, scale-aligned by a median ratio on LiDAR overlap; predicted blind-zone geometry is not independent dense ground truth.",
+        "Main reconstruction evaluation uses shared512x384 front views with97-degree horizontal FoV. Depth-L1 is radial MAE against available LiDAR samples, not full-sphere blind-zone depth accuracy.",
+        "WHOLE has20 indoor/outdoor sequences. Paper AprilGrid endpoint references are not full-trajectory GT; the public sensor package expressly excludes GT annotations and evaluation scripts.",
+        "Embedded resolution/SH degree is reduced and mapping is asynchronous. Four sequences OOM; replay rate, frontend Hz and mapping keyframes/s are separate quantities.",
+        "No global loop-closure implementation is demonstrated in the reviewed paper; SLAM in the title is not verified loop-closing capability.",
+        "Official commit9bc61aebe080463cd057c3857930b0f770d05941 has eight README/project/demo files, no estimator source; project says code coming soon. No released checkpoint or implementation license verified.",
+        "Paper/project and WHOLE sensor package public; GOLD-SLAM estimator code coming soon as checked2026-11-30."
+      ],
+      "tags": [
+        "ERP",
+        "LiDAR",
+        "IMU",
+        "Gaussian-SLAM",
+        "range",
+        "DAP-prior",
+        "radial_range",
+        "camera_poses",
+        "gaussian_map",
+        "inertial_state"
+      ],
+      "family": "panoramic LiDAR-inertial-visual odometry and incremental Gaussian mapping",
+      "imu": true,
+      "loopClosure": false,
+      "nativePanoramic": true,
+      "sourceChecked": "2026-11-30",
+      "publiclyVerified": true,
+      "verificationLevel": "L2_original_v2_paper_project_repository_tree_and_dataset_card_review_no_local_estimator_run",
+      "codeEntry": "No released estimator entry; repository contains README and docs/assets only.",
+      "environment": "Paper FAST-LIVO2-style error-state frontend, DAP and spherical Gaussian mapping; main workstation and reduced Jetson configurations differ. Installable estimator not released/verified. No local run.",
+      "cameraSupport": [
+        {
+          "geometry": "panoramic",
+          "route": "direct",
+          "availability": "paper",
+          "note": {
+            "en": "Direct full360x180 ERP for spherical tracking and Gaussian rendering. Dual-fisheye capture hardware does not establish a raw-fisheye estimator interface.",
+            "zh": "外部直接输入完整360×180 ERP用于球面跟踪与高斯渲染；双鱼眼硬件不证明原始鱼眼估计器接口。"
+          },
+          "evidence": [
+            "https://arxiv.org/abs/2611.32335v2",
+            "https://insailab.org/gold-slam",
+            "https://github.com/InSAI-Lab/GOLD-SLAM"
+          ]
+        }
+      ],
+      "projectionSubtypes": [],
+      "additionalSupport": [],
+      "cameraReview": "focused_primary_source_review_2026-11-30",
+      "figure": {
+        "thumbnail": "assets/papers/goldslam2026-thumb.webp",
+        "image": "assets/papers/goldslam2026.webp",
+        "paperUrl": "https://arxiv.org/pdf/2611.32335v2",
+        "sourcePageUrl": "https://arxiv.org/abs/2611.32335v2",
+        "sourceType": "paper-pdf",
+        "page": 3,
+        "figureLabel": "Figure 2",
+        "caption": {
+          "en": "Original overview: ERP, LiDAR and IMU feed spherical tracking and depth-aware Gaussian mapping, including predicted DAP blind-zone range.",
+          "zh": "原方法总览：ERP、LiDAR与IMU用于球面跟踪和深度感知高斯建图，盲区含DAP预测距离。"
+        },
+        "credit": {
+          "en": "Source: Weicong Zhang et al., GOLD-SLAM v2, original Figure2; cropped/resized for literature review.",
+          "zh": "来源：Weicong Zhang等，GOLD-SLAM v2原Figure2；为文献介绍裁剪缩放。"
+        },
+        "kind": "method",
+        "verified": true,
+        "cropBox": [
+          59,
+          58,
+          529,
+          226
+        ],
+        "originalCaption": "Figure 2. Overview of GOLD-SLAM.",
+        "sourceLicense": "Original authors retain figure rights; arXiv nonexclusive-distrib does not establish blanket permissive figure reuse. Software/data terms are separate.",
+        "reviewedAt": "2026-11-30",
+        "selectionNotes": "Original complete page, final WebP and thumbnail individually visually inspected; entire overview/sample panel, legends and labels retained.",
+        "pdfSha256": "2a9b6cfc245d43b5cf1c39ee996de8f9ae8059ab86e75a30acca291f8fe60c1c",
+        "imageSha256": "43992b06335cdb65fb17684c942a2afd4a8330f6cd9bebb6bbf7bf24bc0c65b3",
+        "verification": "Visually checked original full page and final encoded crop/thumbnail for identity, bounds, readable content, labels and reference-vs-estimate wording."
       }
     },
     {
@@ -7625,7 +8086,7 @@ window.ATLAS_DATA = {
       },
       "access": "open",
       "homepageUrl": "https://github.com/Hilti-Research/hilti-trimble-slam-challenge-2026",
-      "paperUrl": "https://arxiv.org/abs/2607.06464",
+      "paperUrl": "https://doi.org/10.1109/LRA.2026.3747660",
       "downloadUrl": "https://huggingface.co/datasets/Hilti-Research/hilti-trimble-slam-challenge-2026",
       "license": {
         "en": "Dataset: CC BY-NC-SA 3.0, as declared by the official Hugging Face card. Open access does not remove its non-commercial and share-alike conditions.",
@@ -7643,7 +8104,7 @@ window.ATLAS_DATA = {
           "Pose format and valid interval": "Reference poses express cam0 in the map frame (cam0→map). TUM text uses timestamp tx ty tz qx qy qz qw, with translations in metres. Approximately the first 5 seconds lack LiDAR reference coverage; the initial localization pose is near t=10005 s.",
           "Floor-plan priors": "PNG, DXF and binary masks with/without windows describe the planned completed building, which can differ from the changing as-built scene. Manuscript v2 states PNGs are manually labelled at 1 px = 1 cm, with 1–3 px annotation uncertainty after scaling; DXFs are not registered to the PNGs. The repository cautions that the plans are not officially registered. Use its map convention and initial poses. floor_UG2_2025-12-02_run_1 has no floor plan and remains SLAM-only. Section V-D separately describes manual initialization plus ICP alignment of reference LiDAR geometry to floor plans; that is distinct from DXF-to-PNG registration.",
           "Evaluation protocol": "All 30 references are now public. The original challenge scored 25 SLAM runs and 24 localization runs, excluding five early-release runs and additionally UG2 for localization. It requires at least 99% trajectory coverage and preserves metric scale; localization scoring ignores z.",
-          "Download and publication": "The official data endpoint was previously checked on 2026-10-19 as public and non-gated; fetch complete rosbag folders including rosbag.db3 and metadata.yaml. ArXiv v2 was posted 2026-10-21 and its accepted-manuscript front matter records IEEE RA-L acceptance on 2026-10-11. Final publisher DOI, volume and pages remain unverified; the paper revision is not a new dataset release.",
+          "Download and publication": "Official host remains public/ungated, with173 files. November24 citation update and Crossref verify DOI10.1109/LRA.2026.3747660, IEEE RA-L11(12):14676–14683. Registered October26; assigned December2026 print issue. Exact online publication date is absent from the inspected DOI record. Existing arXivv2 and dataset identity retained; no new sensor/GT release.",
           "Reference and map uncertainty": "The paper reports about 2 cm average LiDAR-to-floorplan discrepancy caused by as-built/as-planned differences. This is not a measured trajectory-error bound. Manuscript v2 cautions against overinterpreting method differences of a few centimetres.",
           "Sequence characterization": "Manuscript v2 corrects coverage to ten floors (eight above-ground levels plus two underground parking levels) and characterizes five difficulty factors: clutter, low light, dynamic initialization, aggressive motion and poor texture. This clarification does not add sequences to the existing 30-run release."
         },
@@ -7657,7 +8118,7 @@ window.ATLAS_DATA = {
           "位姿格式与有效区间": "参考轨迹为 cam0 在 map 中的位姿（cam0→map）；TUM 文本依次为 timestamp tx ty tz qx qy qz qw，平移单位为米。约前 5 秒没有 LiDAR 参考覆盖；初始平面图定位位姿在 t=10005 s 附近。",
           "平面图先验": "PNG、DXF 及带窗／不带窗二值掩码对应完工规划，可能与施工实景不同。v2 说明 PNG 由人工标注，以 1 px＝1 cm 缩放后有 1–3 px 标注不确定性；DXF 未与 PNG 配准。仓库仍提示平面图未经过官方配准，应采用其 map 坐标约定与初始位姿。floor_UG2_2025-12-02_run_1 无平面图，仅参加 SLAM。 第 V-D 节另述参考 LiDAR 几何经人工初始化与 ICP 对齐到平面图，这与 DXF 到 PNG 配准是不同关系。",
           "评测协议": "目前 30 条参考轨迹均已公开。原挑战对 25 条 SLAM、24 条定位序列计分：排除 5 条早期公开序列，定位另排除 UG2。至少要求 99% 轨迹覆盖，不优化尺度；定位分数忽略 z。",
-          "下载与发表": "官方数据入口此前于 2026-10-19 核验为公开、非 gated；应下载含 rosbag.db3 与 metadata.yaml 的完整目录。arXiv v2 于 2026-10-21 发布，录用稿首页记录 IEEE RA-L 于 2026-10-11 接收。出版社正式 DOI、卷期页码仍待核实；论文修订不等于新数据集发布。",
+          "下载与发表": "官方入口保持公开无门控、173个文件；11月24日引用更新与Crossref核实DOI10.1109/LRA.2026.3747660及IEEE RA-L11(12):14676–14683。DOI于10月26日注册，分配2026年12月印刷期次；核对记录未提供具体在线发表日。保留原arXivv2及数据身份，不是新增传感器／GT发布。",
           "参考与地图不确定性": "论文报告 LiDAR 与平面图平均约 2 cm 的实建／规划差异；这不是轨迹误差实测界限。v2 提醒不要过度解读方法之间几厘米的差别。",
           "序列难度说明": "v2 将覆盖范围更正为十层（八个地上楼层及两个地下停车层），并列五类难度：杂乱／遮挡、弱光、动态初始化、剧烈运动与弱纹理。这是说明修订，不是向原 30 条发布中新增序列。"
         }
@@ -7667,13 +8128,15 @@ window.ATLAS_DATA = {
           "The panoramic filter denotes an explicitly documented derived ERP workflow; downloaded imagery remains dual fisheye.",
           "No dense per-pixel depth labels or raw reference LiDAR are claimed.",
           "This 2026 dataset is a separate release from the Hilti 2021 and Hilti–Oxford 2022 benchmarks.",
-          "The 2026-10-21 manuscript revision clarifies reference uncertainty and floorplan annotations; it does not establish new dense depth labels or independently measured trajectory truth."
+          "The 2026-10-21 manuscript revision clarifies reference uncertainty and floorplan annotations; it does not establish new dense depth labels or independently measured trajectory truth.",
+          "November24 citation update adds DOI and assigned December2026 RA-L issue metadata, verified against Crossref. Reference-trajectory uncertainty, no dense depth and raw-LiDAR exclusion are unchanged."
         ],
         "zh": [
           "全景筛选表示存在官方说明的 ERP 派生流程；下载的原始图像仍是双鱼眼。",
           "不将其标为逐像素稠密深度真值集，也不声称发布了参考 LiDAR。",
           "这是独立的 2026 发布，与 Hilti 2021、Hilti–Oxford 2022 基准分别收录。",
-          "2026-10-21 的论文修订澄清参考不确定性与平面图标注，不代表新增稠密深度或独立测量轨迹真值。"
+          "2026-10-21 的论文修订澄清参考不确定性与平面图标注，不代表新增稠密深度或独立测量轨迹真值。",
+          "11月24日引用更新补上DOI和已分配的2026年12月RA-L期次，已对照Crossref；参考轨迹不确定性、无稠密深度和未发布原始LiDAR均不变。"
         ]
       },
       "evidence": [
@@ -7732,10 +8195,36 @@ window.ATLAS_DATA = {
         {
           "url": "https://arxiv.org/html/2607.06464v2",
           "title": "Revised Sections IV-A/B and V-B/D: floor count, difficult conditions and reference/map uncertainty"
+        },
+        {
+          "url": "https://huggingface.co/datasets/Hilti-Research/hilti-trimble-slam-challenge-2026/blob/8c6404da6cec3d1e2a32bf3ab1bb2f7f9f483aa3/README.md",
+          "title": "November24 formal citation update"
+        },
+        {
+          "url": "https://doi.org/10.1109/LRA.2026.3747660",
+          "title": "Registered publisher DOI"
+        },
+        {
+          "url": "https://api.crossref.org/works/10.1109/LRA.2026.3747660",
+          "title": "DOI metadata: assigned issue and no verified online date"
         }
       ],
-      "checked": "2026-10-26",
-      "venue": "IEEE RA-L accepted 2026-10-11 (author accepted manuscript); arXiv:2607.06464v2, 2026-10-21",
+      "checked": "2026-11-30",
+      "venue": "IEEE RA-L11(12),14676–14683; December2026 issue metadata assigned, DOI registered; exact online publication date unverified",
+      "authors": [
+        "Samuele Centanni",
+        "Yuhao Zhang",
+        "Yifu Tao",
+        "Julien Kindle",
+        "Frank Neuhaus",
+        "Tilman Koß",
+        "Aryaman Patel",
+        "Michael Helmberger",
+        "Emilia Szymańska",
+        "Torben Gräber",
+        "Maurice Fallon"
+      ],
+      "preprintUrl": "https://arxiv.org/abs/2607.06464v2",
       "collection": "datasets",
       "localizedSummary": {
         "en": "Thirty indoor construction runs with dual approximately 200° fisheyes, IMU, floor-plan priors and LiDAR-inertial reference poses; ERP is derived using official stitching tools, not the native release.",
@@ -7752,7 +8241,7 @@ window.ATLAS_DATA = {
           "Pose format and valid interval": "Reference poses express cam0 in the map frame (cam0→map). TUM text uses timestamp tx ty tz qx qy qz qw, with translations in metres. Approximately the first 5 seconds lack LiDAR reference coverage; the initial localization pose is near t=10005 s.",
           "Floor-plan priors": "PNG, DXF and binary masks with/without windows describe the planned completed building, which can differ from the changing as-built scene. Manuscript v2 states PNGs are manually labelled at 1 px = 1 cm, with 1–3 px annotation uncertainty after scaling; DXFs are not registered to the PNGs. The repository cautions that the plans are not officially registered. Use its map convention and initial poses. floor_UG2_2025-12-02_run_1 has no floor plan and remains SLAM-only. Section V-D separately describes manual initialization plus ICP alignment of reference LiDAR geometry to floor plans; that is distinct from DXF-to-PNG registration.",
           "Evaluation protocol": "All 30 references are now public. The original challenge scored 25 SLAM runs and 24 localization runs, excluding five early-release runs and additionally UG2 for localization. It requires at least 99% trajectory coverage and preserves metric scale; localization scoring ignores z.",
-          "Download and publication": "The official data endpoint was previously checked on 2026-10-19 as public and non-gated; fetch complete rosbag folders including rosbag.db3 and metadata.yaml. ArXiv v2 was posted 2026-10-21 and its accepted-manuscript front matter records IEEE RA-L acceptance on 2026-10-11. Final publisher DOI, volume and pages remain unverified; the paper revision is not a new dataset release.",
+          "Download and publication": "Official host remains public/ungated, with173 files. November24 citation update and Crossref verify DOI10.1109/LRA.2026.3747660, IEEE RA-L11(12):14676–14683. Registered October26; assigned December2026 print issue. Exact online publication date is absent from the inspected DOI record. Existing arXivv2 and dataset identity retained; no new sensor/GT release.",
           "Reference and map uncertainty": "The paper reports about 2 cm average LiDAR-to-floorplan discrepancy caused by as-built/as-planned differences. This is not a measured trajectory-error bound. Manuscript v2 cautions against overinterpreting method differences of a few centimetres.",
           "Sequence characterization": "Manuscript v2 corrects coverage to ten floors (eight above-ground levels plus two underground parking levels) and characterizes five difficulty factors: clutter, low light, dynamic initialization, aggressive motion and poor texture. This clarification does not add sequences to the existing 30-run release."
         },
@@ -7766,7 +8255,7 @@ window.ATLAS_DATA = {
           "位姿格式与有效区间": "参考轨迹为 cam0 在 map 中的位姿（cam0→map）；TUM 文本依次为 timestamp tx ty tz qx qy qz qw，平移单位为米。约前 5 秒没有 LiDAR 参考覆盖；初始平面图定位位姿在 t=10005 s 附近。",
           "平面图先验": "PNG、DXF 及带窗／不带窗二值掩码对应完工规划，可能与施工实景不同。v2 说明 PNG 由人工标注，以 1 px＝1 cm 缩放后有 1–3 px 标注不确定性；DXF 未与 PNG 配准。仓库仍提示平面图未经过官方配准，应采用其 map 坐标约定与初始位姿。floor_UG2_2025-12-02_run_1 无平面图，仅参加 SLAM。 第 V-D 节另述参考 LiDAR 几何经人工初始化与 ICP 对齐到平面图，这与 DXF 到 PNG 配准是不同关系。",
           "评测协议": "目前 30 条参考轨迹均已公开。原挑战对 25 条 SLAM、24 条定位序列计分：排除 5 条早期公开序列，定位另排除 UG2。至少要求 99% 轨迹覆盖，不优化尺度；定位分数忽略 z。",
-          "下载与发表": "官方数据入口此前于 2026-10-19 核验为公开、非 gated；应下载含 rosbag.db3 与 metadata.yaml 的完整目录。arXiv v2 于 2026-10-21 发布，录用稿首页记录 IEEE RA-L 于 2026-10-11 接收。出版社正式 DOI、卷期页码仍待核实；论文修订不等于新数据集发布。",
+          "下载与发表": "官方入口保持公开无门控、173个文件；11月24日引用更新与Crossref核实DOI10.1109/LRA.2026.3747660及IEEE RA-L11(12):14676–14683。DOI于10月26日注册，分配2026年12月印刷期次；核对记录未提供具体在线发表日。保留原arXivv2及数据身份，不是新增传感器／GT发布。",
           "参考与地图不确定性": "论文报告 LiDAR 与平面图平均约 2 cm 的实建／规划差异；这不是轨迹误差实测界限。v2 提醒不要过度解读方法之间几厘米的差别。",
           "序列难度说明": "v2 将覆盖范围更正为十层（八个地上楼层及两个地下停车层），并列五类难度：杂乱／遮挡、弱光、动态初始化、剧烈运动与弱纹理。这是说明修订，不是向原 30 条发布中新增序列。"
         }
@@ -7776,21 +8265,22 @@ window.ATLAS_DATA = {
           "The panoramic filter denotes an explicitly documented derived ERP workflow; downloaded imagery remains dual fisheye.",
           "No dense per-pixel depth labels or raw reference LiDAR are claimed.",
           "This 2026 dataset is a separate release from the Hilti 2021 and Hilti–Oxford 2022 benchmarks.",
-          "The 2026-10-21 manuscript revision clarifies reference uncertainty and floorplan annotations; it does not establish new dense depth labels or independently measured trajectory truth."
+          "The 2026-10-21 manuscript revision clarifies reference uncertainty and floorplan annotations; it does not establish new dense depth labels or independently measured trajectory truth.",
+          "November24 citation update adds DOI and assigned December2026 RA-L issue metadata, verified against Crossref. Reference-trajectory uncertainty, no dense depth and raw-LiDAR exclusion are unchanged."
         ],
         "zh": [
           "全景筛选表示存在官方说明的 ERP 派生流程；下载的原始图像仍是双鱼眼。",
           "不将其标为逐像素稠密深度真值集，也不声称发布了参考 LiDAR。",
           "这是独立的 2026 发布，与 Hilti 2021、Hilti–Oxford 2022 基准分别收录。",
-          "2026-10-21 的论文修订澄清参考不确定性与平面图标注，不代表新增稠密深度或独立测量轨迹真值。"
+          "2026-10-21 的论文修订澄清参考不确定性与平面图标注，不代表新增稠密深度或独立测量轨迹真值。",
+          "11月24日引用更新补上DOI和已分配的2026年12月RA-L期次，已对照Crossref；参考轨迹不确定性、无稠密深度和未发布原始LiDAR均不变。"
         ]
       },
       "datasetLicense": {
         "en": "Dataset: CC BY-NC-SA 3.0, as declared by the official Hugging Face card. Open access does not remove its non-commercial and share-alike conditions.",
         "zh": "数据集采用官方 Hugging Face 卡片声明的 CC BY-NC-SA 3.0；开放下载仍须遵守非商业使用和相同方式共享等条件。"
       },
-      "sourceChecked": "2026-10-26",
-      "authors": "Unknown",
+      "sourceChecked": "2026-11-30",
       "aliases": [],
       "cameraSupport": [
         {
@@ -7969,8 +8459,8 @@ window.ATLAS_DATA = {
       "paperUrl": "https://arxiv.org/abs/2604.22482",
       "downloadUrl": "https://huggingface.co/datasets/ouou123/Holo360D/tree/main",
       "license": {
-        "en": "Repository code has MIT; the inspected dataset card has no explicit dataset license metadata. Confirm data terms with authors before redistribution.",
-        "zh": "仓库代码为 MIT；核对的数据卡未注明明确数据许可元信息，重新分发前需向作者确认数据条款。"
+        "en": "Official dataset README revision1830410720d9dc14e9c3a2a37ecaecaa27be43bf (2026-11-26) declares CC BY-NC4.0; commercial use requires prior written permission from the copyright holder. This is dataset licensing, separate from MIT repository code.",
+        "zh": "官方数据README在2026-11-26固定修订声明CC BY-NC4.0，商业使用需版权方事先书面许可；这是数据许可，与仓库MIT代码分别适用。"
       },
       "summary": "连续真实室内外全景，提供激光派生网格、点云深度和优化位姿，官方已发布完整数据。",
       "details": {
@@ -7991,10 +8481,12 @@ window.ATLAS_DATA = {
       },
       "notes": {
         "en": [
-          "Mesh-filled regions and point-cloud-supported pixels provide different supervision; report which target and mask were used."
+          "Mesh-filled regions and point-cloud-supported pixels provide different supervision; report which target and mask were used.",
+          "November26 README adds the CC BY-NC4.0 dataset license; file count129 is unchanged. This is a terms clarification, not new depth/pose files or independent GT."
         ],
         "zh": [
-          "网格补洞区域与点云实测支持像素提供不同监督，需报告所用目标与掩码。"
+          "网格补洞区域与点云实测支持像素提供不同监督，需报告所用目标与掩码。",
+          "11月26日README新增数据CC BY-NC4.0声明，文件数129不变；属于条款澄清，不是新增深度／位姿或独立GT。"
         ]
       },
       "evidence": [
@@ -8013,9 +8505,13 @@ window.ATLAS_DATA = {
         {
           "url": "https://jou719.github.io/Holo360D_homepage/",
           "title": "Authors' dataset overview"
+        },
+        {
+          "url": "https://huggingface.co/datasets/ouou123/Holo360D/blob/1830410720d9dc14e9c3a2a37ecaecaa27be43bf/README.md",
+          "title": "November26 official dataset license addition"
         }
       ],
-      "checked": "2026-10-17",
+      "checked": "2026-11-30",
       "collection": "datasets",
       "localizedSummary": {
         "en": "Continuous real indoor/outdoor panoramas with LiDAR-derived mesh/point-cloud depth and refined poses; official full data release is available.",
@@ -8039,17 +8535,19 @@ window.ATLAS_DATA = {
       },
       "datasetNotes": {
         "en": [
-          "Mesh-filled regions and point-cloud-supported pixels provide different supervision; report which target and mask were used."
+          "Mesh-filled regions and point-cloud-supported pixels provide different supervision; report which target and mask were used.",
+          "November26 README adds the CC BY-NC4.0 dataset license; file count129 is unchanged. This is a terms clarification, not new depth/pose files or independent GT."
         ],
         "zh": [
-          "网格补洞区域与点云实测支持像素提供不同监督，需报告所用目标与掩码。"
+          "网格补洞区域与点云实测支持像素提供不同监督，需报告所用目标与掩码。",
+          "11月26日README新增数据CC BY-NC4.0声明，文件数129不变；属于条款澄清，不是新增深度／位姿或独立GT。"
         ]
       },
       "datasetLicense": {
-        "en": "Repository code has MIT; the inspected dataset card has no explicit dataset license metadata. Confirm data terms with authors before redistribution.",
-        "zh": "仓库代码为 MIT；核对的数据卡未注明明确数据许可元信息，重新分发前需向作者确认数据条款。"
+        "en": "Official dataset README revision1830410720d9dc14e9c3a2a37ecaecaa27be43bf (2026-11-26) declares CC BY-NC4.0; commercial use requires prior written permission from the copyright holder. This is dataset licensing, separate from MIT repository code.",
+        "zh": "官方数据README在2026-11-26固定修订声明CC BY-NC4.0，商业使用需版权方事先书面许可；这是数据许可，与仓库MIT代码分别适用。"
       },
-      "sourceChecked": "2026-10-17",
+      "sourceChecked": "2026-11-30",
       "authors": "Unknown",
       "venue": "Dataset / benchmark",
       "aliases": [],
@@ -11517,6 +12015,268 @@ window.ATLAS_DATA = {
         "pdfSha256": "2babb50c793f715f47a14293c8df41c83882dba16db395a7a5d39884d5324955",
         "imageSha256": "35575a742149d00f2d63ed43c33bd30c4da12150430bbb7d3c19707b48b4ab84",
         "verification": "Original complete page and final WebP/thumbnail visually inspected for identity, boundaries, attribution and readable scientific content."
+      }
+    },
+    {
+      "id": "ds_whole",
+      "name": "WHOLE",
+      "title": "WHOLE: Omnidirectional LiDAR–IMU–Panorama Sensor Dataset (GOLD-SLAM)",
+      "authors": [
+        "Weicong Zhang",
+        "Yuan Huang",
+        "Yu Zheng",
+        "Lin Chenxiao",
+        "Yingying Li",
+        "Lilong Fan",
+        "Liangdong Zhuang",
+        "Yufan Chen",
+        "Ruiping Liu",
+        "Junwei Zheng",
+        "Jiaming Zhang"
+      ],
+      "year": 2026,
+      "venue": "GOLD-SLAM companion dataset, arXiv2611.32335v2",
+      "cameras": [
+        "panoramic"
+      ],
+      "tasks": [
+        "slam",
+        "depth"
+      ],
+      "environment": [
+        "indoor",
+        "outdoor"
+      ],
+      "reality": "real",
+      "sensors": [
+        "Insta360X5 stitched ERP",
+        "MID360S LiDAR",
+        "Built-in IMU"
+      ],
+      "sensorLabels": {
+        "en": [
+          "Insta360X5 stitched ERP",
+          "MID360S LiDAR",
+          "Built-in IMU"
+        ],
+        "zh": [
+          "Insta360X5拼接ERP",
+          "MID360S激光雷达",
+          "内置IMU"
+        ]
+      },
+      "groundTruth": [
+        "Raw LiDAR inputs; no released image-depth GT",
+        "Paper endpoint references; public annotations excluded"
+      ],
+      "groundTruthLabels": {
+        "en": [
+          "Raw LiDAR inputs; no released image-depth GT",
+          "Paper endpoint references; public annotations excluded"
+        ],
+        "zh": [
+          "原始LiDAR输入；未发布图像深度GT",
+          "论文端点参考；公开包不含标注"
+        ]
+      },
+      "access": "open",
+      "homepageUrl": "https://huggingface.co/datasets/InSAI-Lab/WHOLE",
+      "paperUrl": "https://arxiv.org/abs/2611.32335v2",
+      "downloadUrl": "https://huggingface.co/datasets/InSAI-Lab/WHOLE/tree/main",
+      "license": {
+        "en": "Public ungated sensor package; no dataset license field or LICENSE verified at0033548fa703b52586a01c41b93f3ece23c0d642. Public download does not establish reuse permission.",
+        "zh": "公开无门控传感器包；固定版本未核实数据许可字段或LICENSE。公开下载不自动确定再使用权限。"
+      },
+      "summary": "20段真实室内外飞行或手持序列发布拼接ERP与LiDAR／IMU；传感器包不含GT，论文端点参考不是已发布连续轨迹。",
+      "details": {
+        "en": {
+          "Released products": "20 sequences, each with sensors.bag,3840x1920/10fps ERP video, frame_time_mapping.csv, sequence.json and conversion metadata; calibration/SHA256 manifests public. No sensor payload downloaded.",
+          "Projection": "Published stitched ERP is1024x512 nominal10Hz in ROS1 bags. Physical fisheye intrinsics do not establish a released raw-fisheye image stream.",
+          "Depth coverage": "MID360S provides raw sparse metric ranges with per-point times, not a released dense ERP depth/mask GT product. The card explicitly excludes GT annotations and evaluation scripts; DAP or Gaussian geometry is estimated.",
+          "Pose references": "Paper Section4.1 uses AprilGrid endpoint-only reference poses. Those annotations are absent from the public sensor package; no independently measured full continuous trajectory or scoring script is established.",
+          "Calibration and time": "Kalibr/AprilGrid lens and camera-IMU space/time calibration; FAST-Calib2 LiDAR-camera extrinsics. rig.yaml defines metric T_A_B and effective ERP center. Use bag_stamp_ns/excluded_reason: not every video frame is in the bag.",
+          "Splits and access": "Weak geometry, high dynamics, omnidirectional, low-light and easy groups overlap; no declared train/test split. Public ungated download; ROS1 scans require livox_ros_driver messages. Data reuse terms remain unverified."
+        },
+        "zh": {
+          "已发布产品": "20段各含sensors.bag、3840×1920／10fps ERP视频、frame_time_mapping.csv、sequence.json及转换元数据，另有标定／SHA256清单；未下载传感器载荷。",
+          "投影": "ROS1包发布1024×512、名义10Hz拼接ERP；提供物理鱼眼内参不证明发布原始鱼眼图像流。",
+          "深度覆盖": "MID360S提供带逐点时间的原始稀疏米制距离，不是已发布稠密ERP深度／掩码GT。数据卡明确不含GT和评测脚本，DAP或高斯几何属于估计。",
+          "位姿参考": "论文4.1节使用AprilGrid端点参考，公开传感器包不含这些标注；未确立独立实测全程连续轨迹及评分脚本。",
+          "标定与时间": "Kalibr／AprilGrid标定镜头及相机—IMU时空参数，FAST-Calib2标定LiDAR—相机外参；rig.yaml定义米制T_A_B和等效ERP中心。用bag_stamp_ns／excluded_reason匹配，并非视频每帧都在包内。",
+          "划分与获取": "弱几何、高动态、全向、低照和简单分组可重叠，未声明训练测试划分；公开无门控下载，ROS1雷达需livox_ros_driver消息定义，数据再使用条款待核实。"
+        }
+      },
+      "notes": {
+        "en": [
+          "Raw sensor measurements are inputs, not independent GT for a simultaneously estimated map.",
+          "Paper endpoint references are not claimed as downloadable annotations."
+        ],
+        "zh": [
+          "原始测量是输入，不是同步估计地图的独立GT。",
+          "论文端点参考未称为可下载标注。"
+        ]
+      },
+      "evidence": [
+        {
+          "url": "https://huggingface.co/datasets/InSAI-Lab/WHOLE",
+          "title": "Official inventory and explicit GT exclusion"
+        },
+        {
+          "url": "https://huggingface.co/datasets/InSAI-Lab/WHOLE/blob/main/calibration/README.md",
+          "title": "Official calibration and frame contract"
+        },
+        {
+          "url": "https://huggingface.co/datasets/InSAI-Lab/WHOLE/blob/main/outdoor_04/sequence.json",
+          "title": "Actual sequence metadata"
+        },
+        {
+          "url": "https://arxiv.org/abs/2611.32335v2",
+          "title": "Original paper endpoint-reference scope"
+        }
+      ],
+      "checked": "2026-11-30",
+      "collection": "datasets",
+      "localizedSummary": {
+        "en": "Twenty real indoor/outdoor UAV or handheld sequences pair released stitched ERP with LiDAR/IMU. The public sensor package excludes GT; paper endpoint references are not a released continuous trajectory.",
+        "zh": "20段真实室内外飞行或手持序列发布拼接ERP与LiDAR／IMU；传感器包不含GT，论文端点参考不是已发布连续轨迹。"
+      },
+      "datasetDetails": {
+        "en": {
+          "Released products": "20 sequences, each with sensors.bag,3840x1920/10fps ERP video, frame_time_mapping.csv, sequence.json and conversion metadata; calibration/SHA256 manifests public. No sensor payload downloaded.",
+          "Projection": "Published stitched ERP is1024x512 nominal10Hz in ROS1 bags. Physical fisheye intrinsics do not establish a released raw-fisheye image stream.",
+          "Depth coverage": "MID360S provides raw sparse metric ranges with per-point times, not a released dense ERP depth/mask GT product. The card explicitly excludes GT annotations and evaluation scripts; DAP or Gaussian geometry is estimated.",
+          "Pose references": "Paper Section4.1 uses AprilGrid endpoint-only reference poses. Those annotations are absent from the public sensor package; no independently measured full continuous trajectory or scoring script is established.",
+          "Calibration and time": "Kalibr/AprilGrid lens and camera-IMU space/time calibration; FAST-Calib2 LiDAR-camera extrinsics. rig.yaml defines metric T_A_B and effective ERP center. Use bag_stamp_ns/excluded_reason: not every video frame is in the bag.",
+          "Splits and access": "Weak geometry, high dynamics, omnidirectional, low-light and easy groups overlap; no declared train/test split. Public ungated download; ROS1 scans require livox_ros_driver messages. Data reuse terms remain unverified."
+        },
+        "zh": {
+          "已发布产品": "20段各含sensors.bag、3840×1920／10fps ERP视频、frame_time_mapping.csv、sequence.json及转换元数据，另有标定／SHA256清单；未下载传感器载荷。",
+          "投影": "ROS1包发布1024×512、名义10Hz拼接ERP；提供物理鱼眼内参不证明发布原始鱼眼图像流。",
+          "深度覆盖": "MID360S提供带逐点时间的原始稀疏米制距离，不是已发布稠密ERP深度／掩码GT。数据卡明确不含GT和评测脚本，DAP或高斯几何属于估计。",
+          "位姿参考": "论文4.1节使用AprilGrid端点参考，公开传感器包不含这些标注；未确立独立实测全程连续轨迹及评分脚本。",
+          "标定与时间": "Kalibr／AprilGrid标定镜头及相机—IMU时空参数，FAST-Calib2标定LiDAR—相机外参；rig.yaml定义米制T_A_B和等效ERP中心。用bag_stamp_ns／excluded_reason匹配，并非视频每帧都在包内。",
+          "划分与获取": "弱几何、高动态、全向、低照和简单分组可重叠，未声明训练测试划分；公开无门控下载，ROS1雷达需livox_ros_driver消息定义，数据再使用条款待核实。"
+        }
+      },
+      "datasetNotes": {
+        "en": [
+          "Raw sensor measurements are inputs, not independent GT for a simultaneously estimated map.",
+          "Paper endpoint references are not claimed as downloadable annotations."
+        ],
+        "zh": [
+          "原始测量是输入，不是同步估计地图的独立GT。",
+          "论文端点参考未称为可下载标注。"
+        ]
+      },
+      "datasetLicense": {
+        "en": "Public ungated sensor package; no dataset license field or LICENSE verified at0033548fa703b52586a01c41b93f3ece23c0d642. Public download does not establish reuse permission.",
+        "zh": "公开无门控传感器包；固定版本未核实数据许可字段或LICENSE。公开下载不自动确定再使用权限。"
+      },
+      "sourceChecked": "2026-11-30",
+      "aliases": [],
+      "cameraSupport": [
+        {
+          "geometry": "panoramic",
+          "route": "stitched",
+          "availability": "released",
+          "note": {
+            "en": "Released stitched ERP video and ROS images; lens intrinsics do not establish a raw-fisheye image product.",
+            "zh": "已发布拼接ERP视频与ROS图像；镜头内参不证明原始鱼眼图像产品。"
+          },
+          "evidence": [
+            "https://huggingface.co/datasets/InSAI-Lab/WHOLE",
+            "https://huggingface.co/datasets/InSAI-Lab/WHOLE/blob/main/calibration/README.md"
+          ]
+        }
+      ],
+      "projectionSubtypes": [],
+      "additionalSupport": [],
+      "nativePanoramic": false,
+      "cameraReview": "focused_primary_source_review_2026-11-30",
+      "annotations": {
+        "depth": {
+          "status": "no",
+          "provenance": [],
+          "note": {
+            "en": "The public package explicitly excludes GT annotations. Raw sparse LiDAR is sensor input, not a released image-depth/mask reference; DAP/maps do not supply independent blind-zone truth.",
+            "zh": "公开包明确不含GT；原始稀疏LiDAR是输入，不是已发布图像深度／掩码参考，DAP／地图不提供独立盲区真值。"
+          }
+        },
+        "trajectory": {
+          "status": "no",
+          "provenance": [],
+          "note": {
+            "en": "Paper AprilGrid reference poses cover endpoints only and are not included in the public sensor package; no released continuous-trajectory GT.",
+            "zh": "论文AprilGrid仅端点参考且未包含在公开传感器包中，未发布连续轨迹GT。"
+          }
+        },
+        "evidence": [
+          "https://huggingface.co/datasets/InSAI-Lab/WHOLE",
+          "https://arxiv.org/abs/2611.32335v2"
+        ],
+        "checked": "2026-11-30"
+      },
+      "curation": {
+        "tier": "specialized",
+        "rank": 13,
+        "scope": {
+          "en": "Panoramic LiDAR-inertial-visual capture under weak geometry, fast motion and low light",
+          "zh": "弱几何、快速运动和低照下全景激光惯性视觉采集"
+        },
+        "reason": {
+          "en": "Public20-sequence sensor resource, but no released GT/evaluator and unverified data terms. Keep after established/common benchmarks; endpoint paper evaluation is not continuous trajectory truth.",
+          "zh": "公开20段传感器资源，但未发布GT／评分器、数据条款待核实；排在经典／常用基准后，端点评测不等于连续轨迹真值。"
+        },
+        "evidence": [
+          {
+            "url": "https://huggingface.co/datasets/InSAI-Lab/WHOLE",
+            "title": "Official inventory and explicit GT exclusion"
+          },
+          {
+            "url": "https://huggingface.co/datasets/InSAI-Lab/WHOLE/blob/main/calibration/README.md",
+            "title": "Official calibration and frame contract"
+          }
+        ],
+        "checked": "2026-11-30"
+      },
+      "figure": {
+        "image": "assets/datasets/ds_whole.webp",
+        "thumbnail": "assets/datasets/ds_whole-thumb.webp",
+        "sourceType": "author-project-image",
+        "sourcePageUrl": "https://huggingface.co/datasets/InSAI-Lab/WHOLE",
+        "sourceUrl": "https://huggingface.co/datasets/InSAI-Lab/WHOLE/resolve/0033548fa703b52586a01c41b93f3ece23c0d642/assets/outdoor_04-overview.webp",
+        "paperUrl": "https://arxiv.org/abs/2611.32335v2",
+        "sourceTitle": "WHOLE official outdoor_04 recorded panorama preview",
+        "figureLabel": "Official outdoor_04 RGB panel",
+        "caption": {
+          "en": "Recorded outdoor_04 panorama from official WHOLE preview; reconstructed map/route panel excluded. No depth or pose GT shown.",
+          "zh": "WHOLE官方预览中的outdoor_04原始全景RGB；排除重建地图／路线部分，未展示深度或位姿GT。"
+        },
+        "credit": {
+          "en": "Source: InSAI-Lab / WHOLE authors, official outdoor_04 preview; left RGB panel cropped for literature review.",
+          "zh": "来源：InSAI-Lab／WHOLE作者，官方outdoor_04预览；为文献介绍取左侧RGB面板。"
+        },
+        "kind": "dataset-preview",
+        "verified": true,
+        "sourceChecked": "2026-11-30",
+        "sourceLicense": "Original author preview; no explicit preview-image reuse license verified. Dataset download access is separate from reuse rights.",
+        "verificationNote": "Original composite, final RGB crop and thumbnail individually viewed; reconstructed map panel excluded. No generated illustration or GT claim.",
+        "cropBoxPixels": [
+          0,
+          0,
+          712,
+          352
+        ],
+        "imageSize": [
+          712,
+          352
+        ],
+        "sourceSize": [
+          1424,
+          352
+        ],
+        "imageSha256": "85f49110b8766d67726b45064e7aeee15c14f0e65bd45778708f8ece765b7a74",
+        "sourceSha256": "f29e3f610651d53b3aaa1b101f1a741849661de1ada78c0a35aaee559aced833"
       }
     },
     {
@@ -22227,11 +22987,11 @@ window.ATLAS_DATA = {
   ],
   "stats": {
     "depth": 42,
-    "slam": 40,
-    "datasets": 42,
+    "slam": 41,
+    "datasets": 44,
     "panoramicDepth": 29,
-    "panoramicSLAM": 17,
-    "paperFigures": 82,
-    "datasetFigures": 42
+    "panoramicSLAM": 18,
+    "paperFigures": 83,
+    "datasetFigures": 44
   }
 };

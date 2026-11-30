@@ -1164,5 +1164,54 @@
       "https://ranolabs.com/Blog/spatial-foundry"
     ],
     "checked": "2026-11-23"
+  },
+  "ds_whole": {
+    "depth": {
+      "status": "no",
+      "provenance": [],
+      "note": {
+        "en": "The public package explicitly excludes GT annotations. Raw sparse LiDAR is sensor input, not a released image-depth/mask reference; DAP/maps do not supply independent blind-zone truth.",
+        "zh": "公开包明确不含GT；原始稀疏LiDAR是输入，不是已发布图像深度／掩码参考，DAP／地图不提供独立盲区真值。"
+      }
+    },
+    "trajectory": {
+      "status": "no",
+      "provenance": [],
+      "note": {
+        "en": "Paper AprilGrid reference poses cover endpoints only and are not included in the public sensor package; no released continuous-trajectory GT.",
+        "zh": "论文AprilGrid仅端点参考且未包含在公开传感器包中，未发布连续轨迹GT。"
+      }
+    },
+    "evidence": [
+      "https://huggingface.co/datasets/InSAI-Lab/WHOLE",
+      "https://arxiv.org/abs/2611.32335v2"
+    ],
+    "checked": "2026-11-30"
+  },
+  "ds_egodepth_bench": {
+    "depth": {
+      "status": "unknown",
+      "provenance": [
+        "estimated"
+      ],
+      "note": {
+        "en": "Paper/SDK describes camera2 metric Z from learned active-IR stereo with consistency filtering (authors call it GT). Full numeric host returned401, so downloadable depth/mask coverage remains unconfirmed; source is estimated reference, not independent dense measured truth.",
+        "zh": "论文／SDK描述由学习式主动IR双目与一致性筛选生成相机2米制Z（作者称GT）；完整数值入口401，深度／掩码可获取覆盖待核实；来源是估计参考，不是独立稠密实测真值。"
+      }
+    },
+    "trajectory": {
+      "status": "no",
+      "provenance": [],
+      "note": {
+        "en": "Public contract supplies static camera-to-rig extrinsics, not a documented time-varying independent trajectory GT product.",
+        "zh": "公开约定提供静态相机到rig外参，未记录随时间变化的独立轨迹GT产品。"
+      }
+    },
+    "evidence": [
+      "https://arxiv.org/abs/2611.30734v1",
+      "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md",
+      "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench"
+    ],
+    "checked": "2026-11-30"
   }
 }

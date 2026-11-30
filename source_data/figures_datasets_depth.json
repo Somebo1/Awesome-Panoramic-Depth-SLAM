@@ -563,5 +563,37 @@
     "imageSha256": "61f386e934940e2fa84162b74135d568d44080aee6654fd6a8aad252efbfe2de",
     "verification": "Original complete page and final WebP/thumbnail visually inspected for identity, boundaries, attribution and readable scientific content.",
     "sourcePageUrl": "https://arxiv.org/abs/2611.17318v1"
+  },
+  "ds_egodepth_bench": {
+    "thumbnail": "assets/datasets/ds_egodepth_bench-thumb.webp",
+    "image": "assets/datasets/ds_egodepth_bench.webp",
+    "paperUrl": "https://arxiv.org/pdf/2611.30734v1",
+    "sourcePageUrl": "https://arxiv.org/abs/2611.30734v1",
+    "sourceType": "paper-pdf",
+    "page": 1,
+    "figureLabel": "Figure 1",
+    "caption": {
+      "en": "Training-site example: six fisheye RGB views and stereo-derived camera2 Z reference. Gray is unsupported; display saturates at0.25–2m. Not independent dense measured truth.",
+      "zh": "训练场所示例：六路鱼眼RGB与双目重建相机2 Z参考；灰色无有效参考，色标在0.25–2m饱和，并非独立稠密实测真值。"
+    },
+    "credit": {
+      "en": "Source: Yuan Gao et al., EgoDepth-Bench, original Figure1; cropped/resized for literature review.",
+      "zh": "来源：Yuan Gao等，EgoDepth-Bench原Figure1；为文献介绍裁剪缩放。"
+    },
+    "kind": "dataset-preview",
+    "verified": true,
+    "cropBox": [
+      311,
+      174,
+      558,
+      326
+    ],
+    "originalCaption": "Fig. 1. EgoDepth-Bench records head-worn interaction at37 physical sites.",
+    "sourceLicense": "Original authors retain figure rights; arXiv nonexclusive-distrib does not establish blanket permissive figure reuse. Software/data terms are separate.",
+    "reviewedAt": "2026-11-30",
+    "selectionNotes": "Original complete page, final WebP and thumbnail individually visually inspected; entire overview/sample panel, legends and labels retained.",
+    "pdfSha256": "f09fc05210dc314eef4876f205fab18d42c9f1d5b6d45ccfbc9d16d9a1d493fb",
+    "imageSha256": "9e0435d8183b1bd143ae4fcafed527113d43dfda4c092f3af2657e3711297bd7",
+    "verification": "Visually checked original full page and final encoded crop/thumbnail for identity, bounds, readable content, labels and reference-vs-estimate wording."
   }
 }

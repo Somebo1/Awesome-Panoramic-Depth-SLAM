@@ -1547,5 +1547,111 @@
   families["single-image fisheye depth adaptation"]="单图鱼眼深度适配";
   zhRecords.pager[3].push("11月10日arXiv v3新增Holo360D评测列及消融／协议说明，原v2的9个DAP比较单元数值不变，包括Matterport3D360的δ₁例外；修订不等于新权重或新数据发布。原Figure2配图已固定指向PDF v2，与本地指纹一致。");
   zhRecords.okvis2x2025[3].push("11月11日官方提交a246c7a将等距、径向切向及针孔相机的参数向量检查由cols()改为size()；这是标定参数处理修复，不是新增ERP／相机模式，也未独立证明精度提升。");
+  // Reviewed incremental evidence and releases: 2026-11-30.
+  Object.assign(summaries, {
+  "goldslam2026": "Fuses ERP, LiDAR and IMU for spherical tracking and Gaussian mapping, with blind-zone visual constraints, DAP-assisted initialization and depth-aware extension/pruning. Estimator source remains pending.",
+  "defdvo2026": "A DPVO-style ERP odometry model with spherical-prior deformable features, seam-aware optimization and sparse inverse radial range. Training/evaluation code and weights released November26; monocular scale ambiguity and future loop closure remain."
+});
+  Object.assign(zhRecords, {
+  "goldslam2026": [
+    "按时间对齐的完整ERP RGB、米制LiDAR和IMU；不是纯RGB深度模型。",
+    "输出世界系IMU估计位姿、惯性状态与增量3D高斯地图，可渲染ERP RGB和径向深度。",
+    "LiDAR测距与IMU支持公制，DAP仅在测距重叠区校准，不能独立验证盲区几何。",
+    [
+      "完整ERP、LiDAR与IMU是外部输入，双鱼眼硬件不证明原始鱼眼、独立针孔或立体模式。",
+      "LiDAR点面和惯性传播约束公制；盲区三角化光流方位补充PBU光度更新。",
+      "DAP盲区径向深度经LiDAR重叠区中位数比例对齐，仍是预测，不是独立稠密GT。",
+      "主重建比较用512×384、水平97度前视图；Depth-L1对可用LiDAR计算径向误差，不证明全球面盲区深度精度。",
+      "WHOLE含20段室内外序列；论文AprilGrid端点参考不是全程轨迹GT，公开包明确不含GT和评测脚本。",
+      "嵌入式降低分辨率和SH阶数，异步建图且4段OOM；回放、前端Hz和后端关键帧／秒须区分。",
+      "未展示全局回环实现，名称SLAM不自动增加回环能力。",
+      "固定官方提交仅8个README／项目演示文件；估计器、权重和实现许可仍待发布或核实。",
+      "截至2026-11-30，论文／项目与WHOLE传感器包公开，GOLD-SLAM估计器仍待发布。"
+    ]
+  ],
+  "defdvo2026": [
+    "有序完整ERP RGB视频；不输入深度、IMU或运行轨迹。",
+    "DPVO.terminate导出相机到世界轨迹，内部世界到相机patch图联合优化稀疏逆径向距离；导出顺序tx ty tz qx qy qz qw。",
+    "相对单目几何；训练位姿损失和轨迹评测均使用Sim(3)对齐。米制源标签与以米报告ATE不证明推理绝对米制。",
+    [
+      "论文明确外部完整ERP输入；TartanAir六个源面是共心渲染产品，不构成物理立体输入。",
+      "稀疏逆径向距离替代逆光轴Z；patch候选限制在±75度纬度内以避极点，不能宣称每个球面像素都有稠密深度。",
+      "仅用TartanAirV2合成ERP训练；真实360DVO基准是SfM参考，不是独立跟踪真值，两个TartanAir评测划分分别保留。",
+      "训练位姿损失与ATE均作Sim(3)对齐；论文支持相对轨迹精度，未证明绝对米制或直接DAP深度优劣。",
+      "论文明确将回环与全局优化列为未来工作，因此按VO收录，不标为已有回环SLAM。",
+      "WACV2027录用来自作者arXiv说明，最终论文集未核实，不当作已经出版或重复新条目。",
+      "11月26日官方提交发布实际估计器、训练和评测代码，v1.0与Hugging Face发布DEFDVO.pth；取代11月23日仅README状态，本站未下载权重或运行。",
+      "DPVO.terminate把内部世界到相机状态取逆，导出相机到世界；cx=0.75W−0.5而非图心，360DVO评分另作−90度偏航坐标修正。",
+      "公开源码保留单位射线、逆径向距离及水平环绕，ATE／RPE经Sim(3)对齐；代码发布不消除单目尺度歧义，也不增加回环。"
+    ]
+  ]
+});
+  Object.assign(specifications, {
+  "goldslam2026": {
+    "input": {
+      "frames": "按时间对齐的完整ERP RGB、米制LiDAR和IMU；不是纯RGB深度模型。",
+      "projection": "外部直接输入完整360×180 ERP用于球面跟踪与高斯渲染；双鱼眼硬件不证明原始鱼眼估计器接口。",
+      "intrinsics": "需要ERP单位射线几何、镜头标定、相机—IMU时空参数和LiDAR—相机外参。",
+      "resolution": "主配置1024×512、10Hz，每五帧选建图关键帧、每轮最多70优化视图；嵌入式512×256 ERP／DAP。",
+      "extrinsics": "需标定米制LiDAR—相机—IMU变换，未核实未标定纯RGB模式。",
+      "imu": "需要，用于惯性传播和测距／视觉更新。",
+      "gravity": "惯性状态包含重力。",
+      "synchronization": "需时间戳和时空对齐；拼接视差与同步误差仍是限制。"
+    },
+    "output": {
+      "primary": "输出世界系IMU估计位姿、惯性状态与增量3D高斯地图，可渲染ERP RGB和径向深度。",
+      "point_map": "高斯均值／协方差及测距支持几何，未核实独立稠密点图头。",
+      "normal": "未记录独立法线头。",
+      "confidence": "PBU为光度更新加权，不是校准逐像素深度误差界。",
+      "camera_parameters": "估计位姿与惯性状态，标定和外参需给定。",
+      "depth_convention": "R=‖P相机‖是欧氏径向距离，不是光轴Z；LiDAR稀疏测量监督覆盖区，DAP经重叠区中位数比例对齐初始化盲区，盲区仍为推断。",
+      "metric_status": "LiDAR测距与惯性约束支持公制。",
+      "pose_output": "输出世界系IMU位姿、速度、偏置和重力，相机位姿由标定变换得到；未核实全局回环。",
+      "runtime": "作者主平台i7-14700KF／64GB与RTX5090 D v2／24GB；Orin NX16GB以1倍速回放异步跟踪建图，WHOLE完成序列平均前端6.40Hz、后端0.51关键帧／秒，并非端到端10FPS。37段中4段OOM；平均PSNR19.51对主配置25.31dB，整机峰值14.82GiB，本站未运行。"
+    }
+  },
+  "defdvo2026": {
+    "input": {
+      "frames": "有序完整ERP RGB视频；不输入深度、IMU或运行轨迹。",
+      "projection": "特征、相关性与球面BA均处理2:1 ERP；未核实原始鱼眼或独立针孔模式。",
+      "intrinsics": "公开equirect_intrinsics为fx=W／(2π)、fy=H／π、cx=0.75W−0.5、cy=0.5H−0.5，采用TartanAirV2前向方位和像素中心；360DVO评分另作−90度偏航修正，不是针孔标定。",
+      "resolution": "2048×1024训练源ERP按0.5倍处理；默认每帧192个patch、0.5倍推理，360DVO由3840×1920降为1920×960。",
+      "extrinsics": "无需给定外参、相机基线或已有地图。",
+      "imu": "无需。",
+      "gravity": "未记录实测重力输入。",
+      "synchronization": "有序单路图像，原视频10FPS与模型报告的7.1FPS推理不同。"
+    },
+    "output": {
+      "primary": "DPVO.terminate导出相机到世界轨迹，内部世界到相机patch图联合优化稀疏逆径向距离；导出顺序tx ty tz qx qy qz qw。",
+      "point_map": "可由逆距离反投影稀疏patch几何，未核实独立稠密深度或点图产品。",
+      "normal": "未记录表面法线输出。",
+      "confidence": "学习匹配权重，不是已校准的深度置信度。",
+      "camera_parameters": "估计位姿，不预测原始相机标定。",
+      "depth_convention": "每个patch保存d=1/‖P‖，是全景欧氏逆径向距离，替换DPVO逆Z；水平残差按ERP宽度环绕，正逆距离不能当正相机Z。",
+      "metric_status": "尺度不变／相对单目几何，训练和轨迹评测含Sim(3)对齐。",
+      "pose_output": "输出相机估计轨迹，保留相似变换歧义。",
+      "runtime": "作者在RTX A5000、192patch、1920×960下报告7.1FPS；全分辨率约450ms／帧，半分辨率约140ms／帧，本站未运行。"
+    }
+  }
+});
+  Object.assign(licenses, {
+  "goldslam2026": {
+    "code": "未核实估计器实现许可；项目演示资源不等于估计器源码。",
+    "weights": "未核实GOLD-SLAM权重，DAP及其他依赖保留各自条款。"
+  },
+  "defdvo2026": {
+    "code": "主体实现MIT；dpvo／lietorch另为BSD-3-Clause，第三方保留各自条款。",
+    "weights": "官方buraks1／DEFDVO模型卡声明DEFDVO.pth为MIT，训练数据与依赖另有条款。"
+  }
+});
+  Object.assign(environments, {
+  "goldslam2026": "论文使用FAST-LIVO2式误差状态前端、DAP与球面高斯建图；主工作站和降配Jetson配置不同，未核实可安装估计器，本轮未运行。",
+  "defdvo2026": "公开environment.yml固定Python3.12、torch2.10.0+cu130、torchvision0.25.0、eigen5.0.1和torch-scatter2.1.2；自定义CUDA／ERP-BA／相关性扩展需nvcc。论文H100训练120k步，本轮未安装或推理。"
+});
+  families["panoramic LiDAR-inertial-visual odometry and incremental Gaussian mapping"]="全景激光惯性视觉里程计与增量高斯建图";
+  families["patch-based learning visual odometry with ERP seam-aware bundle adjustment"]="带ERP接缝球面BA的patch学习式里程计";
+  zhRecords.any3r2026[3].push("本轮补查11月20日v2与11月23／27日README：射线角坐标同时用于旋转和绝对位置编码；Acc为Sim(3)＋ICP后最近邻重建误差，姿态AUC15／30取相对旋转与平移方向误差较大者，FIORD镜头为200度；移除论文Any3R*变体不代表新权重或新相机模式。原Figure3保持v1来源。");
+  zhRecords.cosphereslam2026[3].push("本轮补查11月22日v2：作者末尾顺序改为Liang Li、Baoru Huang，并加通讯作者信息；全文差异未见算法或评测改变。官网估计器仍待发布，原Figure2保持v1来源。");
+  summaries.any3r2026 = "Calibrated ray angles condition both rotary and absolute positional encodings, with solid-angle supervision, to fuse ERP, fisheye and pinhole views into relative range, points and poses. Calibration is required and global scale remains arbitrary.";
   window.ATLAS_I18N = { ui, summaries, zhRecords, families, licenses, environments, specifications };
 })();

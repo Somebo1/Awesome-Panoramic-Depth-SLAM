@@ -1472,8 +1472,8 @@
     "paperUrl": "https://arxiv.org/abs/2604.22482",
     "downloadUrl": "https://huggingface.co/datasets/ouou123/Holo360D/tree/main",
     "license": {
-      "en": "Repository code has MIT; the inspected dataset card has no explicit dataset license metadata. Confirm data terms with authors before redistribution.",
-      "zh": "仓库代码为 MIT；核对的数据卡未注明明确数据许可元信息，重新分发前需向作者确认数据条款。"
+      "en": "Official dataset README revision1830410720d9dc14e9c3a2a37ecaecaa27be43bf (2026-11-26) declares CC BY-NC4.0; commercial use requires prior written permission from the copyright holder. This is dataset licensing, separate from MIT repository code.",
+      "zh": "官方数据README在2026-11-26固定修订声明CC BY-NC4.0，商业使用需版权方事先书面许可；这是数据许可，与仓库MIT代码分别适用。"
     },
     "summary": {
       "en": "Continuous real indoor/outdoor panoramas with LiDAR-derived mesh/point-cloud depth and refined poses; official full data release is available.",
@@ -1497,10 +1497,12 @@
     },
     "notes": {
       "en": [
-        "Mesh-filled regions and point-cloud-supported pixels provide different supervision; report which target and mask were used."
+        "Mesh-filled regions and point-cloud-supported pixels provide different supervision; report which target and mask were used.",
+        "November26 README adds the CC BY-NC4.0 dataset license; file count129 is unchanged. This is a terms clarification, not new depth/pose files or independent GT."
       ],
       "zh": [
-        "网格补洞区域与点云实测支持像素提供不同监督，需报告所用目标与掩码。"
+        "网格补洞区域与点云实测支持像素提供不同监督，需报告所用目标与掩码。",
+        "11月26日README新增数据CC BY-NC4.0声明，文件数129不变；属于条款澄清，不是新增深度／位姿或独立GT。"
       ]
     },
     "evidence": [
@@ -1519,9 +1521,13 @@
       {
         "url": "https://jou719.github.io/Holo360D_homepage/",
         "title": "Authors' dataset overview"
+      },
+      {
+        "url": "https://huggingface.co/datasets/ouou123/Holo360D/blob/1830410720d9dc14e9c3a2a37ecaecaa27be43bf/README.md",
+        "title": "November26 official dataset license addition"
       }
     ],
-    "checked": "2026-10-17"
+    "checked": "2026-11-30"
   },
   {
     "id": "ds_panocarla",
@@ -1766,5 +1772,128 @@
       }
     ],
     "checked": "2026-11-23"
+  },
+  {
+    "id": "ds_egodepth_bench",
+    "name": "EgoDepth-Bench",
+    "title": "EgoDepth-Bench: Benchmarking Metric Depth for Egocentric Manipulation",
+    "authors": [
+      "Yuan Gao",
+      "Dongchen Wei",
+      "Xinyang Lin",
+      "Shuhua Cao",
+      "Xueliang Guo",
+      "Zhuohan Li",
+      "Yihao Wang"
+    ],
+    "year": 2026,
+    "venue": "arXiv2611.30734v1, submitted2026-11-23",
+    "cameras": [
+      "fisheye",
+      "wide",
+      "multi"
+    ],
+    "tasks": [
+      "depth"
+    ],
+    "environment": [
+      "indoor"
+    ],
+    "reality": "real",
+    "sensors": [
+      "Six synchronized fisheye RGB cameras",
+      "Five Gemini336L active-IR stereo modules"
+    ],
+    "sensorLabels": {
+      "en": [
+        "Six synchronized fisheye RGB cameras",
+        "Five Gemini336L active-IR stereo modules"
+      ],
+      "zh": [
+        "六路同步鱼眼RGB",
+        "五组Gemini336L主动红外双目"
+      ]
+    },
+    "groundTruth": [
+      "Paper/SDK stereo-derived camera2 Z reference; full access unconfirmed",
+      "Static rig extrinsics, not trajectory GT"
+    ],
+    "groundTruthLabels": {
+      "en": [
+        "Paper/SDK stereo-derived camera2 Z reference; full access unconfirmed",
+        "Static rig extrinsics, not trajectory GT"
+      ],
+      "zh": [
+        "论文／SDK双目重建相机2 Z参考，完整获取待核实",
+        "静态rig外参，不是轨迹GT"
+      ]
+    },
+    "access": "restricted",
+    "homepageUrl": "https://egodepth-bench.github.io/",
+    "paperUrl": "https://arxiv.org/abs/2611.30734v1",
+    "downloadUrl": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench",
+    "license": {
+      "en": "Official README/DATA.md declares dataset CC BY-SA4.0 and original SDK/evaluator Apache-2.0. Unauthenticated Hugging Face API/card returned401; actual archive access and matching terms remain unverified.",
+      "zh": "官方README／DATA.md声明数据CC BY-SA4.0、原SDK／评分器Apache-2.0；未认证Hugging Face API／数据卡返回401，实际压缩包获取和匹配条款待核实。"
+    },
+    "summary": {
+      "en": "Six synchronized native fisheye views and camera2 metric Z references for real manipulation. References come from learned active-IR stereo; complete numeric access is unconfirmed, so this new resource remains pending.",
+      "zh": "六路同步原始鱼眼用于真实操作深度评测，相机2米制Z参考来自学习式主动IR双目；完整数值获取未确认，作为待核实新资源。"
+    },
+    "details": {
+      "en": {
+        "Scope and projection": "941233 synchronized timestamps,1155 recordings,37 physical sites and8.72hours with five participants. Double-sphere fisheye: camera2 about163deg horizontal/136deg vertical, over200deg diagonal. No full ERP product documented.",
+        "Depth construction": "FoundationStereo estimates five active-IR disparities, fused into camera2 after onboard-depth consistency, visibility and positive-Z filtering. All retained values come from learned IR stereo: authors call this GT, but it is not independent dense laser truth.",
+        "Depth contract": "SDK:512x416 float16 optical-axis Z in metres, promoted to float32; True=valid. Only camera2 has reference depth. Range=Z/unit_ray_z only for positive ray_z. Mean reference support66.9% of pixels;83.1% convex-hull area is not valid-pixel coverage.",
+        "Calibration and time": "Six RGB/five IR stereo modules share30Hz hardware triggering. Per-camera double-sphere parameters, original timestamps and static metric camera-to-rig transforms are documented. Rig extrinsics are not a moving trajectory GT.",
+        "Splits and scoring": "Site-disjoint24/5/8 train/validation/test,609652/134637/196944 timestamps. Training anchors3Hz, validation/test1Hz;6574test anchors. Score0.25–2m reference support, pool pixels per site then weight sites equally, report coverage with error. Oracle target-depth alignment is a separate protocol.",
+        "Physical validation": "Ball-bar spacing499.9903mm: median absolute spacing error1.27mm over1220 accepted reconstructions. This is a selected physical-validation test, not a universal per-pixel millimetre accuracy guarantee.",
+        "Release and access": "Public SDK/evaluator and interactive RGB-depth examples verified. DATA.md describes12-anchor starter and1195 full-release shards,454.75GB compressed; official Hugging Face API and raw card both returned401. No gate bypass, starter/full archive or numeric annotation payload fetched; complete coverage unconfirmed."
+      },
+      "zh": {
+        "范围与投影": "5位参与者，941233个同步时间戳、1155段、37个实体场所、8.72小时。双球鱼眼相机2水平约163度／垂直136度、对角超过200度；未记录完整ERP产品。",
+        "深度构建": "FoundationStereo估计五组主动IR视差，经板载深度一致性、可见性及正Z筛选融合到相机2。保留值全部来自学习式IR双目；作者称GT，但不是独立稠密激光真值。",
+        "深度约定": "SDK为512×416、float16米制光轴Z，读取升float32，True为有效。仅相机2有参考；仅ray_z>0时range=Z／ray_z。平均有效像素66.9%，83.1%凸包面积不是有效覆盖。",
+        "标定与时间": "六路RGB／五组IR双目共用30Hz硬触发；提供逐相机双球参数、原始时间戳及静态米制相机到rig变换，rig外参不是运动轨迹GT。",
+        "划分与评分": "场所互斥训练／验证／测试24／5／8个，对应609652／134637／196944时间戳。训练3Hz、验证测试1Hz锚点，测试6574个；在0.25–2m参考支持上评分，场所内汇总像素后场所等权，误差须带预测覆盖。真值对齐属于另一协议。",
+        "物理验证": "球心距499.9903mm的球杆，1220次通过筛选的重建中位绝对间距误差1.27mm；只说明特定物理验证，不代表普遍逐像素毫米精度。",
+        "发布与获取": "已核实公开SDK／评分器及交互RGB—深度示例；DATA.md描述12锚点入门包及1195完整分片、压缩454.75GB，但官方HF API和原始数据卡均401。未绕过门控、未获取入门／完整包和数值标注，完整覆盖待核实。"
+      }
+    },
+    "notes": {
+      "en": [
+        "Learned active-IR reconstruction and filtering are estimated reference provenance, not independent dense measured truth.",
+        "Static rig calibration, reference-depth oracle alignment and prediction coverage are distinct; full archive access is still unconfirmed.",
+        "Indoor manipulation scenes are documented in paper/site examples; the complete site-by-site environment inventory could not be inspected behind the numeric-data access limit. No additional outdoor scope is inferred."
+      ],
+      "zh": [
+        "学习式主动IR重建和筛选属于估计参考来源，不是独立稠密实测真值。",
+        "静态rig标定、参考深度对齐和预测覆盖需区分；完整包获取仍待核实。",
+        "论文／官网示例明确室内操作场景；完整逐场所环境清单受数值访问限制未核实，不推断额外室外范围。"
+      ]
+    },
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2611.30734v1",
+        "title": "Original construction, support and validation scope"
+      },
+      {
+        "url": "https://egodepth-bench.github.io/",
+        "title": "Official examples and protocol"
+      },
+      {
+        "url": "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md",
+        "title": "Official SDK geometry, split and acquisition contract"
+      },
+      {
+        "url": "https://github.com/Chris004869/EgoDepth-Bench",
+        "title": "Actual public SDK and license declarations"
+      },
+      {
+        "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench",
+        "title": "Official data host; unauthenticated API/card401"
+      }
+    ],
+    "checked": "2026-11-30"
   }
 ]

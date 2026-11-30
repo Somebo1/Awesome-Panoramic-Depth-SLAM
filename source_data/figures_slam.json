@@ -1234,5 +1234,37 @@
     "pdfSha256": "79f0615ee716a76ea991e65af22450ee34d4460178f44d1c4ff98c87d7d85938",
     "imageSha256": "e35e2d2747082aa02027da9968b73dccf33997252291ca396f2727536aefe339",
     "verification": "Original complete page and final WebP/thumbnail visually inspected for identity, boundaries, attribution and readable scientific content."
+  },
+  "goldslam2026": {
+    "thumbnail": "assets/papers/goldslam2026-thumb.webp",
+    "image": "assets/papers/goldslam2026.webp",
+    "paperUrl": "https://arxiv.org/pdf/2611.32335v2",
+    "sourcePageUrl": "https://arxiv.org/abs/2611.32335v2",
+    "sourceType": "paper-pdf",
+    "page": 3,
+    "figureLabel": "Figure 2",
+    "caption": {
+      "en": "Original overview: ERP, LiDAR and IMU feed spherical tracking and depth-aware Gaussian mapping, including predicted DAP blind-zone range.",
+      "zh": "原方法总览：ERP、LiDAR与IMU用于球面跟踪和深度感知高斯建图，盲区含DAP预测距离。"
+    },
+    "credit": {
+      "en": "Source: Weicong Zhang et al., GOLD-SLAM v2, original Figure2; cropped/resized for literature review.",
+      "zh": "来源：Weicong Zhang等，GOLD-SLAM v2原Figure2；为文献介绍裁剪缩放。"
+    },
+    "kind": "method",
+    "verified": true,
+    "cropBox": [
+      59,
+      58,
+      529,
+      226
+    ],
+    "originalCaption": "Figure 2. Overview of GOLD-SLAM.",
+    "sourceLicense": "Original authors retain figure rights; arXiv nonexclusive-distrib does not establish blanket permissive figure reuse. Software/data terms are separate.",
+    "reviewedAt": "2026-11-30",
+    "selectionNotes": "Original complete page, final WebP and thumbnail individually visually inspected; entire overview/sample panel, legends and labels retained.",
+    "pdfSha256": "2a9b6cfc245d43b5cf1c39ee996de8f9ae8059ab86e75a30acca291f8fe60c1c",
+    "imageSha256": "43992b06335cdb65fb17684c942a2afd4a8330f6cd9bebb6bbf7bf24bc0c65b3",
+    "verification": "Visually checked original full page and final encoded crop/thumbnail for identity, bounds, readable content, labels and reference-vs-estimate wording."
   }
 }

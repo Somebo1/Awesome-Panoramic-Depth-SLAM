@@ -752,5 +752,44 @@
     "sourceLicense": "Official dataset README says CC BY-NC-SA 4.0; Hugging Face metadata says MIT. Reuse terms conflict and require maintainer clarification.",
     "verificationNote": "Individually viewed the official original image and resulting WebP preview. Preserved the complete scene montage or full 2:1 frame; no generated illustration, no method estimate relabeled as truth.",
     "sourceSha256": "eaac2c9fb63590e95c067d061bd5751fe4ed47b9d22009e732110e58803420c6"
+  },
+  "ds_whole": {
+    "image": "assets/datasets/ds_whole.webp",
+    "thumbnail": "assets/datasets/ds_whole-thumb.webp",
+    "sourceType": "author-project-image",
+    "sourcePageUrl": "https://huggingface.co/datasets/InSAI-Lab/WHOLE",
+    "sourceUrl": "https://huggingface.co/datasets/InSAI-Lab/WHOLE/resolve/0033548fa703b52586a01c41b93f3ece23c0d642/assets/outdoor_04-overview.webp",
+    "paperUrl": "https://arxiv.org/abs/2611.32335v2",
+    "sourceTitle": "WHOLE official outdoor_04 recorded panorama preview",
+    "figureLabel": "Official outdoor_04 RGB panel",
+    "caption": {
+      "en": "Recorded outdoor_04 panorama from official WHOLE preview; reconstructed map/route panel excluded. No depth or pose GT shown.",
+      "zh": "WHOLE官方预览中的outdoor_04原始全景RGB；排除重建地图／路线部分，未展示深度或位姿GT。"
+    },
+    "credit": {
+      "en": "Source: InSAI-Lab / WHOLE authors, official outdoor_04 preview; left RGB panel cropped for literature review.",
+      "zh": "来源：InSAI-Lab／WHOLE作者，官方outdoor_04预览；为文献介绍取左侧RGB面板。"
+    },
+    "kind": "dataset-preview",
+    "verified": true,
+    "sourceChecked": "2026-11-30",
+    "sourceLicense": "Original author preview; no explicit preview-image reuse license verified. Dataset download access is separate from reuse rights.",
+    "verificationNote": "Original composite, final RGB crop and thumbnail individually viewed; reconstructed map panel excluded. No generated illustration or GT claim.",
+    "cropBoxPixels": [
+      0,
+      0,
+      712,
+      352
+    ],
+    "imageSize": [
+      712,
+      352
+    ],
+    "sourceSize": [
+      1424,
+      352
+    ],
+    "imageSha256": "85f49110b8766d67726b45064e7aeee15c14f0e65bd45778708f8ece765b7a74",
+    "sourceSha256": "f29e3f610651d53b3aaa1b101f1a741849661de1ada78c0a35aaee559aced833"
   }
 }

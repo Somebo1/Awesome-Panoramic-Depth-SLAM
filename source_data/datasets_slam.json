@@ -900,7 +900,7 @@
     },
     "access": "open",
     "homepageUrl": "https://github.com/Hilti-Research/hilti-trimble-slam-challenge-2026",
-    "paperUrl": "https://arxiv.org/abs/2607.06464",
+    "paperUrl": "https://doi.org/10.1109/LRA.2026.3747660",
     "downloadUrl": "https://huggingface.co/datasets/Hilti-Research/hilti-trimble-slam-challenge-2026",
     "license": {
       "en": "Dataset: CC BY-NC-SA 3.0, as declared by the official Hugging Face card. Open access does not remove its non-commercial and share-alike conditions.",
@@ -921,7 +921,7 @@
         "Pose format and valid interval": "Reference poses express cam0 in the map frame (cam0→map). TUM text uses timestamp tx ty tz qx qy qz qw, with translations in metres. Approximately the first 5 seconds lack LiDAR reference coverage; the initial localization pose is near t=10005 s.",
         "Floor-plan priors": "PNG, DXF and binary masks with/without windows describe the planned completed building, which can differ from the changing as-built scene. Manuscript v2 states PNGs are manually labelled at 1 px = 1 cm, with 1–3 px annotation uncertainty after scaling; DXFs are not registered to the PNGs. The repository cautions that the plans are not officially registered. Use its map convention and initial poses. floor_UG2_2025-12-02_run_1 has no floor plan and remains SLAM-only. Section V-D separately describes manual initialization plus ICP alignment of reference LiDAR geometry to floor plans; that is distinct from DXF-to-PNG registration.",
         "Evaluation protocol": "All 30 references are now public. The original challenge scored 25 SLAM runs and 24 localization runs, excluding five early-release runs and additionally UG2 for localization. It requires at least 99% trajectory coverage and preserves metric scale; localization scoring ignores z.",
-        "Download and publication": "The official data endpoint was previously checked on 2026-10-19 as public and non-gated; fetch complete rosbag folders including rosbag.db3 and metadata.yaml. ArXiv v2 was posted 2026-10-21 and its accepted-manuscript front matter records IEEE RA-L acceptance on 2026-10-11. Final publisher DOI, volume and pages remain unverified; the paper revision is not a new dataset release.",
+        "Download and publication": "Official host remains public/ungated, with173 files. November24 citation update and Crossref verify DOI10.1109/LRA.2026.3747660, IEEE RA-L11(12):14676–14683. Registered October26; assigned December2026 print issue. Exact online publication date is absent from the inspected DOI record. Existing arXivv2 and dataset identity retained; no new sensor/GT release.",
         "Reference and map uncertainty": "The paper reports about 2 cm average LiDAR-to-floorplan discrepancy caused by as-built/as-planned differences. This is not a measured trajectory-error bound. Manuscript v2 cautions against overinterpreting method differences of a few centimetres.",
         "Sequence characterization": "Manuscript v2 corrects coverage to ten floors (eight above-ground levels plus two underground parking levels) and characterizes five difficulty factors: clutter, low light, dynamic initialization, aggressive motion and poor texture. This clarification does not add sequences to the existing 30-run release."
       },
@@ -935,7 +935,7 @@
         "位姿格式与有效区间": "参考轨迹为 cam0 在 map 中的位姿（cam0→map）；TUM 文本依次为 timestamp tx ty tz qx qy qz qw，平移单位为米。约前 5 秒没有 LiDAR 参考覆盖；初始平面图定位位姿在 t=10005 s 附近。",
         "平面图先验": "PNG、DXF 及带窗／不带窗二值掩码对应完工规划，可能与施工实景不同。v2 说明 PNG 由人工标注，以 1 px＝1 cm 缩放后有 1–3 px 标注不确定性；DXF 未与 PNG 配准。仓库仍提示平面图未经过官方配准，应采用其 map 坐标约定与初始位姿。floor_UG2_2025-12-02_run_1 无平面图，仅参加 SLAM。 第 V-D 节另述参考 LiDAR 几何经人工初始化与 ICP 对齐到平面图，这与 DXF 到 PNG 配准是不同关系。",
         "评测协议": "目前 30 条参考轨迹均已公开。原挑战对 25 条 SLAM、24 条定位序列计分：排除 5 条早期公开序列，定位另排除 UG2。至少要求 99% 轨迹覆盖，不优化尺度；定位分数忽略 z。",
-        "下载与发表": "官方数据入口此前于 2026-10-19 核验为公开、非 gated；应下载含 rosbag.db3 与 metadata.yaml 的完整目录。arXiv v2 于 2026-10-21 发布，录用稿首页记录 IEEE RA-L 于 2026-10-11 接收。出版社正式 DOI、卷期页码仍待核实；论文修订不等于新数据集发布。",
+        "下载与发表": "官方入口保持公开无门控、173个文件；11月24日引用更新与Crossref核实DOI10.1109/LRA.2026.3747660及IEEE RA-L11(12):14676–14683。DOI于10月26日注册，分配2026年12月印刷期次；核对记录未提供具体在线发表日。保留原arXivv2及数据身份，不是新增传感器／GT发布。",
         "参考与地图不确定性": "论文报告 LiDAR 与平面图平均约 2 cm 的实建／规划差异；这不是轨迹误差实测界限。v2 提醒不要过度解读方法之间几厘米的差别。",
         "序列难度说明": "v2 将覆盖范围更正为十层（八个地上楼层及两个地下停车层），并列五类难度：杂乱／遮挡、弱光、动态初始化、剧烈运动与弱纹理。这是说明修订，不是向原 30 条发布中新增序列。"
       }
@@ -945,13 +945,15 @@
         "The panoramic filter denotes an explicitly documented derived ERP workflow; downloaded imagery remains dual fisheye.",
         "No dense per-pixel depth labels or raw reference LiDAR are claimed.",
         "This 2026 dataset is a separate release from the Hilti 2021 and Hilti–Oxford 2022 benchmarks.",
-        "The 2026-10-21 manuscript revision clarifies reference uncertainty and floorplan annotations; it does not establish new dense depth labels or independently measured trajectory truth."
+        "The 2026-10-21 manuscript revision clarifies reference uncertainty and floorplan annotations; it does not establish new dense depth labels or independently measured trajectory truth.",
+        "November24 citation update adds DOI and assigned December2026 RA-L issue metadata, verified against Crossref. Reference-trajectory uncertainty, no dense depth and raw-LiDAR exclusion are unchanged."
       ],
       "zh": [
         "全景筛选表示存在官方说明的 ERP 派生流程；下载的原始图像仍是双鱼眼。",
         "不将其标为逐像素稠密深度真值集，也不声称发布了参考 LiDAR。",
         "这是独立的 2026 发布，与 Hilti 2021、Hilti–Oxford 2022 基准分别收录。",
-        "2026-10-21 的论文修订澄清参考不确定性与平面图标注，不代表新增稠密深度或独立测量轨迹真值。"
+        "2026-10-21 的论文修订澄清参考不确定性与平面图标注，不代表新增稠密深度或独立测量轨迹真值。",
+        "11月24日引用更新补上DOI和已分配的2026年12月RA-L期次，已对照Crossref；参考轨迹不确定性、无稠密深度和未发布原始LiDAR均不变。"
       ]
     },
     "evidence": [
@@ -1010,10 +1012,36 @@
       {
         "url": "https://arxiv.org/html/2607.06464v2",
         "title": "Revised Sections IV-A/B and V-B/D: floor count, difficult conditions and reference/map uncertainty"
+      },
+      {
+        "url": "https://huggingface.co/datasets/Hilti-Research/hilti-trimble-slam-challenge-2026/blob/8c6404da6cec3d1e2a32bf3ab1bb2f7f9f483aa3/README.md",
+        "title": "November24 formal citation update"
+      },
+      {
+        "url": "https://doi.org/10.1109/LRA.2026.3747660",
+        "title": "Registered publisher DOI"
+      },
+      {
+        "url": "https://api.crossref.org/works/10.1109/LRA.2026.3747660",
+        "title": "DOI metadata: assigned issue and no verified online date"
       }
     ],
-    "checked": "2026-10-26",
-    "venue": "IEEE RA-L accepted 2026-10-11 (author accepted manuscript); arXiv:2607.06464v2, 2026-10-21"
+    "checked": "2026-11-30",
+    "venue": "IEEE RA-L11(12),14676–14683; December2026 issue metadata assigned, DOI registered; exact online publication date unverified",
+    "authors": [
+      "Samuele Centanni",
+      "Yuhao Zhang",
+      "Yifu Tao",
+      "Julien Kindle",
+      "Frank Neuhaus",
+      "Tilman Koß",
+      "Aryaman Patel",
+      "Michael Helmberger",
+      "Emilia Szymańska",
+      "Torben Gräber",
+      "Maurice Fallon"
+    ],
+    "preprintUrl": "https://arxiv.org/abs/2607.06464v2"
   },
   {
     "id": "ds_newer_college",
@@ -2681,5 +2709,127 @@
       }
     ],
     "checked": "2026-11-02"
+  },
+  {
+    "id": "ds_whole",
+    "name": "WHOLE",
+    "title": "WHOLE: Omnidirectional LiDAR–IMU–Panorama Sensor Dataset (GOLD-SLAM)",
+    "authors": [
+      "Weicong Zhang",
+      "Yuan Huang",
+      "Yu Zheng",
+      "Lin Chenxiao",
+      "Yingying Li",
+      "Lilong Fan",
+      "Liangdong Zhuang",
+      "Yufan Chen",
+      "Ruiping Liu",
+      "Junwei Zheng",
+      "Jiaming Zhang"
+    ],
+    "year": 2026,
+    "venue": "GOLD-SLAM companion dataset, arXiv2611.32335v2",
+    "cameras": [
+      "panoramic"
+    ],
+    "tasks": [
+      "slam",
+      "depth"
+    ],
+    "environment": [
+      "indoor",
+      "outdoor"
+    ],
+    "reality": "real",
+    "sensors": [
+      "Insta360X5 stitched ERP",
+      "MID360S LiDAR",
+      "Built-in IMU"
+    ],
+    "sensorLabels": {
+      "en": [
+        "Insta360X5 stitched ERP",
+        "MID360S LiDAR",
+        "Built-in IMU"
+      ],
+      "zh": [
+        "Insta360X5拼接ERP",
+        "MID360S激光雷达",
+        "内置IMU"
+      ]
+    },
+    "groundTruth": [
+      "Raw LiDAR inputs; no released image-depth GT",
+      "Paper endpoint references; public annotations excluded"
+    ],
+    "groundTruthLabels": {
+      "en": [
+        "Raw LiDAR inputs; no released image-depth GT",
+        "Paper endpoint references; public annotations excluded"
+      ],
+      "zh": [
+        "原始LiDAR输入；未发布图像深度GT",
+        "论文端点参考；公开包不含标注"
+      ]
+    },
+    "access": "open",
+    "homepageUrl": "https://huggingface.co/datasets/InSAI-Lab/WHOLE",
+    "paperUrl": "https://arxiv.org/abs/2611.32335v2",
+    "downloadUrl": "https://huggingface.co/datasets/InSAI-Lab/WHOLE/tree/main",
+    "license": {
+      "en": "Public ungated sensor package; no dataset license field or LICENSE verified at0033548fa703b52586a01c41b93f3ece23c0d642. Public download does not establish reuse permission.",
+      "zh": "公开无门控传感器包；固定版本未核实数据许可字段或LICENSE。公开下载不自动确定再使用权限。"
+    },
+    "summary": {
+      "en": "Twenty real indoor/outdoor UAV or handheld sequences pair released stitched ERP with LiDAR/IMU. The public sensor package excludes GT; paper endpoint references are not a released continuous trajectory.",
+      "zh": "20段真实室内外飞行或手持序列发布拼接ERP与LiDAR／IMU；传感器包不含GT，论文端点参考不是已发布连续轨迹。"
+    },
+    "details": {
+      "en": {
+        "Released products": "20 sequences, each with sensors.bag,3840x1920/10fps ERP video, frame_time_mapping.csv, sequence.json and conversion metadata; calibration/SHA256 manifests public. No sensor payload downloaded.",
+        "Projection": "Published stitched ERP is1024x512 nominal10Hz in ROS1 bags. Physical fisheye intrinsics do not establish a released raw-fisheye image stream.",
+        "Depth coverage": "MID360S provides raw sparse metric ranges with per-point times, not a released dense ERP depth/mask GT product. The card explicitly excludes GT annotations and evaluation scripts; DAP or Gaussian geometry is estimated.",
+        "Pose references": "Paper Section4.1 uses AprilGrid endpoint-only reference poses. Those annotations are absent from the public sensor package; no independently measured full continuous trajectory or scoring script is established.",
+        "Calibration and time": "Kalibr/AprilGrid lens and camera-IMU space/time calibration; FAST-Calib2 LiDAR-camera extrinsics. rig.yaml defines metric T_A_B and effective ERP center. Use bag_stamp_ns/excluded_reason: not every video frame is in the bag.",
+        "Splits and access": "Weak geometry, high dynamics, omnidirectional, low-light and easy groups overlap; no declared train/test split. Public ungated download; ROS1 scans require livox_ros_driver messages. Data reuse terms remain unverified."
+      },
+      "zh": {
+        "已发布产品": "20段各含sensors.bag、3840×1920／10fps ERP视频、frame_time_mapping.csv、sequence.json及转换元数据，另有标定／SHA256清单；未下载传感器载荷。",
+        "投影": "ROS1包发布1024×512、名义10Hz拼接ERP；提供物理鱼眼内参不证明发布原始鱼眼图像流。",
+        "深度覆盖": "MID360S提供带逐点时间的原始稀疏米制距离，不是已发布稠密ERP深度／掩码GT。数据卡明确不含GT和评测脚本，DAP或高斯几何属于估计。",
+        "位姿参考": "论文4.1节使用AprilGrid端点参考，公开传感器包不含这些标注；未确立独立实测全程连续轨迹及评分脚本。",
+        "标定与时间": "Kalibr／AprilGrid标定镜头及相机—IMU时空参数，FAST-Calib2标定LiDAR—相机外参；rig.yaml定义米制T_A_B和等效ERP中心。用bag_stamp_ns／excluded_reason匹配，并非视频每帧都在包内。",
+        "划分与获取": "弱几何、高动态、全向、低照和简单分组可重叠，未声明训练测试划分；公开无门控下载，ROS1雷达需livox_ros_driver消息定义，数据再使用条款待核实。"
+      }
+    },
+    "notes": {
+      "en": [
+        "Raw sensor measurements are inputs, not independent GT for a simultaneously estimated map.",
+        "Paper endpoint references are not claimed as downloadable annotations."
+      ],
+      "zh": [
+        "原始测量是输入，不是同步估计地图的独立GT。",
+        "论文端点参考未称为可下载标注。"
+      ]
+    },
+    "evidence": [
+      {
+        "url": "https://huggingface.co/datasets/InSAI-Lab/WHOLE",
+        "title": "Official inventory and explicit GT exclusion"
+      },
+      {
+        "url": "https://huggingface.co/datasets/InSAI-Lab/WHOLE/blob/main/calibration/README.md",
+        "title": "Official calibration and frame contract"
+      },
+      {
+        "url": "https://huggingface.co/datasets/InSAI-Lab/WHOLE/blob/main/outdoor_04/sequence.json",
+        "title": "Actual sequence metadata"
+      },
+      {
+        "url": "https://arxiv.org/abs/2611.32335v2",
+        "title": "Original paper endpoint-reference scope"
+      }
+    ],
+    "checked": "2026-11-30"
   }
 ]

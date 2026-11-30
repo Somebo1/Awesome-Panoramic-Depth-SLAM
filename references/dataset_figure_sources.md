@@ -14,6 +14,18 @@ Official easy-00 dataset preview with example panoramas and reference trajectory
 - Preview: [image](../site/assets/datasets/ds_360dvo.webp)
 - Credit: Source: 360DVO Dataset authors, official project preview.
 
+## EgoDepth-Bench
+
+Training-site example: six fisheye RGB views and stereo-derived camera2 Z reference. Gray is unsupported; display saturates at0.25–2m. Not independent dense measured truth.
+
+- Source type: paper-pdf
+- Page: https://arxiv.org/abs/2611.30734v1
+- Original: https://arxiv.org/pdf/2611.30734v1
+- Identity: Figure 1; PDF page: 1
+- Source SHA-256: `f09fc05210dc314eef4876f205fab18d42c9f1d5b6d45ccfbc9d16d9a1d493fb`
+- Preview: [image](../site/assets/datasets/ds_egodepth_bench.webp)
+- Credit: Source: Yuan Gao et al., EgoDepth-Bench, original Figure1; cropped/resized for literature review.
+
 ## Hilti–Trimble–Oxford 2026 · Indoor
 
 Official Hilti 2026 indoor construction-site preview; not a decoded sensor frame.
@@ -133,6 +145,18 @@ Official resized, uncropped ERP RGB preview from apartment/images/0108.png. A Bl
 - Source SHA-256: `eaac2c9fb63590e95c067d061bd5751fe4ed47b9d22009e732110e58803420c6`
 - Preview: [image](../site/assets/datasets/ds_synpano.webp)
 - Credit: Source: SynPano dataset authors, official SynPano-Dataset apartment preview.
+
+## WHOLE
+
+Recorded outdoor_04 panorama from official WHOLE preview; reconstructed map/route panel excluded. No depth or pose GT shown.
+
+- Source type: author-project-image
+- Page: https://huggingface.co/datasets/InSAI-Lab/WHOLE
+- Original: https://huggingface.co/datasets/InSAI-Lab/WHOLE/resolve/0033548fa703b52586a01c41b93f3ece23c0d642/assets/outdoor_04-overview.webp
+- Identity: Official outdoor_04 RGB panel; PDF page: Not a PDF excerpt
+- Source SHA-256: `f29e3f610651d53b3aaa1b101f1a741849661de1ada78c0a35aaee559aced833`
+- Preview: [image](../site/assets/datasets/ds_whole.webp)
+- Credit: Source: InSAI-Lab / WHOLE authors, official outdoor_04 preview; left RGB panel cropped for literature review.
 
 ## Oxford Spires
 

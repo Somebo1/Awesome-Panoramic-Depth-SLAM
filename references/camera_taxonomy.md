@@ -1,6 +1,6 @@
 # Camera taxonomy / 相机分类
 
-Incremental classification additions checked 2026-11-09; earlier per-ID review dates are preserved. Main categories describe supported input projections, not internal patches or outputs. Wide FoV and physical multi-camera rigs are independent attributes. A full ERP input can have internal cubemap processing; PAL annular images are not full ERP. Direct means no external cross-projection adapter. A rendered or stitched dataset derivative is labeled separately.
+Incremental classification additions checked 2026-11-30; earlier per-ID review dates are preserved. Main categories describe supported input projections, not internal patches or outputs. Wide FoV and physical multi-camera rigs are independent attributes. A full ERP input can have internal cubemap processing; PAL annular images are not full ERP. Direct means no external cross-projection adapter. A rendered or stitched dataset derivative is labeled separately.
 
 Pinhole 指针孔透视输入；Wide-FOV 不作为独立投影分类。名称、广角和内部切片均不能替代输入接口证据。保留既有 perspective enum 与旧链接，新 pinhole 链接为别名。
 
@@ -557,8 +557,31 @@ panoramic
 - panoramic / direct: Direct2:1 ERP throughout learned features, correlation and spherical BA; no independent raw-fisheye or pinhole mode verified. 特征、相关性与球面BA均处理2:1 ERP；未核实原始鱼眼或独立针孔模式。
   - https://arxiv.org/abs/2611.19095v1
   - https://arxiv.org/html/2611.19095v1
+  - https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/projective_ops.py
+  - https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/data_readers/tartan.py
 
-Review scope: focused_primary_source_review_2026-11-23
+Review scope: released_ERP_source_and_frame_conventions_review_2026-11-30
+
+## EgoDepth-Bench
+
+fisheye, wide, multi
+
+- fisheye / direct: Paper/SDK documents six native double-sphere fisheye views and physical baselines; full numeric acquisition unconfirmed. Wide diagonal FoV does not imply ERP. 论文／SDK明确六路具有物理基线的原始双球鱼眼；完整数值获取未确认，宽对角视场不等于ERP。
+  - https://arxiv.org/abs/2611.30734v1
+  - https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md
+
+Review scope: focused_primary_source_review_2026-11-30
+
+## GOLD-SLAM
+
+panoramic
+
+- panoramic / direct: Direct full360x180 ERP for spherical tracking and Gaussian rendering. Dual-fisheye capture hardware does not establish a raw-fisheye estimator interface. 外部直接输入完整360×180 ERP用于球面跟踪与高斯渲染；双鱼眼硬件不证明原始鱼眼估计器接口。
+  - https://arxiv.org/abs/2611.32335v2
+  - https://insailab.org/gold-slam
+  - https://github.com/InSAI-Lab/GOLD-SLAM
+
+Review scope: focused_primary_source_review_2026-11-30
 
 ## Hilti–Trimble–Oxford 2026 · Indoor
 
@@ -794,6 +817,16 @@ panoramic, fisheye, wide, perspective
   - https://arxiv.org/html/2611.11934v1
 
 Review scope: focused_primary_source_review_2026-11-23
+
+## WHOLE
+
+panoramic
+
+- panoramic / stitched: Released stitched ERP video and ROS images; lens intrinsics do not establish a raw-fisheye image product. 已发布拼接ERP视频与ROS图像；镜头内参不证明原始鱼眼图像产品。
+  - https://huggingface.co/datasets/InSAI-Lab/WHOLE
+  - https://huggingface.co/datasets/InSAI-Lab/WHOLE/blob/main/calibration/README.md
+
+Review scope: focused_primary_source_review_2026-11-30
 
 ## sqrtVINS 360 (Hilti2026)
 

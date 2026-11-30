@@ -3909,20 +3909,22 @@
       {
         "geometry": "panoramic",
         "route": "direct",
-        "availability": "paper",
+        "availability": "released",
         "note": {
           "en": "Direct2:1 ERP throughout learned features, correlation and spherical BA; no independent raw-fisheye or pinhole mode verified.",
           "zh": "特征、相关性与球面BA均处理2:1 ERP；未核实原始鱼眼或独立针孔模式。"
         },
         "evidence": [
           "https://arxiv.org/abs/2611.19095v1",
-          "https://arxiv.org/html/2611.19095v1"
+          "https://arxiv.org/html/2611.19095v1",
+          "https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/projective_ops.py",
+          "https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/data_readers/tartan.py"
         ]
       }
     ],
     "projectionSubtypes": [],
-    "reviewScope": "focused_primary_source_review_2026-11-23",
-    "sourceChecked": "2026-11-23"
+    "reviewScope": "released_ERP_source_and_frame_conventions_review_2026-11-30",
+    "sourceChecked": "2026-11-30"
   },
   "sqrtvins3602026": {
     "cameras": [
@@ -3989,5 +3991,83 @@
     "projectionSubtypes": [],
     "reviewScope": "focused_primary_source_review_2026-11-23",
     "sourceChecked": "2026-11-23"
+  },
+  "goldslam2026": {
+    "cameras": [
+      "panoramic"
+    ],
+    "wideFov": false,
+    "multiCamera": false,
+    "cameraSupport": [
+      {
+        "geometry": "panoramic",
+        "route": "direct",
+        "availability": "paper",
+        "note": {
+          "en": "Direct full360x180 ERP for spherical tracking and Gaussian rendering. Dual-fisheye capture hardware does not establish a raw-fisheye estimator interface.",
+          "zh": "外部直接输入完整360×180 ERP用于球面跟踪与高斯渲染；双鱼眼硬件不证明原始鱼眼估计器接口。"
+        },
+        "evidence": [
+          "https://arxiv.org/abs/2611.32335v2",
+          "https://insailab.org/gold-slam",
+          "https://github.com/InSAI-Lab/GOLD-SLAM"
+        ]
+      }
+    ],
+    "projectionSubtypes": [],
+    "reviewScope": "focused_primary_source_review_2026-11-30",
+    "sourceChecked": "2026-11-30"
+  },
+  "ds_whole": {
+    "cameras": [
+      "panoramic"
+    ],
+    "wideFov": false,
+    "multiCamera": false,
+    "cameraSupport": [
+      {
+        "geometry": "panoramic",
+        "route": "stitched",
+        "availability": "released",
+        "note": {
+          "en": "Released stitched ERP video and ROS images; lens intrinsics do not establish a raw-fisheye image product.",
+          "zh": "已发布拼接ERP视频与ROS图像；镜头内参不证明原始鱼眼图像产品。"
+        },
+        "evidence": [
+          "https://huggingface.co/datasets/InSAI-Lab/WHOLE",
+          "https://huggingface.co/datasets/InSAI-Lab/WHOLE/blob/main/calibration/README.md"
+        ]
+      }
+    ],
+    "projectionSubtypes": [],
+    "reviewScope": "focused_primary_source_review_2026-11-30",
+    "sourceChecked": "2026-11-30"
+  },
+  "ds_egodepth_bench": {
+    "cameras": [
+      "fisheye",
+      "wide",
+      "multi"
+    ],
+    "wideFov": true,
+    "multiCamera": true,
+    "cameraSupport": [
+      {
+        "geometry": "fisheye",
+        "route": "direct",
+        "availability": "documented",
+        "note": {
+          "en": "Paper/SDK documents six native double-sphere fisheye views and physical baselines; full numeric acquisition unconfirmed. Wide diagonal FoV does not imply ERP.",
+          "zh": "论文／SDK明确六路具有物理基线的原始双球鱼眼；完整数值获取未确认，宽对角视场不等于ERP。"
+        },
+        "evidence": [
+          "https://arxiv.org/abs/2611.30734v1",
+          "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md"
+        ]
+      }
+    ],
+    "projectionSubtypes": [],
+    "reviewScope": "focused_primary_source_review_2026-11-30",
+    "sourceChecked": "2026-11-30"
   }
 }

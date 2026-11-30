@@ -1991,8 +1991,8 @@
       "Karlsruhe Institute of Technology"
     ],
     "year": 2026,
-    "venue": "arXiv preprint 2610.36150v1; submitted 2026-10-26",
-    "paper_url": "https://arxiv.org/abs/2610.36150v1",
+    "venue": "arXiv2610.36150v2; submitted2026-10-26, revised2026-11-20",
+    "paper_url": "https://arxiv.org/abs/2610.36150v2",
     "project_url": "https://jingong-chen.github.io/Any3R/",
     "code_url": "https://github.com/Jingong-Chen/Any3R",
     "weights_url": "https://huggingface.co/Jingong/Any3R",
@@ -2016,7 +2016,7 @@
     ],
     "native_panoramic": true,
     "task_family": "calibrated multi-view relative reconstruction",
-    "accessed": "2026-11-02",
+    "accessed": "2026-11-30",
     "input": {
       "frames": "A set of RGB views of a static scene, potentially mixing different central-camera projections. Paper training uses 2-8 views; public inference accepts a view set.",
       "projection": "Complete ERP, raw fisheye (including beyond 180 degrees) and pinhole are explicit direct inputs. No cubemap conversion is required.",
@@ -2048,8 +2048,8 @@
     "loop_closure": false,
     "runtime": "Authors report 32 views at 512x512 in 1.1 s and 128 views in 9 s (17.7 GB) on RTX 5090; not locally reproduced and not a continuous-SLAM frame rate.",
     "code_entry": "any3r/model.py::Any3R.infer; any3r/io.py::prepare_views; demo.py; eval/evaluate.py",
-    "innovation": "Uses calibrated rays to set angular rotary coordinates and weight point supervision by solid angle, allowing one VGGT-Omega-derived model to fuse mixed central-camera views.",
-    "summary_zh": "以已知逐像素射线条件化角度位置编码与立体角损失，直接融合完整 ERP、鱼眼和针孔多视图，预测径向距离、点图和相对位姿；尺度仍不确定，需要相机标定。",
+    "innovation": "Calibrated ray angles condition both rotary and absolute positional encodings, with solid-angle-weighted supervision, to fuse mixed central-camera views in a VGGT-Omega-derived model.",
+    "summary_zh": "以已知射线角坐标同时条件化旋转与绝对位置编码，并使用立体角损失，直接融合ERP、鱼眼和针孔多视图，预测相对径向距离、点图和位姿；仍需标定且尺度不确定。",
     "engineering_notes": [
       "Submitted 2026-10-26; official repository dates inference, weights, demo and evaluation release to 2026-10-31. Actual model, camera and export source files and an ungated model.safetensors listing were verified; weights were not downloaded.",
       "Camera-agnostic means a ray-conditioned central-camera interface, not calibration-free. With no ray map, the public model falls back to ERP directions for every view; this is not automatic lens recognition.",
@@ -2057,23 +2057,25 @@
       "All geometry retains an arbitrary global scale. Evaluation aligns fused predictions with a similarity transform and ICP; reported reconstruction errors in metres are not absolute metric-depth evidence.",
       "A view set can mix lenses without a calibrated physical stereo baseline. This does not establish a multi-camera rig mode or continuous SLAM, temporal tracking or loop closure.",
       "The full model is restricted to noncommercial research by the VGGT-Omega-derived components and weights even though the top-level LICENSE is MIT.",
-      "No direct comparison with DAP was established in the reviewed primary sources. No local model inference or hardware performance validation was performed."
+      "No direct comparison with DAP was established in the reviewed primary sources. No local model inference or hardware performance validation was performed.",
+      "Overlap backfill: November20 v2 uses angular ray coordinates in both rotary and absolute positional encodings. November23/27 README removes the Any3R* variant and clarifies Acc after Sim(3)+ICP, pose AUC15/30 from max(rotation error,translation-direction error), and FIORD200-degree lens. No new checkpoint/camera mode or metric-scale guarantee; Figure3 stays pinned to v1."
     ],
     "environment": "Python >=3.10, torch>=2.3, numpy, Pillow, safetensors and huggingface_hub>=0.23. Model metadata lists 1.15B parameters / 4.6GB float32 weights. GPU bfloat16 recommended; infer uses float16 on older CUDA devices, CPU path is present. No weights downloaded or inference run.",
     "official_release_status": "inference_code_weights_demo_and_evaluation_released_2026-10-31; no local inference",
     "reproduction_status": "Original paper, released inference/camera source, model file listing and licenses reviewed; original Figure 3 visually checked. No inference run.",
     "evidence_level": "L2_original_paper_and_released_source_model_listing_no_local_inference",
     "schema_version": "1.1",
-    "url_verification": "2026-11-02: official paper/project, actual source, model file listing and license distinctions checked.",
+    "url_verification": "2026-11-30: v2 full text and November27 README checked; encoding/evaluation definitions updated, no duplicate model.",
     "evidence": [
-      "https://arxiv.org/abs/2610.36150v1",
-      "https://arxiv.org/html/2610.36150v1",
+      "https://arxiv.org/abs/2610.36150v2",
+      "https://arxiv.org/html/2610.36150v2",
       "https://jingong-chen.github.io/Any3R/",
       "https://github.com/Jingong-Chen/Any3R",
       "https://github.com/Jingong-Chen/Any3R/blob/main/any3r/model.py",
       "https://github.com/Jingong-Chen/Any3R/blob/main/docs/cameras.md",
       "https://github.com/Jingong-Chen/Any3R/blob/main/THIRD_PARTY_NOTICES.md",
-      "https://huggingface.co/Jingong/Any3R"
+      "https://huggingface.co/Jingong/Any3R",
+      "https://github.com/Jingong-Chen/Any3R/blob/922435d87e13d635542fcf04c6827dbed272bd2f/README.md"
     ]
   },
   {

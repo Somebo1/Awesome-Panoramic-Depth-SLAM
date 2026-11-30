@@ -395,6 +395,17 @@ A targeted outdoor ERP video benchmark with rendered radial depth and town-disjo
 - https://huggingface.co/datasets/Soon122/PanoCARLA
 - https://proceedings.mlr.press/v306/song26u.html
 
+### WHOLE
+
+弱几何、快速运动和低照下全景激光惯性视觉采集 / Panoramic LiDAR-inertial-visual capture under weak geometry, fast motion and low light
+
+公开20段传感器资源，但未发布GT／评分器、数据条款待核实；排在经典／常用基准后，端点评测不等于连续轨迹真值。
+
+Public20-sequence sensor resource, but no released GT/evaluator and unverified data terms. Keep after established/common benchmarks; endpoint paper evaluation is not continuous trajectory truth.
+
+- https://huggingface.co/datasets/InSAI-Lab/WHOLE
+- https://huggingface.co/datasets/InSAI-Lab/WHOLE/blob/main/calibration/README.md
+
 ## 待发布或待核实 / Awaiting release or verification
 
 ### MILD / MILD-Sim
@@ -438,3 +449,15 @@ A new scene-based multimodal resource with explicit ERP/pinhole geometry, but no
 
 - https://arxiv.org/abs/2611.17318v1
 - https://ranolabs.com/Blog/spatial-foundry
+
+### EgoDepth-Bench
+
+动态第一视角操作的原始鱼眼公制深度与覆盖 / Native fisheye metric depth and coverage in dynamic egocentric manipulation
+
+新专项资源公开SDK和真实参考预览，但401后完整数值获取未确认；明确学习式双目来源与目标覆盖，排在成熟基准之后。
+
+New specialized resource with public SDK and genuine reference previews; complete numeric access unconfirmed after401. Keep learned-stereo provenance and target coverage explicit, after mature benchmarks.
+
+- https://arxiv.org/abs/2611.30734v1
+- https://egodepth-bench.github.io/
+- https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md

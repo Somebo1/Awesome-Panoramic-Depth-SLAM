@@ -1804,8 +1804,8 @@
       "Long Hu",
       "Xianzhi Li",
       "Hong Liang",
-      "Baoru Huang",
-      "Liang Li"
+      "Liang Li",
+      "Baoru Huang"
     ],
     "institutions": [
       "Harbin Engineering University",
@@ -1819,8 +1819,8 @@
       "Huazhong University of Science and Technology"
     ],
     "year": 2026,
-    "venue": "arXiv2611.22235v1, submitted2026-11-17; project marked under review",
-    "paper_url": "https://arxiv.org/abs/2611.22235v1",
+    "venue": "arXiv2611.22235v2; submitted2026-11-17, revised2026-11-22; project under review",
+    "paper_url": "https://arxiv.org/abs/2611.22235v2",
     "project_url": "https://cosphere-slam.github.io/",
     "category": [
       "ERP",
@@ -1866,21 +1866,22 @@
       "The server uses ring descriptors, tilt search and FFT yaw correlation, then global Sim(3) consensus. Tested tilt-search settings are finite; arbitrary-heading descriptions do not prove exhaustive SO(3) invariance under all tilts.",
       "Holo360D is split into200 virtual agent trajectories over50 source videos, with5 development and45 test scenes. The360Loc experiment uses18 independent day/night trajectories; neither derived protocol is a newly released raw dataset or independently measured truth.",
       "A100 global map refinement is offline. Per-agent1Hz tracking, local mapping steps and server optimization must not be conflated with one end-to-end real-time rate.",
-      "Official project provides an interactive map demo and explicitly promises code/benchmark tools in the future. Its webpage source/assets are not an estimator implementation; no verified full code or weights download was found."
+      "Official project provides an interactive map demo and explicitly promises code/benchmark tools in the future. Its webpage source/assets are not an estimator implementation; no verified full code or weights download was found.",
+      "Overlap backfill: November22 v2 changes final author order to Liang Li then Baoru Huang and adds corresponding-author metadata. Full-text diff shows no algorithm/evaluation change. Code remains coming soon; Figure2 remains pinned to v1."
     ],
     "evidence": [
-      "https://arxiv.org/abs/2611.22235v1",
-      "https://arxiv.org/html/2611.22235v1",
+      "https://arxiv.org/abs/2611.22235v2",
+      "https://arxiv.org/html/2611.22235v2",
       "https://cosphere-slam.github.io/",
       "https://github.com/cosphere-slam/cosphere-slam.github.io"
     ],
     "id": "cosphereslam2026",
     "summary_zh": "以球面回环匹配、全局Sim(3)一致性和逐关键帧尺度校正融合多智能体ERP高斯地图；仍有单目尺度歧义，服务器细化离线进行，实现待发布。",
-    "accessed": "2026-11-23",
+    "accessed": "2026-11-30",
     "schema_version": "1.1",
     "evidence_level": "L2_original_paper_and_official_release_review_no_local_estimator_run",
     "reproduction_status": "Original paper and official release sources reviewed; original figure visually inspected. No estimator training or inference reproduced.",
-    "url_verification": "2026-11-23: original paper identity, geometry, evaluation protocol and currently visible official artifacts checked.",
+    "url_verification": "2026-11-30: v1/v2 full-text diff and current project source checked; author metadata revised, no new algorithm/release established.",
     "license": {
       "code": "No verified implementation license found.",
       "weights": "No verified released checkpoint or checkpoint terms found."
@@ -1890,7 +1891,7 @@
     "imu_required": false,
     "environment": "Paper implementation only; exact installable environment not verified. No local estimator run.",
     "code_entry": "No verified released estimator source entry.",
-    "official_release_status": "No verified official estimator code or weights found as checked2026-11-23.",
+    "official_release_status": "No verified estimator/weights as checked2026-11-30; v2 revises author metadata.",
     "camera_support": [
       "panoramic_erp"
     ],
@@ -1910,7 +1911,7 @@
     "year": 2026,
     "venue": "arXiv2611.19095v1, submitted2026-11-14; authors report WACV2027 acceptance, final proceedings not verified",
     "paper_url": "https://arxiv.org/abs/2611.19095v1",
-    "project_url": "https://github.com/BurakSevsay/DEFDVO",
+    "project_url": "https://buraksevsay.github.io/DEFDVO/",
     "code_url": "https://github.com/BurakSevsay/DEFDVO",
     "category": [
       "ERP",
@@ -1923,7 +1924,7 @@
     "input": {
       "frames": "An ordered full-ERP RGB video stream, with no supplied depth, IMU or deployment poses.",
       "projection": "Direct2:1 ERP throughout learned features, correlation and spherical BA; no independent raw-fisheye or pinhole mode verified.",
-      "intrinsics": "Spherical mapping derived from ERP dimensions: fx=W/(2pi), fy=H/pi, principal point at image center; these are not measured pinhole intrinsics.",
+      "intrinsics": "Released equirect_intrinsics: fx=W/(2pi), fy=H/pi, cx=0.75W-0.5, cy=0.5H-0.5 (pixel centers, TartanAirV2 forward azimuth). The360DVO evaluator applies a fixed -90-degree yaw body-frame correction; spherical parameters are not pinhole calibration.",
       "resolution": "Training ERP2048x1024 processed at0.5 scale; inference default192 patches/frame,0.5 scale. On360DVO this gives1920x960 from3840x1920 originals.",
       "extrinsics": "No supplied extrinsics, camera baseline or prebuilt map.",
       "imu": "No",
@@ -1931,7 +1932,7 @@
       "synchronization": "Ordered single-camera stream; source video10FPS is distinct from author-reported inference7.1FPS."
     },
     "output": {
-      "primary": "Estimated world-to-camera trajectory and inverse radial range at sparse image patches, jointly optimized in a recurrent patch graph.",
+      "primary": "Camera-to-world trajectory exported by DPVO.terminate, plus sparse inverse radial ranges optimized in an internal world-to-camera patch graph. Exported pose order: tx ty tz qx qy qz qw.",
       "point_map": "Sparse patch geometry can be backprojected from inverse range; no independent dense-depth or dense point-map product verified.",
       "normal": "No surface-normal output documented.",
       "confidence": "Learned correspondence weights, not an independently calibrated depth-confidence product.",
@@ -1948,7 +1949,7 @@
     "pose_output": "Yes: estimated monocular camera trajectory, up to a similarity transform.",
     "loop_closure": false,
     "runtime": "Author reports7.1FPS with192 patches and1920x960 input on RTX A5000. Full-resolution3840x1920 costs about450ms/frame versus140ms at half scale; no local run.",
-    "environment": "Paper uses DPVO-style recurrent graph, DCNv2, spherical geometry and GPU differentiable BA; training120k steps on H100. No released installable estimator source/weights verified.",
+    "environment": "Released environment.yml pins Python3.12, torch2.10.0+cu130, torchvision0.25.0, eigen5.0.1, torch-scatter2.1.2; custom CUDA/ERP-BA/correlation extensions require nvcc. Paper training120k steps/H100. No local install/inference.",
     "innovation": "Combines analytic spherical sampling with learned latitude-conditioned deformable offsets, spherical-gradient patch selection and seam-aware feature/correlation/BA/loss operations.",
     "engineering_notes": [
       "External full ERP input is explicit. Six TartanAir source views are co-centered render products and do not establish physical stereo input.",
@@ -1956,30 +1957,40 @@
       "Training uses TartanAirV2 synthetic ERP only; the real360DVO benchmark supplies SfM references, not independent tracked pose truth. Preserve the two separate TartanAir evaluation splits.",
       "Both pose loss and ATE evaluation are Sim(3)-aligned. The paper reports relative trajectory accuracy, not an unaligned absolute metric guarantee or a direct DAP depth comparison.",
       "Loop closure and global optimization are explicitly future work, so this is VO rather than a verified full loop-closing SLAM system.",
-      "The abstract states code is available, but official main at ebb70e4f793cc53dafcc60a07ae226da9b2dc64b contains only README saying release soon. No estimator, weights or license was verified.",
-      "WACV2027 acceptance is author-reported in the arXiv record; do not label future proceedings as already published or create a duplicate conference-version record."
+      "WACV2027 acceptance is author-reported in the arXiv record; do not label future proceedings as already published or create a duplicate conference-version record.",
+      "Release update2026-11-30: official November26 commit7e80487cfa18a139a25dbc28420b86d29ff3e829 adds estimator/training/evaluation source; v1.0 and buraks1/DEFDVO publish weights. This replaces the November23 README-only state.",
+      "Released DPVO.terminate inverts the internal world-to-camera state to export camera-to-world poses. equirect_intrinsics uses cx=0.75W-0.5, not the image center;360DVO evaluation adds -90-degree yaw frame correction.",
+      "Source uses unit bearings, inverse radial range and horizontal wrapping; ATE/RPE are Sim(3)-aligned. Code release does not remove monocular scale ambiguity or add loop closure."
     ],
     "evidence": [
       "https://arxiv.org/abs/2611.19095v1",
       "https://arxiv.org/html/2611.19095v1",
       "https://github.com/BurakSevsay/DEFDVO",
-      "https://github.com/BurakSevsay/DEFDVO/blob/ebb70e4f793cc53dafcc60a07ae226da9b2dc64b/README.md"
+      "https://github.com/BurakSevsay/DEFDVO/tree/d0f0211c560a686e4994fbe7290e4984257253cd",
+      "https://github.com/BurakSevsay/DEFDVO/releases/tag/v1.0",
+      "https://huggingface.co/buraks1/DEFDVO",
+      "https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/projective_ops.py",
+      "https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/data_readers/tartan.py",
+      "https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/dpvo.py",
+      "https://github.com/BurakSevsay/DEFDVO/blob/main/evaluate_360dvo.py",
+      "https://github.com/BurakSevsay/DEFDVO/blob/main/LICENSE",
+      "https://github.com/BurakSevsay/DEFDVO/blob/main/environment.yml"
     ],
     "id": "defdvo2026",
-    "summary_zh": "在DPVO式ERP里程计中加入球面先验可变形特征、跨接缝优化和球面采样，输出相对位姿与稀疏逆径向距离；回环属未来工作，官方仓库目前仍只有README。",
-    "accessed": "2026-11-23",
+    "summary_zh": "在DPVO式ERP里程计中加入球面先验可变形特征、跨接缝优化和球面采样，输出相对位姿与稀疏逆径向距离；11月26日已发布训练／评测源码与权重，回环仍属未来工作。",
+    "accessed": "2026-11-30",
     "schema_version": "1.1",
-    "evidence_level": "L2_original_paper_and_official_release_review_no_local_estimator_run",
-    "reproduction_status": "Original paper and official release sources reviewed; original figure visually inspected. No estimator training or inference reproduced.",
-    "url_verification": "2026-11-23: original paper identity, geometry, evaluation protocol and currently visible official artifacts checked.",
+    "evidence_level": "L2_original_paper_released_source_environment_license_checkpoint_listing_no_local_inference",
+    "reproduction_status": "Paper, actual ERP geometry/pose-export/evaluator source, environment, license and checkpoint listing reviewed. Existing Figure1 remains pinned to v1. No model run.",
+    "url_verification": "2026-11-30: November26 source/checkpoint release and ERP convention/export checked.",
     "license": {
-      "code": "No verified implementation license found.",
-      "weights": "No verified released checkpoint or checkpoint terms found."
+      "code": "MIT implementation; dpvo/lietorch separately BSD-3-Clause. Third-party components retain their terms.",
+      "weights": "Official buraks1/DEFDVO model card declares MIT for DEFDVO.pth; training data/dependencies have separate terms."
     },
-    "weights_url": null,
+    "weights_url": "https://huggingface.co/buraks1/DEFDVO",
     "imu_required": false,
-    "code_entry": "No verified released estimator source entry.",
-    "official_release_status": "No verified official estimator code or weights found as checked2026-11-23.",
+    "code_entry": "train.py; evaluate_tartan.py; evaluate_360dvo.py; dpvo/dpvo.py::DPVO.terminate; dpvo/projective_ops.py; dpvo/data_readers/tartan.py::equirect_intrinsics; config/default.yaml",
+    "official_release_status": "Training/evaluation/inference code released2026-11-26; v1.0 and ungated Hugging Face publish DEFDVO.pth. Actual source and file listings verified; no weights downloaded or model run.",
     "camera_support": [
       "panoramic_erp"
     ],
@@ -2074,5 +2085,111 @@
       "fisheye"
     ],
     "native_panoramic": false
+  },
+  {
+    "id": "goldslam2026",
+    "short_name": "GOLD-SLAM",
+    "title": "GOLD-SLAM: Gaussian-splatting Omnidirectional LiDAR-Depth SLAM",
+    "authors": [
+      "Weicong Zhang",
+      "Yuan Huang",
+      "Yu Zheng",
+      "Lin Chenxiao",
+      "Yingying Li",
+      "Lilong Fan",
+      "Liangdong Zhuang",
+      "Yufan Chen",
+      "Ruiping Liu",
+      "Junwei Zheng",
+      "Jiaming Zhang"
+    ],
+    "institutions": [
+      "Hunan University",
+      "Tsinghua University",
+      "China Railway Construction Bridge Engineering Bureau Group Co., Ltd.",
+      "Karlsruhe Institute of Technology",
+      "University of Oxford"
+    ],
+    "year": 2026,
+    "venue": "arXiv2611.32335v2; submitted2026-11-24, revised2026-11-25; no verified formal venue",
+    "paper_url": "https://arxiv.org/abs/2611.32335v2",
+    "project_url": "https://insailab.org/gold-slam",
+    "code_url": "https://github.com/InSAI-Lab/GOLD-SLAM",
+    "weights_url": null,
+    "category": [
+      "ERP",
+      "LiDAR",
+      "IMU",
+      "Gaussian-SLAM",
+      "range",
+      "DAP-prior"
+    ],
+    "slam_family": "panoramic LiDAR-inertial-visual odometry and incremental Gaussian mapping",
+    "camera_support": [
+      "panoramic_erp"
+    ],
+    "native_panoramic": true,
+    "native_erp": true,
+    "imu_required": true,
+    "loop_closure": false,
+    "input": {
+      "frames": "Time-aligned full-ERP RGB, metric LiDAR scans and IMU; not an RGB-only depth model.",
+      "projection": "Direct full360x180 ERP for spherical tracking and Gaussian rendering. Dual-fisheye capture hardware does not establish a raw-fisheye estimator interface.",
+      "intrinsics": "Known ERP unit-bearing geometry plus lens calibration, camera-IMU spatial/time offsets and LiDAR-camera extrinsics.",
+      "resolution": "Main:1024x512 ERP at10Hz, mapping keyframe every five frames and up to70 optimization views/round. Embedded:512x256 ERP/DAP.",
+      "extrinsics": "Calibrated metric LiDAR-camera-IMU transforms; no uncalibrated RGB-only mode verified.",
+      "imu": "Required; inertial propagation and LiDAR/visual updates.",
+      "gravity": "Gravity is part of the inertial state.",
+      "synchronization": "Requires timestamps and spatial-temporal alignment; stitching/parallax and synchronization errors remain limitations."
+    },
+    "output": {
+      "primary": "Estimated IMU/world pose, inertial motion state and incremental3D Gaussian map, with rendered ERP RGB and radial depth.",
+      "point_map": "Gaussian means/covariances and LiDAR-supported geometry; no independent dense point-map head verified.",
+      "normal": "No independent normal prediction head documented.",
+      "confidence": "Patch Brightness Uncertainty weights photometric updates; not calibrated per-pixel depth error bounds.",
+      "camera_parameters": "Poses and inertial state estimated; calibration and sensor extrinsics supplied."
+    },
+    "geometry_output": [
+      "radial_range",
+      "camera_poses",
+      "gaussian_map",
+      "inertial_state"
+    ],
+    "depth_convention": "Spherical depth R=||P_camera|| is Euclidean radial range, not optical-axis Z. Sparse measured LiDAR supervises covered pixels; DAP predictions aligned by the median LiDAR/prediction ratio initialize blind zones, where depth remains inferred.",
+    "scale": "Metric geometry anchored by LiDAR ranging with IMU propagation. DAP scale is aligned on LiDAR overlap, not independently measured in blind zones.",
+    "metric_status": "metric_lidar_inertial",
+    "pose_output": "Yes: estimated world-frame IMU pose, velocity, biases and gravity; camera pose follows calibrated transforms. No verified global loop-closure module.",
+    "innovation": "An error-state frontend combines LiDAR/IMU with blind-zone optical-flow bearings and brightness-uncertainty photometric updates; depth-aware extension/pruning and spherical Gaussian rendering extend mapping beyond LiDAR coverage.",
+    "summary_zh": "融合完整ERP、LiDAR与IMU，用盲区视觉约束和亮度不确定性改进跟踪，再以DAP辅助初始化及深度感知扩展／剪枝构建球面高斯地图；公制来源为测距，估计器待发布。",
+    "runtime": "Authors use i7-14700KF/64GB and RTX5090 D v2/24GB. Orin NX16GB asynchronous1x replay: WHOLE completed-sequence means6.40Hz frontend,0.51 mapping keyframes/s, not end-to-end10FPS. Four of37 sequences OOM; mean embedded PSNR19.51 versus main25.31dB, peak device memory14.82GiB. No local run.",
+    "engineering_notes": [
+      "Full ERP, LiDAR and IMU are external inputs. Dual-fisheye capture hardware does not establish raw-fisheye, pinhole-only or stereo estimator modes.",
+      "LiDAR point-to-plane and inertial propagation anchor metric geometry. Optical-flow bearings from triangulated tracks in LiDAR blind zones supplement PBU-weighted photometric updates.",
+      "DAP predicts blind-zone radial depth, scale-aligned by a median ratio on LiDAR overlap; predicted blind-zone geometry is not independent dense ground truth.",
+      "Main reconstruction evaluation uses shared512x384 front views with97-degree horizontal FoV. Depth-L1 is radial MAE against available LiDAR samples, not full-sphere blind-zone depth accuracy.",
+      "WHOLE has20 indoor/outdoor sequences. Paper AprilGrid endpoint references are not full-trajectory GT; the public sensor package expressly excludes GT annotations and evaluation scripts.",
+      "Embedded resolution/SH degree is reduced and mapping is asynchronous. Four sequences OOM; replay rate, frontend Hz and mapping keyframes/s are separate quantities.",
+      "No global loop-closure implementation is demonstrated in the reviewed paper; SLAM in the title is not verified loop-closing capability.",
+      "Official commit9bc61aebe080463cd057c3857930b0f770d05941 has eight README/project/demo files, no estimator source; project says code coming soon. No released checkpoint or implementation license verified."
+    ],
+    "license": {
+      "code": "No verified estimator implementation license; project/demo assets are not estimator source.",
+      "weights": "No verified GOLD-SLAM checkpoint. DAP and other dependencies retain their terms."
+    },
+    "environment": "Paper FAST-LIVO2-style error-state frontend, DAP and spherical Gaussian mapping; main workstation and reduced Jetson configurations differ. Installable estimator not released/verified. No local run.",
+    "code_entry": "No released estimator entry; repository contains README and docs/assets only.",
+    "official_release_status": "Paper/project and WHOLE sensor package public; GOLD-SLAM estimator code coming soon as checked2026-11-30.",
+    "evidence": [
+      "https://arxiv.org/abs/2611.32335v2",
+      "https://arxiv.org/html/2611.32335v2",
+      "https://insailab.org/gold-slam",
+      "https://github.com/InSAI-Lab/GOLD-SLAM/tree/9bc61aebe080463cd057c3857930b0f770d05941",
+      "https://huggingface.co/datasets/InSAI-Lab/WHOLE"
+    ],
+    "accessed": "2026-11-30",
+    "schema_version": "1.1",
+    "evidence_level": "L2_original_v2_paper_project_repository_tree_and_dataset_card_review_no_local_estimator_run",
+    "reproduction_status": "Original v2 paper and actual public files reviewed; complete source page and final Figure2 crop/thumbnail visually inspected. No estimator training/inference reproduced.",
+    "url_verification": "2026-11-30: v2 paper, repository tree, project, sensor card and calibration/sequence metadata checked."
   }
 ]

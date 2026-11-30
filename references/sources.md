@@ -1,19 +1,21 @@
 # Official-source index
 
-Literature search cutoff 2026-11-23. Incremental method and dataset checks: 2026-11-09; earlier per-record review dates remain distinct. Per-record dates and ledgers describe review scope; no local reproduction is claimed.
+Literature search cutoff 2026-11-30. Incremental method and dataset checks: 2026-11-30; earlier per-record review dates remain distinct. Per-record dates and ledgers describe review scope; no local reproduction is claimed.
 
 ## Any3R (2026)
 
 Any3R: Feedforward 3D Reconstruction from Any Camera Type
 
-- https://arxiv.org/abs/2610.36150v1
-- https://arxiv.org/html/2610.36150v1
+- https://arxiv.org/abs/2610.36150v2
+- https://arxiv.org/html/2610.36150v2
 - https://jingong-chen.github.io/Any3R/
 - https://github.com/Jingong-Chen/Any3R
 - https://github.com/Jingong-Chen/Any3R/blob/main/any3r/model.py
 - https://github.com/Jingong-Chen/Any3R/blob/main/docs/cameras.md
 - https://github.com/Jingong-Chen/Any3R/blob/main/THIRD_PARTY_NOTICES.md
 - https://huggingface.co/Jingong/Any3R
+- https://github.com/Jingong-Chen/Any3R/blob/922435d87e13d635542fcf04c6827dbed272bd2f/README.md
+- https://arxiv.org/abs/2610.36150v1
 
 ## DA² (2026)
 
@@ -498,10 +500,12 @@ Towards Accurate End-Effector Localization for UMI-Style Robotic Manipulation Te
 
 CoSphere-SLAM: Multi-Agent Panoramic Gaussian Splatting SLAM with Spherical Loop Closure
 
-- https://arxiv.org/abs/2611.22235v1
-- https://arxiv.org/html/2611.22235v1
+- https://arxiv.org/abs/2611.22235v2
+- https://arxiv.org/html/2611.22235v2
 - https://cosphere-slam.github.io/
 - https://github.com/cosphere-slam/cosphere-slam.github.io
+- https://arxiv.org/abs/2611.22235v1
+- https://arxiv.org/html/2611.22235v1
 
 ## Cube-Splat (2026)
 
@@ -522,7 +526,37 @@ DEFDVO: Deformable Deep Visual Odometry for Equirectangular Images
 - https://arxiv.org/abs/2611.19095v1
 - https://arxiv.org/html/2611.19095v1
 - https://github.com/BurakSevsay/DEFDVO
-- https://github.com/BurakSevsay/DEFDVO/blob/ebb70e4f793cc53dafcc60a07ae226da9b2dc64b/README.md
+- https://github.com/BurakSevsay/DEFDVO/tree/d0f0211c560a686e4994fbe7290e4984257253cd
+- https://github.com/BurakSevsay/DEFDVO/releases/tag/v1.0
+- https://huggingface.co/buraks1/DEFDVO
+- https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/projective_ops.py
+- https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/data_readers/tartan.py
+- https://github.com/BurakSevsay/DEFDVO/blob/main/dpvo/dpvo.py
+- https://github.com/BurakSevsay/DEFDVO/blob/main/evaluate_360dvo.py
+- https://github.com/BurakSevsay/DEFDVO/blob/main/LICENSE
+- https://github.com/BurakSevsay/DEFDVO/blob/main/environment.yml
+- https://buraksevsay.github.io/DEFDVO/
+
+## EgoDepth-Bench (2026)
+
+EgoDepth-Bench: Benchmarking Metric Depth for Egocentric Manipulation
+
+- https://arxiv.org/abs/2611.30734v1
+- https://egodepth-bench.github.io/
+- https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md
+- https://github.com/Chris004869/EgoDepth-Bench
+- https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench
+
+## GOLD-SLAM (2026)
+
+GOLD-SLAM: Gaussian-splatting Omnidirectional LiDAR-Depth SLAM
+
+- https://arxiv.org/abs/2611.32335v2
+- https://arxiv.org/html/2611.32335v2
+- https://insailab.org/gold-slam
+- https://github.com/InSAI-Lab/GOLD-SLAM/tree/9bc61aebe080463cd057c3857930b0f770d05941
+- https://huggingface.co/datasets/InSAI-Lab/WHOLE
+- https://github.com/InSAI-Lab/GOLD-SLAM
 
 ## Hilti–Trimble–Oxford 2026 · Indoor (2026)
 
@@ -542,6 +576,9 @@ Hilti-Trimble-Oxford Dataset: 360 Visual-Inertial Benchmark with Floor Plan Prio
 - https://huggingface.co/api/datasets/Hilti-Research/hilti-trimble-slam-challenge-2026
 - https://arxiv.org/abs/2607.06464v2
 - https://arxiv.org/html/2607.06464v2
+- https://huggingface.co/datasets/Hilti-Research/hilti-trimble-slam-challenge-2026/blob/8c6404da6cec3d1e2a32bf3ab1bb2f7f9f483aa3/README.md
+- https://doi.org/10.1109/LRA.2026.3747660
+- https://api.crossref.org/works/10.1109/LRA.2026.3747660
 
 ## Holo360D (2026)
 
@@ -551,6 +588,7 @@ Holo360D: A Large-Scale Real-World Dataset with Continuous Trajectories for Adva
 - https://arxiv.org/html/2604.22482v2
 - https://huggingface.co/datasets/ouou123/Holo360D
 - https://jou719.github.io/Holo360D_homepage/
+- https://huggingface.co/datasets/ouou123/Holo360D/blob/1830410720d9dc14e9c3a2a37ecaecaa27be43bf/README.md
 
 ## HoloRecon (2026)
 
@@ -710,6 +748,15 @@ Scale-Consistent Monocular Fisheye Visual Odometry via Spherical Bundle Adjustme
 
 - https://arxiv.org/abs/2611.11934v1
 - https://arxiv.org/html/2611.11934v1
+
+## WHOLE (2026)
+
+WHOLE: Omnidirectional LiDAR–IMU–Panorama Sensor Dataset (GOLD-SLAM)
+
+- https://huggingface.co/datasets/InSAI-Lab/WHOLE
+- https://huggingface.co/datasets/InSAI-Lab/WHOLE/blob/main/calibration/README.md
+- https://huggingface.co/datasets/InSAI-Lab/WHOLE/blob/main/outdoor_04/sequence.json
+- https://arxiv.org/abs/2611.32335v2
 
 ## sqrtVINS 360 (Hilti2026) (2026)
 

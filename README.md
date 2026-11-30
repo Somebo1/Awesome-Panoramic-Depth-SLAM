@@ -6,7 +6,7 @@
 
 **[浏览网站 →](https://somebo1.github.io/Awesome-Panoramic-Depth-SLAM/?lang=zh)** · [全景定位与建图](https://somebo1.github.io/Awesome-Panoramic-Depth-SLAM/?collection=slam&category=panoramic&lang=zh) · [数据集](https://somebo1.github.io/Awesome-Panoramic-Depth-SLAM/?collection=datasets&category=all&lang=zh) · [完整 JSON](docs/data/catalog.json) · [CSV](docs/data/catalog.csv)
 
-最近一次增量文献检索截止：**2026-11-23**（本轮回溯覆盖 2026-10-26 起，含补漏区间；逐条证据日期单列）。当前 **124** 条记录：深度与几何 **42** 项（29 项包含全景流程，20 项有针孔输入证据）、SLAM / VO / VIO / 定位 **40** 项（17 项有明确 ERP 输入证据）、数据集 **42** 项（21 项涉及全景数据或明确的渲染、重采样协议）。分类可重叠；这是一份按研究任务组织的人工核验索引，不是性能排行榜或穷尽性综述。
+最近一次增量文献检索截止：**2026-11-30**（本轮回溯覆盖 2026-11-09 起，含补漏区间；逐条证据日期单列）。当前 **127** 条记录：深度与几何 **42** 项（29 项包含全景流程，20 项有针孔输入证据）、SLAM / VO / VIO / 定位 **41** 项（18 项有明确 ERP 输入证据）、数据集 **44** 项（22 项涉及全景数据或明确的渲染、重采样协议）。分类可重叠；这是一份按研究任务组织的人工核验索引，不是性能排行榜或穷尽性综述。
 
 ## 使用方式
 
@@ -29,7 +29,7 @@
 
 这个顺序是按任务范围给出的编辑建议，不是按下载量或引用量计算的客观排名，也不意味着成熟的透视基准天然适合完整 ERP 输入。版本支持与原生 ERP 支持仍需分别核查。
 
-当前 42 项覆盖全景实测与渲染基准、鱼眼视觉惯性序列和常见透视对照。部分已介绍的资源尚未开放；“已收录”不等于“数据可下载”。每条记录分别说明实际传感器、公开标注、深度或距离定义、轨迹来源、标定与同步、划分、许可及访问条件。
+当前 44 项覆盖全景实测与渲染基准、鱼眼视觉惯性序列和常见透视对照。部分已介绍的资源尚未开放；“已收录”不等于“数据可下载”。每条记录分别说明实际传感器、公开标注、深度或距离定义、轨迹来源、标定与同步、划分、许可及访问条件。
 
 深度与轨迹各有独立的五状态筛选，避免把估计参考、局部覆盖与独立真值混在一起：
 
@@ -68,7 +68,7 @@
 | 视频与多视图几何对照 | PVDepth、Video Depth Anything、Depth Anything 3、VGGT、VGGT-Ω |
 | 针孔 / 透视深度与几何基线 | Depth Anything V2、UniDepthV2、Metric3Dv2、Depth Pro、MoGe-2、MoGe-3、Marigold |
 | RGB-D 深度补全与精化 | LingBot-Depth（MDM） |
-| ERP 输入定位与建图 | CoSphere-SLAM、DEFDVO、S²D-FVO、OpenVIO、stella_vslam、HoloRecon、OmniVLoc、360VO、360-VIO、360DVO、PatchMatch-Stereo-Panorama、Cube-Splat、PanoLoop、360ORB-SLAM、ODGS-SLAM、PanoGS-SLAM、PanoAir |
+| ERP 输入定位与建图 | GOLD-SLAM、CoSphere-SLAM、DEFDVO、S²D-FVO、OpenVIO、stella_vslam、HoloRecon、OmniVLoc、360VO、360-VIO、360DVO、PatchMatch-Stereo-Panorama、Cube-Splat、PanoLoop、360ORB-SLAM、ODGS-SLAM、PanoGS-SLAM、PanoAir |
 | 鱼眼、广视场与惯性 | sqrtVINS 360（Hilti2026）、S²D-FVO、DEX、OpenVIO、OpenVINS、ORB-SLAM3、Basalt、VINS-Fusion、OKVIS2/2-X、SVO Pro、OmniSLAM、LF-VISLAM、P2U-SLAM |
 | 学习式 VO 与 SLAM | DROID-SLAM、DPVO、DPV-SLAM、MASt3R-SLAM、DBA-Fusion、D3VO、CodeVIO |
 | RGB-D、神经隐式与高斯地图 | SplaTAM、GO-SLAM、MonoGS、PanoSLAM |
@@ -106,9 +106,11 @@ DAC 与 UniDAC 可跨类别出现，因为存在经过标定的鱼眼 / 针孔�
 
 ## 更新记录与配图来源
 
-82 项方法均提供经过核验的论文配图；42 项数据集的预览图另行注明来源。
+83 项方法均提供经过核验的论文配图；44 项数据集的预览图另行注明来源。
 
-本轮[2026-11-23核验](references/weekly_20261123_sources.md)补齐11月9日以来遗漏：新增 **EG360、S²D-FVO、CoSphere-SLAM、DEFDVO、sqrtVINS 360（Hilti2026）**，并收录带真实预览的 **Spatial Foundry** 待核实数据集，完整数值下载与深度／轨迹获取仍未知，排在成熟基准之后。更新 **DEX** 11月10日深度代码／三种权重部分发布（分割仍待发布、许可声明冲突保留）、**PaGeR v3**及 **OKVIS2-X** 参数向量校验修复。官方Atom检索返回18个候选，并核查59个现有代码仓库和87个arXiv身份；相机支持、尺度对齐和实时性限制逐项保留。
+本轮[2026-11-30核验](references/weekly_20261130_sources.md)新增 **GOLD-SLAM、WHOLE、EgoDepth-Bench**，均附逐张核验的真实配图。GOLD-SLAM融合ERP／LiDAR／IMU，估计器待发布；WHOLE公开传感器包不含GT，论文仅端点参考。EgoDepth-Bench的相机2 Z参考来自学习式主动IR双目，完整数值入口401，保持待核实状态。**DEFDVO** 11月26日实际源码／权重已发布，并核正相机到世界导出与ERP方位约定；补查 **Any3R v2** 编码／评测定义及 **CoSphere v2** 作者信息。另更新 **Holo360D** 数据CC BY-NC4.0许可及 **Hilti 2026** 注册DOI／已分配RA-L期次，真值来源口径不变。回溯11月9日起，核查60个现有仓库、93个arXiv身份，官方Atom返回11个候选；不把旧修订当新模型。
+
+此前[2026-11-23核验](references/weekly_20261123_sources.md)补齐11月9日以来遗漏：新增 **EG360、S²D-FVO、CoSphere-SLAM、DEFDVO、sqrtVINS 360（Hilti2026）**，并收录带真实预览的 **Spatial Foundry** 待核实数据集，完整数值下载与深度／轨迹获取仍未知，排在成熟基准之后。更新 **DEX** 11月10日深度代码／三种权重部分发布（分割仍待发布、许可声明冲突保留）、**PaGeR v3**及 **OKVIS2-X** 参数向量校验修复。官方Atom检索返回18个候选，并核查59个现有代码仓库和87个arXiv身份；相机支持、尺度对齐和实时性限制逐项保留。
 
 2026-11-10 定向补录 **LingBot-Depth（MDM，ECCV 2026）**：针孔 RGB 加已有深度的补全／精化，输出公制 Z-depth，内参仅在派生点云时必需；代码和推荐 v0.5 权重已发布，训练实现未核实。附真实 Figure 2 与完整双语规格，并区分后续 Depth2.0 和原始补全接口。见[核验依据](references/lingbot_depth_20261110_sources.md)。本次单项补录不推进上述每周检索截止日期。
 

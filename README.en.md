@@ -6,7 +6,7 @@ A curated index of **panoramic, fisheye and pinhole depth estimation, visual odo
 
 **[Explore the website →](https://somebo1.github.io/Awesome-Panoramic-Depth-SLAM/?lang=en)** · [Panoramic localization and mapping](https://somebo1.github.io/Awesome-Panoramic-Depth-SLAM/?collection=slam&category=panoramic&lang=en) · [Datasets](https://somebo1.github.io/Awesome-Panoramic-Depth-SLAM/?collection=datasets&category=all&lang=en) · [Full JSON](docs/data/catalog.json) · [CSV](docs/data/catalog.csv)
 
-Latest incremental literature-search cutoff: **2026-11-23**, with overlap from 2026-10-26; individual evidence dates remain separate. The atlas contains **124** records: **42** depth and geometry methods (29 include a panoramic pipeline, 20 have pinhole-input evidence), **40** SLAM / VO / VIO / localization methods (17 have explicit ERP input evidence), and **42** datasets (21 involve panoramic data or an explicit rendering or resampling protocol). Categories overlap. This is a manually verified index organized around research tasks, not a performance ranking or an exhaustive survey.
+Latest incremental literature-search cutoff: **2026-11-30**, with overlap from 2026-11-09; individual evidence dates remain separate. The atlas contains **127** records: **42** depth and geometry methods (29 include a panoramic pipeline, 20 have pinhole-input evidence), **41** SLAM / VO / VIO / localization methods (18 have explicit ERP input evidence), and **44** datasets (22 involve panoramic data or an explicit rendering or resampling protocol). Categories overlap. This is a manually verified index organized around research tasks, not a performance ranking or an exhaustive survey.
 
 ## Using the atlas
 
@@ -29,7 +29,7 @@ The default reading priority puts resources with established use and clearer eva
 
 This order is an editorial recommendation qualified by task scope, not an objective download-count or citation-based popularity ranking. An established perspective benchmark is not automatically suitable for full ERP input. Version support and native ERP support still need separate verification.
 
-The 42 entries cover captured and rendered panoramic benchmarks, fisheye visual-inertial sequences, and common perspective baselines. Some announced resources are not yet available: inclusion does not mean the data can be downloaded. Each entry distinguishes the actual sensors, public annotations, depth or distance definition, reference trajectory, calibration and synchronization, splits, license and access conditions.
+The 44 entries cover captured and rendered panoramic benchmarks, fisheye visual-inertial sequences, and common perspective baselines. Some announced resources are not yet available: inclusion does not mean the data can be downloaded. Each entry distinguishes the actual sensors, public annotations, depth or distance definition, reference trajectory, calibration and synchronization, splits, license and access conditions.
 
 Depth and trajectory each have five independent annotation-status filters, preserving the distinction between estimated references, limited coverage and independently obtained ground truth:
 
@@ -68,7 +68,7 @@ The canonical records are `source_data/datasets_depth.json` and `source_data/dat
 | Video and multi-view geometry references | PVDepth, Video Depth Anything, Depth Anything 3, VGGT, VGGT-Ω |
 | Pinhole depth and geometry baselines | Depth Anything V2, UniDepthV2, Metric3Dv2, Depth Pro, MoGe-2, MoGe-3, Marigold |
 | RGB-D completion and refinement | LingBot-Depth (MDM) |
-| Localization and mapping with ERP input | CoSphere-SLAM, DEFDVO, S²D-FVO, OpenVIO, stella_vslam, HoloRecon, OmniVLoc, 360VO, 360-VIO, 360DVO, PatchMatch-Stereo-Panorama, Cube-Splat, PanoLoop, 360ORB-SLAM, ODGS-SLAM, PanoGS-SLAM, PanoAir |
+| Localization and mapping with ERP input | GOLD-SLAM, CoSphere-SLAM, DEFDVO, S²D-FVO, OpenVIO, stella_vslam, HoloRecon, OmniVLoc, 360VO, 360-VIO, 360DVO, PatchMatch-Stereo-Panorama, Cube-Splat, PanoLoop, 360ORB-SLAM, ODGS-SLAM, PanoGS-SLAM, PanoAir |
 | Fisheye, wide-FOV and inertial methods | sqrtVINS 360 (Hilti2026), S²D-FVO, DEX, OpenVIO, OpenVINS, ORB-SLAM3, Basalt, VINS-Fusion, OKVIS2/2-X, SVO Pro, OmniSLAM, LF-VISLAM, P2U-SLAM |
 | Learned VO and SLAM | DROID-SLAM, DPVO, DPV-SLAM, MASt3R-SLAM, DBA-Fusion, D3VO, CodeVIO |
 | RGB-D, neural implicit and Gaussian maps | SplaTAM, GO-SLAM, MonoGS, PanoSLAM |
@@ -106,7 +106,9 @@ DAC and UniDAC may appear in multiple categories because they document calibrate
 
 ## Update records and figure provenance
 
-All 82 methods include verified paper figures; previews for the 42 datasets are attributed separately.
+All 83 methods include verified paper figures; previews for the 44 datasets are attributed separately.
+
+The [2026-11-30 audit](references/weekly_20261130_sources.md) adds **GOLD-SLAM, WHOLE and EgoDepth-Bench**, each with an individually inspected genuine preview. GOLD-SLAM fuses ERP/LiDAR/IMU, with estimator code pending. WHOLE publishes sensor inputs, excluding GT; paper pose references cover endpoints only. EgoDepth-Bench uses learned active-IR stereo camera2 Z references; numeric host401 leaves full access pending. **DEFDVO** source/weights released November26; camera-to-world export and ERP azimuth conventions are corrected. **Any3R v2** encoding/evaluation definitions and **CoSphere v2** author metadata update original records. Also updates **Holo360D** dataset CC BY-NC4.0 terms and **Hilti2026** registered DOI/assigned RA-L issue; GT provenance is unchanged. Overlap starts November9:60 existing repositories,93 arXiv identities and11 official Atom candidates reviewed; older revisions are not new models.
 
 The [2026-11-23 audit](references/weekly_20261123_sources.md) covers the missed interval since November9, adding **EG360, S²D-FVO, CoSphere-SLAM, DEFDVO and sqrtVINS360 (Hilti2026)**. **Spatial Foundry** is a pending dataset with a real author preview; full numeric depth/pose access remains unknown and it follows mature benchmarks. Existing entries update **DEX** November10 MDE code/three adapter weights (segmentation pending, conflicting license statements retained), **PaGeR v3**, and the **OKVIS2-X** parameter-vector check fix. The official Atom query returned18 candidates, with59 existing code repositories and87 arXiv identities reviewed; projection,scale alignment and runtime limits remain explicit.
 

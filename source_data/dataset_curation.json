@@ -824,5 +824,55 @@
       }
     ],
     "checked": "2026-11-23"
+  },
+  "ds_whole": {
+    "tier": "specialized",
+    "rank": 13,
+    "scope": {
+      "en": "Panoramic LiDAR-inertial-visual capture under weak geometry, fast motion and low light",
+      "zh": "弱几何、快速运动和低照下全景激光惯性视觉采集"
+    },
+    "reason": {
+      "en": "Public20-sequence sensor resource, but no released GT/evaluator and unverified data terms. Keep after established/common benchmarks; endpoint paper evaluation is not continuous trajectory truth.",
+      "zh": "公开20段传感器资源，但未发布GT／评分器、数据条款待核实；排在经典／常用基准后，端点评测不等于连续轨迹真值。"
+    },
+    "evidence": [
+      {
+        "url": "https://huggingface.co/datasets/InSAI-Lab/WHOLE",
+        "title": "Official inventory and explicit GT exclusion"
+      },
+      {
+        "url": "https://huggingface.co/datasets/InSAI-Lab/WHOLE/blob/main/calibration/README.md",
+        "title": "Official calibration and frame contract"
+      }
+    ],
+    "checked": "2026-11-30"
+  },
+  "ds_egodepth_bench": {
+    "tier": "pending",
+    "rank": 5,
+    "scope": {
+      "en": "Native fisheye metric depth and coverage in dynamic egocentric manipulation",
+      "zh": "动态第一视角操作的原始鱼眼公制深度与覆盖"
+    },
+    "reason": {
+      "en": "New specialized resource with public SDK and genuine reference previews; complete numeric access unconfirmed after401. Keep learned-stereo provenance and target coverage explicit, after mature benchmarks.",
+      "zh": "新专项资源公开SDK和真实参考预览，但401后完整数值获取未确认；明确学习式双目来源与目标覆盖，排在成熟基准之后。"
+    },
+    "evidence": [
+      {
+        "url": "https://arxiv.org/abs/2611.30734v1",
+        "title": "Original construction, support and validation scope"
+      },
+      {
+        "url": "https://egodepth-bench.github.io/",
+        "title": "Official examples and protocol"
+      },
+      {
+        "url": "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md",
+        "title": "Official SDK geometry, split and acquisition contract"
+      }
+    ],
+    "checked": "2026-11-30"
   }
 }

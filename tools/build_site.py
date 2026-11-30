@@ -7,7 +7,7 @@ import shutil
 from urllib.parse import urlparse
 
 ROOT=Path(__file__).resolve().parents[1]
-UPDATED='2026-11-23'
+UPDATED='2026-11-30'
 REPO_URL='https://github.com/Somebo1/Awesome-Panoramic-Depth-SLAM'
 
 # Explicit reviewed labels: substring search is not a test of camera support.
@@ -40,7 +40,7 @@ DEPTH['depthmaster2026']=('DepthMaster (2026)', ['perspective', 'panoramic'], 'm
 DEPTH['omnipoint2026']=('OmniPoint', ['panoramic', 'fisheye', 'wide', 'perspective'], 'metric', 'points', '统一针孔、原始鱼眼和完整 ERP 的单图公制点图模型，以射线与径向距离解耦相机和场景；可选内参与稀疏深度，需区分纯图像与条件输入结果。')
 DEPTH['omniray2026']=('OmniRay', ['panoramic', 'fisheye', 'wide', 'perspective'], 'relative', 'points', '以单调径向基底、球谐残差和自由场残差组合相机射线，统一针孔、鱼眼和完整 ERP 的单图相对三维点图；不需要相机类型或内参，但不恢复绝对米制尺度。')
 DEPTH['dex2026']=('DEX (Distortion Extenders)', ['fisheye', 'wide'], 'mixed', 'range', '在冻结的透视基础模型中插入轻量特征调制器，以透视图合成鱼眼并自监督对齐；直接预测原始鱼眼径向距离，还能适配开放词汇分割。没有核实完整 ERP 支持，官方仓库仍仅有许可文件。')
-DEPTH['any3r2026']=('Any3R', ['panoramic', 'fisheye', 'wide', 'perspective'], 'relative', 'range', '以已知逐像素射线条件化角度位置编码与立体角损失，直接融合完整 ERP、鱼眼和针孔多视图，预测径向距离、点图和相对位姿；尺度仍不确定，需要相机标定。')
+DEPTH['any3r2026']=('Any3R', ['panoramic', 'fisheye', 'wide', 'perspective'], 'relative', 'range', '以已知逐像素射线角坐标同时条件化旋转和绝对位置编码，并采用立体角损失，直接融合完整 ERP、鱼眼和针孔多视图，预测径向距离、点图和相对位姿；尺度仍不确定，需要相机标定。')
 DEPTH['pvdepth2026']=('PVDepth', ['panoramic'], 'relative', 'inverse', '将 DepthCrafter 适配到完整 ERP 视频，以渐进球面噪声和 cubemap 时序分支改善几何与时间一致性；公开输出为保留尺度和偏移歧义的相对逆径向距离，代码与 UNet 权重已发布。')
 DEPTH['lingbot_depth2026']=('LingBot-Depth', ['perspective'], 'metric', 'z', '以 RGB 与已有的噪声／缺失深度联合进行 Masked Depth Modeling，补全并精化公制 Z-depth；公开推理需要深度输入，可用针孔内参反投影点云，尚无完整 ERP 或原始鱼眼支持证据。')
 DEPTH['eg3602026']=('EG360',['panoramic'],'metric','range','以几何自适应权重蒸馏 DAP 与 MoGe2，并融合球面跨层特征，预测完整 ERP 公制径向深度；重点是嵌入式效率，官方学生代码与权重尚未核实。')
@@ -71,9 +71,12 @@ SCALE_OVERRIDES['openvio2026']='metric'
 CODE_OVERRIDES.update(openvio2026='released',pvdepth2026='released',lingbot_depth2026='released')
 NO_DENSE_DEPTH.add('openvio2026')
 SCALE_OVERRIDES.update(s2dfvo2026='relative',cosphereslam2026='relative',defdvo2026='relative',sqrtvins3602026='metric')
-CODE_OVERRIDES.update(dex2026='partial',eg3602026='none',s2dfvo2026='none',cosphereslam2026='none',defdvo2026='none',sqrtvins3602026='none')
+CODE_OVERRIDES.update(dex2026='partial',eg3602026='none',s2dfvo2026='none',cosphereslam2026='none',defdvo2026='released',sqrtvins3602026='none')
 SLAM_DEPTH.update(s2dfvo2026='range',cosphereslam2026='range',defdvo2026='inverse',sqrtvins3602026='none')
 NO_DENSE_DEPTH.add('sqrtvins3602026')
+SCALE_OVERRIDES['goldslam2026']='metric'
+CODE_OVERRIDES['goldslam2026']='none'
+SLAM_DEPTH['goldslam2026']='range'
 DEPTH_METRIC_STATUS={k:('metric_learned' if v[2]=='metric' else 'scale_invariant' if v[2]=='relative' else
                       'mixed_checkpoints' if v[2]=='mixed' else 'unknown') for k,v in DEPTH.items()}
 DEPTH_METRIC_STATUS.update(unifuse='dataset_scale_only',panoformer='dataset_scale_only')
@@ -86,6 +89,7 @@ ALIASES={'depth_anything_v2':['DAv2','DA2 perspective'],'depth_anything_3':['DA3
          'video_depth_anything':['VideoDA','VDA']}
 
 ALIASES.update(eg3602026=['EG360','APPD','SCFF'],s2dfvo2026=['S2D-FVO','S²D-FVO','SBA-guided depth'],cosphereslam2026=['CoSphere','CoSphere-SLAM'],defdvo2026=['DEFDVO','Deformable Deep Visual Odometry'],sqrtvins3602026=['sqrtVINS 360','sqrtVINS Hilti2026','dual-fisheye Hilti'])
+ALIASES['goldslam2026']=['GOLD-SLAM','GOLD SLAM','DAEP','PBU']
 ALIASES['lingbot_depth2026']=['LingBot-Depth','LingBot Depth','MDM','Masked Depth Modeling','LingBot-Depth v0.5']
 ALIASES.update(pvdepth2026=['PVDepth','PSNI','CRTM'],openvio2026=['OpenVIO','Open VIO'])
 
@@ -316,8 +320,8 @@ def build():
     for e in records:
         evidence=[v if isinstance(v,str) else v.get('url','') for v in e['evidence']]
         sources.append(f"## {e['name']} ({e['year']})\n\n{e['title']}\n\n"+'\n'.join('- '+v for v in evidence if v)+'\n')
-    (ROOT/'references/sources.md').write_text('# Official-source index\n\nLiterature search cutoff '+UPDATED+'. Incremental method and dataset checks: 2026-11-09; earlier per-record review dates remain distinct. Per-record dates and ledgers describe review scope; no local reproduction is claimed.\n\n'+'\n'.join(sources),encoding='utf-8',newline='\n')
-    camera_lines=['# Camera taxonomy / 相机分类\n\nIncremental classification additions checked 2026-11-09; earlier per-ID review dates are preserved. Main categories describe supported input projections, not internal patches or outputs. Wide FoV and physical multi-camera rigs are independent attributes. A full ERP input can have internal cubemap processing; PAL annular images are not full ERP. Direct means no external cross-projection adapter. A rendered or stitched dataset derivative is labeled separately.\n\nPinhole 指针孔透视输入；Wide-FOV 不作为独立投影分类。名称、广角和内部切片均不能替代输入接口证据。保留既有 perspective enum 与旧链接，新 pinhole 链接为别名。\n']
+    (ROOT/'references/sources.md').write_text('# Official-source index\n\nLiterature search cutoff '+UPDATED+'. Incremental method and dataset checks: 2026-11-30; earlier per-record review dates remain distinct. Per-record dates and ledgers describe review scope; no local reproduction is claimed.\n\n'+'\n'.join(sources),encoding='utf-8',newline='\n')
+    camera_lines=['# Camera taxonomy / 相机分类\n\nIncremental classification additions checked 2026-11-30; earlier per-ID review dates are preserved. Main categories describe supported input projections, not internal patches or outputs. Wide FoV and physical multi-camera rigs are independent attributes. A full ERP input can have internal cubemap processing; PAL annular images are not full ERP. Direct means no external cross-projection adapter. A rendered or stitched dataset derivative is labeled separately.\n\nPinhole 指针孔透视输入；Wide-FOV 不作为独立投影分类。名称、广角和内部切片均不能替代输入接口证据。保留既有 perspective enum 与旧链接，新 pinhole 链接为别名。\n']
     for record in records:
         camera_lines.append('## '+record['name']+'\n\n'+', '.join(record['cameras'])+'\n')
         for support in record['cameraSupport']:

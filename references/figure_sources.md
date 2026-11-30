@@ -378,6 +378,14 @@ Figure 1, PDF page 1. DEFDVO combines spherical-prior deformable features, spher
 - Screenshot: [assets/papers/defdvo2026.webp](../site/assets/papers/defdvo2026.webp)
 - Local PDF SHA-256: `e876a3ccee7887c06e50edd741aee3e7fec3ef86a171c4c841ba1146e33acd12`
 
+## GOLD-SLAM
+
+Figure 2, PDF page 3. Original overview: ERP, LiDAR and IMU feed spherical tracking and depth-aware Gaussian mapping, including predicted DAP blind-zone range.
+
+- PDF: https://arxiv.org/pdf/2611.32335v2
+- Screenshot: [assets/papers/goldslam2026.webp](../site/assets/papers/goldslam2026.webp)
+- Local PDF SHA-256: `2a9b6cfc245d43b5cf1c39ee996de8f9ae8059ab86e75a30acca291f8fe60c1c`
+
 ## HoloRecon
 
 Figure 2, PDF page 4. HoloRecon anchors Pi3 depths to sparse landmarks, verifies long-range connections, refines the sparse graph and observations, then realigns cached dense geometry.
