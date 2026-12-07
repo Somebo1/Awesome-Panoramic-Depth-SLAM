@@ -1266,5 +1266,69 @@
     "pdfSha256": "2a9b6cfc245d43b5cf1c39ee996de8f9ae8059ab86e75a30acca291f8fe60c1c",
     "imageSha256": "43992b06335cdb65fb17684c942a2afd4a8330f6cd9bebb6bbf7bf24bc0c65b3",
     "verification": "Visually checked original full page and final encoded crop/thumbnail for identity, bounds, readable content, labels and reference-vs-estimate wording."
+  },
+  "lop3r2026": {
+    "image": "assets/papers/lop3r2026.webp",
+    "thumbnail": "assets/papers/lop3r2026-thumb.webp",
+    "paperUrl": "https://arxiv.org/pdf/2612.04356v1",
+    "sourcePageUrl": "https://arxiv.org/abs/2612.04356v1",
+    "sourceType": "paper-pdf",
+    "page": 3,
+    "figureLabel": "Figure 2",
+    "caption": {
+      "en": "Original LoP3R overview: local perspective-view reconstruction, depth-ratio chunk alignment, panorama-node pose graph and loop chunks.",
+      "zh": "LoP3R原总览：局部透视重建、深度比例块对齐、全景节点位姿图与回环块。"
+    },
+    "credit": {
+      "en": "Source: Mungyeom Kim et al., original Figure2, PDF page3; cropped/resized for literature review.",
+      "zh": "来源：Mungyeom Kim等，PDF第3页原Figure2；为文献介绍裁剪缩放。"
+    },
+    "kind": "method",
+    "verified": true,
+    "cropBox": [
+      57,
+      72,
+      554,
+      203
+    ],
+    "pdfSha256": "9cddffcd7b9fa7f7f240e4004e987068b3967f55c02b086648a84ad2cf3d7c7a",
+    "imageSha256": "2fa52d1c46550e728e840b6d4ff0be665edef1728dd58ac474577b0079c9766a",
+    "originalCaption": "Figure 2: Overall pipeline of LoP3R.",
+    "sourceLicense": "Original authors; see the versioned arXiv manuscript license. Implementation/checkpoint rights are separate. No blanket software reuse permission is inferred.",
+    "reviewedAt": "2026-12-07",
+    "selectionNotes": "Original complete page and final WebP/thumbnail individually viewed; all method branches and labels retained.",
+    "verification": "Complete PDF page, final crop and thumbnail inspected for method identity, bounds, readable content and source attribution."
+  },
+  "stipple2026": {
+    "image": "assets/papers/stipple2026.webp",
+    "thumbnail": "assets/papers/stipple2026-thumb.webp",
+    "paperUrl": "https://arxiv.org/pdf/2608.00931v2",
+    "sourcePageUrl": "https://arxiv.org/abs/2608.00931v2",
+    "sourceType": "paper-pdf",
+    "page": 3,
+    "figureLabel": "Figure 2",
+    "caption": {
+      "en": "Original Stipple overview: VI tracker signals drive batched Gaussian mapping, stereo seeding and raw-fisheye vignette/exposure optimization.",
+      "zh": "Stipple原总览：视觉惯性跟踪信号驱动分批高斯建图、双目初始化及原始鱼眼暗角／曝光优化。"
+    },
+    "credit": {
+      "en": "Source: Kilian Northoff et al., original Figure2, v2 PDF page3; cropped/resized for literature review.",
+      "zh": "来源：Kilian Northoff等，v2 PDF第3页原Figure2；为文献介绍裁剪缩放。"
+    },
+    "kind": "method",
+    "verified": true,
+    "cropBox": [
+      57,
+      71,
+      554,
+      272
+    ],
+    "pdfSha256": "8f8630f19518e36213cd500e9ae5021397b358051716b5da095b202d9ffcb2e9",
+    "imageSha256": "ed4f1fb86bdd9034532d866303c20a60b5ce62fd95c6ce11a2b80da922d9dc50",
+    "originalCaption": "Figure 2. Overview of Stipple.",
+    "sourceLicense": "Original authors; see the versioned arXiv manuscript license. Implementation/checkpoint rights are separate. No blanket software reuse permission is inferred.",
+    "reviewedAt": "2026-12-07",
+    "selectionNotes": "Original complete page and final WebP/thumbnail individually viewed; all method branches and labels retained.",
+    "verification": "Complete PDF page, final crop and thumbnail inspected for method identity, bounds, readable content and source attribution."
   }
 }

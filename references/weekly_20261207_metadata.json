@@ -1,0 +1,2266 @@
+{
+  "date": "2026-12-07",
+  "previous_successful_cutoff": "2026-11-30",
+  "search_from": "2026-11-16",
+  "cutoff_utc": "2026-12-07T00:59:10Z",
+  "baseline": "b595cc2928b10f37bb9799831208a9b376b8f72c",
+  "existing_github_repositories_checked": 61,
+  "additional_official_repositories_checked": [
+    "cvlab-kaist/LoP3R",
+    "Zjj587/MILD-AprilVINS"
+  ],
+  "existing_arxiv_identities_checked": 95,
+  "new_arxiv_identities_checked": 2,
+  "github": [
+    {
+      "repo": "Jingong-Chen/Any3R",
+      "ids": [
+        "any3r2026"
+      ],
+      "url": "https://github.com/Jingong-Chen/Any3R",
+      "commits": [
+        {
+          "sha": "922435d87e13d635542fcf04c6827dbed272bd2f",
+          "date": "2026-11-27T08:12:30Z",
+          "subject": "README: text follows the arXiv v2 paper (angular coordinates in both positional encodings; camera-aware methods; Acc and AUC as defined in the paper; FIORD lens 200°; American spelling)",
+          "url": "https://github.com/Jingong-Chen/Any3R/commit/922435d87e13d635542fcf04c6827dbed272bd2f"
+        },
+        {
+          "sha": "6bed71e6e3d93d1129e5936361b4a32b1cb54d7d",
+          "date": "2026-11-23T06:02:03Z",
+          "subject": "README: follow the arXiv v2 paper; Any3R* (removed from the paper) leaves the tables and the eight-camera figure, and a news entry points to v2",
+          "url": "https://github.com/Jingong-Chen/Any3R/commit/6bed71e6e3d93d1129e5936361b4a32b1cb54d7d"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "repo": "EnVision-Research/DA-2",
+      "ids": [
+        "da2_panorama"
+      ],
+      "url": "https://github.com/EnVision-Research/DA-2",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "Suchisrit/DEX",
+      "ids": [
+        "dex2026"
+      ],
+      "url": "https://github.com/Suchisrit/DEX",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "Insta360-Research-Team/DAP",
+      "ids": [
+        "dap"
+      ],
+      "url": "https://github.com/Insta360-Research-Team/DAP",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "PolyU-VCLab/DepthMaster",
+      "ids": [
+        "depthmaster2026"
+      ],
+      "url": "https://github.com/PolyU-VCLab/DepthMaster",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "Robbyant/lingbot-depth",
+      "ids": [
+        "lingbot_depth2026"
+      ],
+      "url": "https://github.com/Robbyant/lingbot-depth",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "Qjizhi/MCPDepth",
+      "ids": [
+        "mcpdepth"
+      ],
+      "url": "https://github.com/Qjizhi/MCPDepth",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "microsoft/MoGe",
+      "ids": [
+        "moge3",
+        "moge2"
+      ],
+      "url": "https://github.com/microsoft/MoGe",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "ChuanxinSong/PVDepth",
+      "ids": [
+        "pvdepth2026"
+      ],
+      "url": "https://github.com/ChuanxinSong/PVDepth",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "prs-eth/PaGeR",
+      "ids": [
+        "pager"
+      ],
+      "url": "https://github.com/prs-eth/PaGeR",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "munimo/RePer360",
+      "ids": [
+        "reper360"
+      ],
+      "url": "https://github.com/munimo/RePer360",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "girish1511/UniDAC",
+      "ids": [
+        "unidac"
+      ],
+      "url": "https://github.com/girish1511/UniDAC",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "facebookresearch/vggt-omega",
+      "ids": [
+        "vggt_omega"
+      ],
+      "url": "https://github.com/facebookresearch/vggt-omega",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "yuliangguo/depth_any_camera",
+      "ids": [
+        "dac"
+      ],
+      "url": "https://github.com/yuliangguo/depth_any_camera",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "ByteDance-Seed/Depth-Anything-3",
+      "ids": [
+        "depth_anything_3"
+      ],
+      "url": "https://github.com/ByteDance-Seed/Depth-Anything-3",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "antigravity-tech/DA360",
+      "ids": [
+        "da360"
+      ],
+      "url": "https://github.com/antigravity-tech/DA360",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "apple-aiml-research/ml-depth-pro",
+      "ids": [
+        "depth_pro"
+      ],
+      "url": "https://github.com/apple-aiml-research/ml-depth-pro",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "Yukun-Huang/DreamCube",
+      "ids": [
+        "dreamcube"
+      ],
+      "url": "https://github.com/Yukun-Huang/DreamCube",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "caozidong/PanDA",
+      "ids": [
+        "panda"
+      ],
+      "url": "https://github.com/caozidong/PanDA",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "jdk9405/RPG360",
+      "ids": [
+        "rpg360"
+      ],
+      "url": "https://github.com/jdk9405/RPG360",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "lpiccinelli-eth/UniDepth",
+      "ids": [
+        "unidepth_v2"
+      ],
+      "url": "https://github.com/lpiccinelli-eth/UniDepth",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "lpiccinelli-eth/UniK3D",
+      "ids": [
+        "unik3d"
+      ],
+      "url": "https://github.com/lpiccinelli-eth/UniK3D",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "facebookresearch/vggt",
+      "ids": [
+        "vggt"
+      ],
+      "url": "https://github.com/facebookresearch/vggt",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "DepthAnything/Video-Depth-Anything",
+      "ids": [
+        "video_depth_anything"
+      ],
+      "url": "https://github.com/DepthAnything/Video-Depth-Anything",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "DepthAnything/Depth-Anything-V2",
+      "ids": [
+        "depth_anything_v2"
+      ],
+      "url": "https://github.com/DepthAnything/Depth-Anything-V2",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "albert100121/Depth-Anywhere",
+      "ids": [
+        "depth_anywhere"
+      ],
+      "url": "https://github.com/albert100121/Depth-Anywhere",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "haoai-1997/Elite360D",
+      "ids": [
+        "elite360d"
+      ],
+      "url": "https://github.com/haoai-1997/Elite360D",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "prs-eth/Marigold",
+      "ids": [
+        "marigold"
+      ],
+      "url": "https://github.com/prs-eth/Marigold",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "YvanYin/Metric3D",
+      "ids": [
+        "metric3d_v2"
+      ],
+      "url": "https://github.com/YvanYin/Metric3D",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "fuenwang/BiFusev2",
+      "ids": [
+        "bifuse_pp"
+      ],
+      "url": "https://github.com/fuenwang/BiFusev2",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "haoai-1997/HRDFuse",
+      "ids": [
+        "hrdfuse"
+      ],
+      "url": "https://github.com/haoai-1997/HRDFuse",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "manurare/360monodepth",
+      "ids": [
+        "360monodepth"
+      ],
+      "url": "https://github.com/manurare/360monodepth",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "nju-ee/MODE-2022",
+      "ids": [
+        "mode"
+      ],
+      "url": "https://github.com/nju-ee/MODE-2022",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "yuliangguo/OmniFusion",
+      "ids": [
+        "omnifusion"
+      ],
+      "url": "https://github.com/yuliangguo/OmniFusion",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "zhijieshen-bjtu/PanoFormer",
+      "ids": [
+        "panoformer"
+      ],
+      "url": "https://github.com/zhijieshen-bjtu/PanoFormer",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "alibaba/UniFuse-Unidirectional-Fusion",
+      "ids": [
+        "unifuse"
+      ],
+      "url": "https://github.com/alibaba/UniFuse-Unidirectional-Fusion",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "chris1004336379/360DVO",
+      "ids": [
+        "dvo360_2026"
+      ],
+      "url": "https://github.com/chris1004336379/360DVO",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "guoxf304/CubeSplat",
+      "ids": [
+        "cubesplat2026"
+      ],
+      "url": "https://github.com/guoxf304/CubeSplat",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "BurakSevsay/DEFDVO",
+      "ids": [
+        "defdvo2026"
+      ],
+      "url": "https://github.com/BurakSevsay/DEFDVO",
+      "commits": [
+        {
+          "sha": "d0f0211c560a686e4994fbe7290e4984257253cd",
+          "date": "2026-11-26T17:04:43Z",
+          "subject": "Project page: Hugging Face link",
+          "url": "https://github.com/BurakSevsay/DEFDVO/commit/d0f0211c560a686e4994fbe7290e4984257253cd"
+        },
+        {
+          "sha": "2ef3373c6cc3e54e4a335fe5d951243366e06251",
+          "date": "2026-11-26T17:02:09Z",
+          "subject": "Update README: Hugging Face links",
+          "url": "https://github.com/BurakSevsay/DEFDVO/commit/2ef3373c6cc3e54e4a335fe5d951243366e06251"
+        },
+        {
+          "sha": "7e80487cfa18a139a25dbc28420b86d29ff3e829",
+          "date": "2026-11-26T16:27:42Z",
+          "subject": "Code release",
+          "url": "https://github.com/BurakSevsay/DEFDVO/commit/7e80487cfa18a139a25dbc28420b86d29ff3e829"
+        }
+      ],
+      "releases": [
+        {
+          "tag_name": "v1.0",
+          "published_at": "2026-11-26T13:49:28Z",
+          "html_url": "https://github.com/BurakSevsay/DEFDVO/releases/tag/v1.0",
+          "name": "DEFDVO release",
+          "body": "Add pretrained DEFDVO model"
+        }
+      ]
+    },
+    {
+      "repo": "InSAI-Lab/GOLD-SLAM",
+      "ids": [
+        "goldslam2026"
+      ],
+      "url": "https://github.com/InSAI-Lab/GOLD-SLAM",
+      "commits": [
+        {
+          "sha": "9bc61aebe080463cd057c3857930b0f770d05941",
+          "date": "2026-11-28T07:32:16Z",
+          "subject": "code release",
+          "url": "https://github.com/InSAI-Lab/GOLD-SLAM/commit/9bc61aebe080463cd057c3857930b0f770d05941"
+        },
+        {
+          "sha": "8cbe439d3e16a38a96c8e000e2b65e165d5e684a",
+          "date": "2026-11-25T13:31:33Z",
+          "subject": "code release",
+          "url": "https://github.com/InSAI-Lab/GOLD-SLAM/commit/8cbe439d3e16a38a96c8e000e2b65e165d5e684a"
+        },
+        {
+          "sha": "3815f17738f36db70c6f4872b92438a82d2d6861",
+          "date": "2026-11-25T09:42:30Z",
+          "subject": "code release",
+          "url": "https://github.com/InSAI-Lab/GOLD-SLAM/commit/3815f17738f36db70c6f4872b92438a82d2d6861"
+        },
+        {
+          "sha": "73df4a45d68fe41b508daa2bb13d5ad52d39f0db",
+          "date": "2026-11-24T10:16:50Z",
+          "subject": "code release",
+          "url": "https://github.com/InSAI-Lab/GOLD-SLAM/commit/73df4a45d68fe41b508daa2bb13d5ad52d39f0db"
+        },
+        {
+          "sha": "de7b92046258c262d684165702215d5fe2ae64ad",
+          "date": "2026-11-24T10:13:24Z",
+          "subject": "code release",
+          "url": "https://github.com/InSAI-Lab/GOLD-SLAM/commit/de7b92046258c262d684165702215d5fe2ae64ad"
+        },
+        {
+          "sha": "11bfb35c821824b942ad9eb13a7947bdaf33be35",
+          "date": "2026-11-24T09:59:44Z",
+          "subject": "code release",
+          "url": "https://github.com/InSAI-Lab/GOLD-SLAM/commit/11bfb35c821824b942ad9eb13a7947bdaf33be35"
+        },
+        {
+          "sha": "ea1663833bce621fe273cfb239b30d9bac754691",
+          "date": "2026-11-24T09:57:10Z",
+          "subject": "code release",
+          "url": "https://github.com/InSAI-Lab/GOLD-SLAM/commit/ea1663833bce621fe273cfb239b30d9bac754691"
+        },
+        {
+          "sha": "f6fb181fe0b95d5c32e6d9d5e80bd8a89e060e9c",
+          "date": "2026-11-24T09:44:20Z",
+          "subject": "Initial commit",
+          "url": "https://github.com/InSAI-Lab/GOLD-SLAM/commit/f6fb181fe0b95d5c32e6d9d5e80bd8a89e060e9c"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "repo": "odgs-slam/odgs-slam",
+      "ids": [
+        "odgsslam2026"
+      ],
+      "url": "https://github.com/odgs-slam/odgs-slam",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "93won/openvio",
+      "ids": [
+        "openvio2026"
+      ],
+      "url": "https://github.com/93won/openvio",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "BambValley/P2U-SLAM",
+      "ids": [
+        "p2uslam2026"
+      ],
+      "url": "https://github.com/BambValley/P2U-SLAM",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "YYWumm/PanoAir",
+      "ids": [
+        "panoair2026"
+      ],
+      "url": "https://github.com/YYWumm/PanoAir",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "rmurai0610/MASt3R-SLAM",
+      "ids": [
+        "mast3rslam2025"
+      ],
+      "url": "https://github.com/rmurai0610/MASt3R-SLAM",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "ethz-mrl/OKVIS2-X",
+      "ids": [
+        "okvis2x2025"
+      ],
+      "url": "https://github.com/ethz-mrl/OKVIS2-X",
+      "commits": [
+        {
+          "sha": "f5eede2a728919511108caf7b0abe14ee1720af1",
+          "date": "2026-12-05T20:53:50Z",
+          "subject": "Apply s_a to the real-time IMU propagation ",
+          "url": "https://github.com/ethz-mrl/OKVIS2-X/commit/f5eede2a728919511108caf7b0abe14ee1720af1"
+        }
+      ],
+      "releases": []
+    },
+    {
+      "repo": "runnanchen/PanoSLAM",
+      "ids": [
+        "panoslam2025"
+      ],
+      "url": "https://github.com/runnanchen/PanoSLAM",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "GREAT-WHU/DBA-Fusion",
+      "ids": [
+        "dbafusion2024"
+      ],
+      "url": "https://github.com/GREAT-WHU/DBA-Fusion",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "princeton-vl/DPVO",
+      "ids": [
+        "dpvslam2024",
+        "dpvo2023"
+      ],
+      "url": "https://github.com/princeton-vl/DPVO",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "muskie82/MonoGS",
+      "ids": [
+        "monogs2024"
+      ],
+      "url": "https://github.com/muskie82/MonoGS",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "spla-tam/SplaTAM",
+      "ids": [
+        "splatam2024"
+      ],
+      "url": "https://github.com/spla-tam/SplaTAM",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "youmi-zym/GO-SLAM",
+      "ids": [
+        "goslam2023"
+      ],
+      "url": "https://github.com/youmi-zym/GO-SLAM",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "flysoaryun/LF-VISLAM",
+      "ids": [
+        "lfvislam2023"
+      ],
+      "url": "https://github.com/flysoaryun/LF-VISLAM",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "ethz-mrl/okvis2",
+      "ids": [
+        "okvis2_2022"
+      ],
+      "url": "https://github.com/ethz-mrl/okvis2",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "RoblabWh/PatchMatch",
+      "ids": [
+        "patchmatch_panorama2022"
+      ],
+      "url": "https://github.com/RoblabWh/PatchMatch",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "princeton-vl/DROID-SLAM",
+      "ids": [
+        "droidslam2021"
+      ],
+      "url": "https://github.com/princeton-vl/DROID-SLAM",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "UZ-SLAMLab/ORB_SLAM3",
+      "ids": [
+        "orbslam3_2021"
+      ],
+      "url": "https://github.com/UZ-SLAMLab/ORB_SLAM3",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "rpng/open_vins",
+      "ids": [
+        "openvins2020"
+      ],
+      "url": "https://github.com/rpng/open_vins",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "stella-cv/stella_vslam",
+      "ids": [
+        "stella_vslam"
+      ],
+      "url": "https://github.com/stella-cv/stella_vslam",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "HKUST-Aerial-Robotics/VINS-Fusion",
+      "ids": [
+        "vinsfusion2019"
+      ],
+      "url": "https://github.com/HKUST-Aerial-Robotics/VINS-Fusion",
+      "commits": [],
+      "releases": []
+    },
+    {
+      "repo": "uzh-rpg/rpg_svo_pro_open",
+      "ids": [
+        "svo_pro"
+      ],
+      "url": "https://github.com/uzh-rpg/rpg_svo_pro_open",
+      "commits": [],
+      "releases": []
+    }
+  ],
+  "arxiv": [
+    {
+      "arxiv": "2610.36150",
+      "ids": [
+        "any3r2026"
+      ],
+      "url": "https://arxiv.org/abs/2610.36150",
+      "submission_history": "From: Jingong Chen [ view email ] [v1] Mon, 26 Oct 2026 18:53:14 UTC (34,283 KB) [v2] Fri, 20 Nov 2026 08:28:45 UTC (31,165 KB)",
+      "version_header": "[Submitted on 26 Oct 2026 (<a href=\"https://arxiv.org/abs/2610.36150v1\">v1</a>), last revised 20 Nov 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2509.26618",
+      "ids": [
+        "da2_panorama"
+      ],
+      "url": "https://arxiv.org/abs/2509.26618",
+      "submission_history": "From: Haodong Li [ view email ] [v1] Tue, 30 Sep 2025 17:55:37 UTC (28,378 KB) [v2] Sun, 12 Oct 2025 22:41:42 UTC (28,378 KB) [v3] Tue, 21 Oct 2025 08:19:52 UTC (28,378 KB) [v4] Wed, 5 Nov 2025 09:05:01 UTC (28,378 KB) [v5] Sat, 8 Nov 2025 21:21:48 UTC (28,378 KB)",
+      "version_header": "[Submitted on 30 Sep 2025 (<a href=\"https://arxiv.org/abs/2509.26618v1\">v1</a>), last revised 8 Nov 2025 (this version, v5)]</div>"
+    },
+    {
+      "arxiv": "2608.27860",
+      "ids": [
+        "dex2026"
+      ],
+      "url": "https://arxiv.org/abs/2608.27860",
+      "submission_history": "From: Suchisrit Gangopadhyay [ view email ] [v1] Fri, 28 Aug 2026 03:10:18 UTC (30,430 KB) [v2] Mon, 26 Oct 2026 21:50:37 UTC (15,270 KB)",
+      "version_header": "[Submitted on 28 Aug 2026 (<a href=\"https://arxiv.org/abs/2608.27860v1\">v1</a>), last revised 26 Oct 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2512.16913",
+      "ids": [
+        "dap"
+      ],
+      "url": "https://arxiv.org/abs/2512.16913",
+      "submission_history": "From: Xin Lin [ view email ] [v1] Thu, 18 Dec 2025 18:59:29 UTC (5,639 KB)",
+      "version_header": "[Submitted on 18 Dec 2025]</div>"
+    },
+    {
+      "arxiv": "2606.12368",
+      "ids": [
+        "depthmaster2026"
+      ],
+      "url": "https://arxiv.org/abs/2606.12368",
+      "submission_history": "From: Pengfei Wang [ view email ] [v1] Wed, 10 Jun 2026 17:35:23 UTC (15,446 KB) [v2] Thu, 11 Jun 2026 05:24:02 UTC (15,446 KB)",
+      "version_header": "[Submitted on 10 Jun 2026 (<a href=\"https://arxiv.org/abs/2606.12368v1\">v1</a>), last revised 11 Jun 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2611.16793",
+      "ids": [
+        "eg3602026"
+      ],
+      "url": "https://arxiv.org/abs/2611.16793",
+      "submission_history": "From: Laiyan Ding [ view email ] [v1] Thu, 12 Nov 2026 13:38:57 UTC (2,225 KB)",
+      "version_header": "[Submitted on 12 Nov 2026]</div>"
+    },
+    {
+      "arxiv": "2610.21297",
+      "ids": [
+        "geopano2026"
+      ],
+      "url": "https://arxiv.org/abs/2610.21297",
+      "submission_history": "From: Jing Ou [ view email ] [v1] Thu, 15 Oct 2026 05:42:59 UTC (18,475 KB)",
+      "version_header": "[Submitted on 15 Oct 2026]</div>"
+    },
+    {
+      "arxiv": "2601.17895",
+      "ids": [
+        "lingbot_depth2026"
+      ],
+      "url": "https://arxiv.org/abs/2601.17895",
+      "submission_history": "From: Nan Xue [ view email ] [v1] Sun, 25 Jan 2026 16:13:49 UTC (8,008 KB)",
+      "version_header": "[Submitted on 25 Jan 2026]</div>"
+    },
+    {
+      "arxiv": "2408.01653",
+      "ids": [
+        "mcpdepth"
+      ],
+      "url": "https://arxiv.org/abs/2408.01653",
+      "submission_history": "From: Feng Qiao [ view email ] [v1] Sat, 3 Aug 2024 03:35:37 UTC (32,183 KB) [v2] Tue, 23 Sep 2025 19:12:03 UTC (10,999 KB) [v3] Mon, 29 Sep 2025 17:37:27 UTC (10,999 KB) [v4] Sat, 30 May 2026 22:56:46 UTC (21,341 KB)",
+      "version_header": "[Submitted on 3 Aug 2024 (<a href=\"https://arxiv.org/abs/2408.01653v1\">v1</a>), last revised 30 May 2026 (this version, v4)]</div>"
+    },
+    {
+      "arxiv": "2607.17967",
+      "ids": [
+        "moge3"
+      ],
+      "url": "https://arxiv.org/abs/2607.17967",
+      "submission_history": "From: Ruicheng Li [ view email ] [v1] Mon, 20 Jul 2026 14:07:32 UTC (24,365 KB) [v2] Tue, 21 Jul 2026 10:50:48 UTC (24,365 KB)",
+      "version_header": "[Submitted on 20 Jul 2026 (<a href=\"https://arxiv.org/abs/2607.17967v1\">v1</a>), last revised 21 Jul 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2609.09394",
+      "ids": [
+        "omnipoint2026"
+      ],
+      "url": "https://arxiv.org/abs/2609.09394",
+      "submission_history": "From: Botao Ye [ view email ] [v1] Tue, 8 Sep 2026 19:45:58 UTC (2,093 KB)",
+      "version_header": "[Submitted on 8 Sep 2026]</div>"
+    },
+    {
+      "arxiv": "2610.31645",
+      "ids": [
+        "omniray2026"
+      ],
+      "url": "https://arxiv.org/abs/2610.31645",
+      "submission_history": "From: Namitha Guruprasad [ view email ] [v1] Thu, 22 Oct 2026 17:55:30 UTC (27,064 KB)",
+      "version_header": "[Submitted on 22 Oct 2026]</div>"
+    },
+    {
+      "arxiv": "2611.07873",
+      "ids": [
+        "pvdepth2026"
+      ],
+      "url": "https://arxiv.org/abs/2611.07873",
+      "submission_history": "From: Chuanxin Song [ view email ] [v1] Thu, 5 Nov 2026 11:47:33 UTC (14,994 KB)",
+      "version_header": "[Submitted on 5 Nov 2026]</div>"
+    },
+    {
+      "arxiv": "2605.26368",
+      "ids": [
+        "pager"
+      ],
+      "url": "https://arxiv.org/abs/2605.26368",
+      "submission_history": "From: Vukasin Bozic [ view email ] [v1] Mon, 25 May 2026 22:32:42 UTC (42,439 KB) [v2] Wed, 27 May 2026 12:32:56 UTC (42,439 KB) [v3] Tue, 10 Nov 2026 16:29:03 UTC (32,849 KB)",
+      "version_header": "[Submitted on 25 May 2026 (<a href=\"https://arxiv.org/abs/2605.26368v1\">v1</a>), last revised 10 Nov 2026 (this version, v3)]</div>"
+    },
+    {
+      "arxiv": "2603.05999",
+      "ids": [
+        "reper360"
+      ],
+      "url": "https://arxiv.org/abs/2603.05999",
+      "submission_history": "From: Cheng Guan [ view email ] [v1] Fri, 6 Mar 2026 07:58:53 UTC (5,782 KB) [v2] Mon, 29 Jun 2026 06:30:39 UTC (18,156 KB)",
+      "version_header": "[Submitted on 6 Mar 2026 (<a href=\"https://arxiv.org/abs/2603.05999v1\">v1</a>), last revised 29 Jun 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2603.27105",
+      "ids": [
+        "unidac"
+      ],
+      "url": "https://arxiv.org/abs/2603.27105",
+      "submission_history": "From: Girish Chandar Ganesan [ view email ] [v1] Sat, 28 Mar 2026 03:23:08 UTC (41,897 KB) [v2] Wed, 8 Apr 2026 06:07:51 UTC (41,897 KB)",
+      "version_header": "[Submitted on 28 Mar 2026 (<a href=\"https://arxiv.org/abs/2603.27105v1\">v1</a>), last revised 8 Apr 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2605.15195",
+      "ids": [
+        "vggt_omega"
+      ],
+      "url": "https://arxiv.org/abs/2605.15195",
+      "submission_history": "From: Jianyuan Wang [ view email ] [v1] Thu, 14 May 2026 17:59:51 UTC (29,193 KB) [v2] Sun, 25 Oct 2026 23:11:02 UTC (29,193 KB)",
+      "version_header": "[Submitted on 14 May 2026 (<a href=\"https://arxiv.org/abs/2605.15195v1\">v1</a>), last revised 25 Oct 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2501.02464",
+      "ids": [
+        "dac"
+      ],
+      "url": "https://arxiv.org/abs/2501.02464",
+      "submission_history": "From: Yuliang Guo [ view email ] [v1] Sun, 5 Jan 2025 07:22:40 UTC (18,047 KB) [v2] Sun, 16 Mar 2025 18:28:32 UTC (18,050 KB)",
+      "version_header": "[Submitted on 5 Jan 2025 (<a href=\"https://arxiv.org/abs/2501.02464v1\">v1</a>), last revised 16 Mar 2025 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2511.10647",
+      "ids": [
+        "depth_anything_3"
+      ],
+      "url": "https://arxiv.org/abs/2511.10647",
+      "submission_history": "From: Haotong Lin [ view email ] [v1] Thu, 13 Nov 2025 18:59:53 UTC (21,837 KB)",
+      "version_header": "[Submitted on 13 Nov 2025]</div>"
+    },
+    {
+      "arxiv": "2512.22819",
+      "ids": [
+        "da360"
+      ],
+      "url": "https://arxiv.org/abs/2512.22819",
+      "submission_history": "From: Hualie Jiang [ view email ] [v1] Sun, 28 Dec 2025 07:12:58 UTC (26,021 KB) [v2] Wed, 30 Sep 2026 06:37:18 UTC (15,911 KB)",
+      "version_header": "[Submitted on 28 Dec 2025 (<a href=\"https://arxiv.org/abs/2512.22819v1\">v1</a>), last revised 30 Sep 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2410.02073",
+      "ids": [
+        "depth_pro"
+      ],
+      "url": "https://arxiv.org/abs/2410.02073",
+      "submission_history": "From: Stephan R Richter [ view email ] [v1] Wed, 2 Oct 2024 22:42:20 UTC (33,411 KB) [v2] Mon, 21 Apr 2025 12:09:08 UTC (33,437 KB)",
+      "version_header": "[Submitted on 2 Oct 2024 (<a href=\"https://arxiv.org/abs/2410.02073v1\">v1</a>), last revised 21 Apr 2025 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2506.17206",
+      "ids": [
+        "dreamcube"
+      ],
+      "url": "https://arxiv.org/abs/2506.17206",
+      "submission_history": "From: Yukun Huang [ view email ] [v1] Fri, 20 Jun 2025 17:55:06 UTC (6,022 KB)",
+      "version_header": "[Submitted on 20 Jun 2025]</div>"
+    },
+    {
+      "arxiv": "2507.02546",
+      "ids": [
+        "moge2"
+      ],
+      "url": "https://arxiv.org/abs/2507.02546",
+      "submission_history": "From: Ruicheng Wang [ view email ] [v1] Thu, 3 Jul 2025 11:40:01 UTC (28,220 KB)",
+      "version_header": "[Submitted on 3 Jul 2025]</div>"
+    },
+    {
+      "arxiv": "2509.23991",
+      "ids": [
+        "rpg360"
+      ],
+      "url": "https://arxiv.org/abs/2509.23991",
+      "submission_history": "From: Dongki Jung [ view email ] [v1] Sun, 28 Sep 2025 17:33:12 UTC (10,860 KB)",
+      "version_header": "[Submitted on 28 Sep 2025]</div>"
+    },
+    {
+      "arxiv": "2502.20110",
+      "ids": [
+        "unidepth_v2"
+      ],
+      "url": "https://arxiv.org/abs/2502.20110",
+      "submission_history": "From: Luigi Piccinelli [ view email ] [v1] Thu, 27 Feb 2025 14:03:15 UTC (2,786 KB) [v2] Thu, 18 Dec 2025 09:32:11 UTC (10,015 KB)",
+      "version_header": "[Submitted on 27 Feb 2025 (<a href=\"https://arxiv.org/abs/2502.20110v1\">v1</a>), last revised 18 Dec 2025 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2503.16591",
+      "ids": [
+        "unik3d"
+      ],
+      "url": "https://arxiv.org/abs/2503.16591",
+      "submission_history": "From: Luigi Piccinelli [ view email ] [v1] Thu, 20 Mar 2025 17:49:23 UTC (6,261 KB)",
+      "version_header": "[Submitted on 20 Mar 2025]</div>"
+    },
+    {
+      "arxiv": "2503.11651",
+      "ids": [
+        "vggt"
+      ],
+      "url": "https://arxiv.org/abs/2503.11651",
+      "submission_history": "From: Jianyuan Wang [ view email ] [v1] Fri, 14 Mar 2025 17:59:47 UTC (19,958 KB)",
+      "version_header": "[Submitted on 14 Mar 2025]</div>"
+    },
+    {
+      "arxiv": "2501.12375",
+      "ids": [
+        "video_depth_anything"
+      ],
+      "url": "https://arxiv.org/abs/2501.12375",
+      "submission_history": "From: Sili Chen [ view email ] [v1] Tue, 21 Jan 2025 18:53:30 UTC (8,739 KB) [v2] Wed, 22 Jan 2025 11:33:54 UTC (8,739 KB) [v3] Sun, 15 Jun 2025 03:50:49 UTC (10,364 KB) [v4] Wed, 14 Oct 2026 06:48:25 UTC (10,359 KB)",
+      "version_header": "[Submitted on 21 Jan 2025 (<a href=\"https://arxiv.org/abs/2501.12375v1\">v1</a>), last revised 14 Oct 2026 (this version, v4)]</div>"
+    },
+    {
+      "arxiv": "2406.09414",
+      "ids": [
+        "depth_anything_v2"
+      ],
+      "url": "https://arxiv.org/abs/2406.09414",
+      "submission_history": "From: Lihe Yang [ view email ] [v1] Thu, 13 Jun 2024 17:59:56 UTC (46,058 KB) [v2] Sun, 20 Oct 2024 11:24:09 UTC (46,064 KB)",
+      "version_header": "[Submitted on 13 Jun 2024 (<a href=\"https://arxiv.org/abs/2406.09414v1\">v1</a>), last revised 20 Oct 2024 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2406.12849",
+      "ids": [
+        "depth_anywhere"
+      ],
+      "url": "https://arxiv.org/abs/2406.12849",
+      "submission_history": "From: Ning-Hsu Wang [ view email ] [v1] Tue, 18 Jun 2024 17:59:31 UTC (16,323 KB) [v2] Wed, 30 Oct 2024 16:37:01 UTC (20,395 KB)",
+      "version_header": "[Submitted on 18 Jun 2024 (<a href=\"https://arxiv.org/abs/2406.12849v1\">v1</a>), last revised 30 Oct 2024 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2403.16376",
+      "ids": [
+        "elite360d"
+      ],
+      "url": "https://arxiv.org/abs/2403.16376",
+      "submission_history": "From: Hao Ai [ view email ] [v1] Mon, 25 Mar 2024 02:46:57 UTC (13,632 KB) [v2] Sat, 25 May 2024 05:05:55 UTC (9,904 KB)",
+      "version_header": "[Submitted on 25 Mar 2024 (<a href=\"https://arxiv.org/abs/2403.16376v1\">v1</a>), last revised 25 May 2024 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2312.02145",
+      "ids": [
+        "marigold"
+      ],
+      "url": "https://arxiv.org/abs/2312.02145",
+      "submission_history": "From: Bingxin Ke [ view email ] [v1] Mon, 4 Dec 2023 18:59:13 UTC (25,169 KB) [v2] Wed, 3 Apr 2024 14:14:18 UTC (25,616 KB)",
+      "version_header": "[Submitted on 4 Dec 2023 (<a href=\"https://arxiv.org/abs/2312.02145v1\">v1</a>), last revised 3 Apr 2024 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2404.15506",
+      "ids": [
+        "metric3d_v2"
+      ],
+      "url": "https://arxiv.org/abs/2404.15506",
+      "submission_history": "From: Wei Yin [ view email ] [v1] Fri, 22 Mar 2024 02:30:46 UTC (18,684 KB) [v2] Fri, 16 Aug 2024 05:36:12 UTC (25,319 KB) [v3] Tue, 29 Oct 2024 06:24:27 UTC (25,319 KB) [v4] Fri, 3 Jan 2025 15:39:16 UTC (25,319 KB)",
+      "version_header": "[Submitted on 22 Mar 2024 (<a href=\"https://arxiv.org/abs/2404.15506v1\">v1</a>), last revised 3 Jan 2025 (this version, v4)]</div>"
+    },
+    {
+      "arxiv": "2209.02952",
+      "ids": [
+        "bifuse_pp"
+      ],
+      "url": "https://arxiv.org/abs/2209.02952",
+      "submission_history": "From: Fu-En Wang [ view email ] [v1] Wed, 7 Sep 2022 06:24:21 UTC (9,426 KB)",
+      "version_header": "[Submitted on 7 Sep 2022]</div>"
+    },
+    {
+      "arxiv": "2303.11616",
+      "ids": [
+        "hrdfuse"
+      ],
+      "url": "https://arxiv.org/abs/2303.11616",
+      "submission_history": "From: Hao Ai [ view email ] [v1] Tue, 21 Mar 2023 06:26:18 UTC (20,679 KB) [v2] Wed, 22 Mar 2023 04:36:11 UTC (20,678 KB) [v3] Mon, 22 May 2023 02:14:10 UTC (20,678 KB)",
+      "version_header": "[Submitted on 21 Mar 2023 (<a href=\"https://arxiv.org/abs/2303.11616v1\">v1</a>), last revised 22 May 2023 (this version, v3)]</div>"
+    },
+    {
+      "arxiv": "2111.15669",
+      "ids": [
+        "360monodepth"
+      ],
+      "url": "https://arxiv.org/abs/2111.15669",
+      "submission_history": "From: Manuel Rey-Area [ view email ] [v1] Tue, 30 Nov 2021 18:57:29 UTC (14,132 KB) [v2] Mon, 28 Mar 2022 17:26:24 UTC (28,824 KB)",
+      "version_header": "[Submitted on 30 Nov 2021 (<a href=\"https://arxiv.org/abs/2111.15669v1\">v1</a>), last revised 28 Mar 2022 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2203.00838",
+      "ids": [
+        "omnifusion"
+      ],
+      "url": "https://arxiv.org/abs/2203.00838",
+      "submission_history": "From: Yuyan Li [ view email ] [v1] Wed, 2 Mar 2022 03:19:49 UTC (44,848 KB) [v2] Tue, 29 Mar 2022 02:33:16 UTC (29,561 KB)",
+      "version_header": "[Submitted on 2 Mar 2022 (<a href=\"https://arxiv.org/abs/2203.00838v1\">v1</a>), last revised 29 Mar 2022 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2203.09283",
+      "ids": [
+        "panoformer"
+      ],
+      "url": "https://arxiv.org/abs/2203.09283",
+      "submission_history": "From: Zhijie Shen [ view email ] [v1] Thu, 17 Mar 2022 12:19:43 UTC (19,407 KB) [v2] Tue, 12 Jul 2022 07:59:13 UTC (3,027 KB)",
+      "version_header": "[Submitted on 17 Mar 2022 (<a href=\"https://arxiv.org/abs/2203.09283v1\">v1</a>), last revised 12 Jul 2022 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2102.03550",
+      "ids": [
+        "unifuse"
+      ],
+      "url": "https://arxiv.org/abs/2102.03550",
+      "submission_history": "From: Hualie Jiang [ view email ] [v1] Sat, 6 Feb 2021 10:01:09 UTC (4,782 KB) [v2] Thu, 27 May 2021 13:50:50 UTC (4,625 KB)",
+      "version_header": "[Submitted on 6 Feb 2021 (<a href=\"https://arxiv.org/abs/2102.03550v1\">v1</a>), last revised 27 May 2021 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2601.02309",
+      "ids": [
+        "dvo360_2026",
+        "ds_360dvo"
+      ],
+      "url": "https://arxiv.org/abs/2601.02309",
+      "submission_history": "From: Xiaopeng Guo [ view email ] [v1] Mon, 5 Jan 2026 17:52:50 UTC (28,048 KB) [v2] Fri, 9 Jan 2026 10:36:31 UTC (28,048 KB)",
+      "version_header": "[Submitted on 5 Jan 2026 (<a href=\"https://arxiv.org/abs/2601.02309v1\">v1</a>), last revised 9 Jan 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2610.09857",
+      "ids": [
+        "aprilvins2026",
+        "ds_mild2026"
+      ],
+      "url": "https://arxiv.org/abs/2610.09857",
+      "submission_history": "From: Zhang Junjie [ view email ] [v1] Wed, 7 Oct 2026 11:14:14 UTC (3,236 KB) [v2] Tue, 27 Oct 2026 01:43:02 UTC (3,236 KB)",
+      "version_header": "[Submitted on 7 Oct 2026 (<a href=\"https://arxiv.org/abs/2610.09857v1\">v1</a>), last revised 27 Oct 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2611.22235",
+      "ids": [
+        "cosphereslam2026"
+      ],
+      "url": "https://arxiv.org/abs/2611.22235",
+      "submission_history": "From: Qi Shao [ view email ] [v1] Tue, 17 Nov 2026 05:37:15 UTC (12,723 KB) [v2] Sun, 22 Nov 2026 10:01:20 UTC (12,721 KB)",
+      "version_header": "[Submitted on 17 Nov 2026 (<a href=\"https://arxiv.org/abs/2611.22235v1\">v1</a>), last revised 22 Nov 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2609.21347",
+      "ids": [
+        "cubesplat2026",
+        "ds_synpano"
+      ],
+      "url": "https://arxiv.org/abs/2609.21347",
+      "submission_history": "From: Xiangfei Guo [ view email ] [v1] Fri, 18 Sep 2026 06:01:25 UTC (20,958 KB)",
+      "version_header": "[Submitted on 18 Sep 2026]</div>"
+    },
+    {
+      "arxiv": "2611.19095",
+      "ids": [
+        "defdvo2026"
+      ],
+      "url": "https://arxiv.org/abs/2611.19095",
+      "submission_history": "From: Burak Sevsay [ view email ] [v1] Sat, 14 Nov 2026 02:11:26 UTC (2,487 KB)",
+      "version_header": "[Submitted on 14 Nov 2026]</div>"
+    },
+    {
+      "arxiv": "2611.30734",
+      "ids": [
+        "ds_egodepth_bench"
+      ],
+      "url": "https://arxiv.org/abs/2611.30734",
+      "submission_history": "From: Yuan Gao [ view email ] [v1] Mon, 23 Nov 2026 14:12:47 UTC (3,472 KB)",
+      "version_header": "[Submitted on 23 Nov 2026]</div>"
+    },
+    {
+      "arxiv": "2611.32335",
+      "ids": [
+        "goldslam2026",
+        "ds_whole"
+      ],
+      "url": "https://arxiv.org/abs/2611.32335",
+      "submission_history": "From: Weicong Zhang [ view email ] [v1] Tue, 24 Nov 2026 10:20:41 UTC (45,938 KB) [v2] Wed, 25 Nov 2026 13:50:27 UTC (45,938 KB)",
+      "version_header": "[Submitted on 24 Nov 2026 (<a href=\"https://arxiv.org/abs/2611.32335v1\">v1</a>), last revised 25 Nov 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2604.22482",
+      "ids": [
+        "ds_holo360d"
+      ],
+      "url": "https://arxiv.org/abs/2604.22482",
+      "submission_history": "From: Zhuoxiao Li [ view email ] [v1] Fri, 24 Apr 2026 12:03:27 UTC (20,876 KB) [v2] Mon, 8 Jun 2026 05:20:56 UTC (20,876 KB)",
+      "version_header": "[Submitted on 24 Apr 2026 (<a href=\"https://arxiv.org/abs/2604.22482v1\">v1</a>), last revised 8 Jun 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2610.36876",
+      "ids": [
+        "holorecon2026",
+        "ds_panorecon"
+      ],
+      "url": "https://arxiv.org/abs/2610.36876",
+      "submission_history": "From: Zhuoxiao Li [ view email ] [v1] Tue, 27 Oct 2026 09:17:38 UTC (42,656 KB)",
+      "version_header": "[Submitted on 27 Oct 2026]</div>"
+    },
+    {
+      "arxiv": "2610.27522",
+      "ids": [
+        "omnivloc2026"
+      ],
+      "url": "https://arxiv.org/abs/2610.27522",
+      "submission_history": "From: Shuyang Zhang [ view email ] [v1] Tue, 20 Oct 2026 02:35:56 UTC (2,033 KB)",
+      "version_header": "[Submitted on 20 Oct 2026]</div>"
+    },
+    {
+      "arxiv": "2610.41671",
+      "ids": [
+        "openvio2026"
+      ],
+      "url": "https://arxiv.org/abs/2610.41671",
+      "submission_history": "From: Seungwon Choi [ view email ] [v1] Fri, 30 Oct 2026 12:40:10 UTC (1,730 KB)",
+      "version_header": "[Submitted on 30 Oct 2026]</div>"
+    },
+    {
+      "arxiv": "2409.10143",
+      "ids": [
+        "p2uslam2026"
+      ],
+      "url": "https://arxiv.org/abs/2409.10143",
+      "submission_history": "From: Kailun Yang [ view email ] [v1] Mon, 16 Sep 2024 10:13:34 UTC (3,966 KB) [v2] Sat, 3 Jan 2026 13:47:22 UTC (3,893 KB)",
+      "version_header": "[Submitted on 16 Sep 2024 (<a href=\"https://arxiv.org/abs/2409.10143v1\">v1</a>), last revised 3 Jan 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2604.00852",
+      "ids": [
+        "panoair2026",
+        "ds_panoair"
+      ],
+      "url": "https://arxiv.org/abs/2604.00852",
+      "submission_history": "From: Yiyang Wu [ view email ] [v1] Wed, 1 Apr 2026 13:05:19 UTC (1,646 KB) [v2] Fri, 16 Oct 2026 02:21:19 UTC (1,784 KB)",
+      "version_header": "[Submitted on 1 Apr 2026 (<a href=\"https://arxiv.org/abs/2604.00852v1\">v1</a>), last revised 16 Oct 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2609.17387",
+      "ids": [
+        "panogsslam2026"
+      ],
+      "url": "https://arxiv.org/abs/2609.17387",
+      "submission_history": "From: Yongqi Mao [ view email ] [v1] Tue, 15 Sep 2026 16:26:12 UTC (22,102 KB)",
+      "version_header": "[Submitted on 15 Sep 2026]</div>"
+    },
+    {
+      "arxiv": "2611.17318",
+      "ids": [
+        "ds_spatialfoundry"
+      ],
+      "url": "https://arxiv.org/abs/2611.17318",
+      "submission_history": "From: Yang Song [ view email ] [v1] Thu, 12 Nov 2026 18:58:36 UTC (1,289 KB)",
+      "version_header": "[Submitted on 12 Nov 2026]</div>"
+    },
+    {
+      "arxiv": "2611.11934",
+      "ids": [
+        "s2dfvo2026"
+      ],
+      "url": "https://arxiv.org/abs/2611.11934",
+      "submission_history": "From: Wanhui Luo [ view email ] [v1] Mon, 9 Nov 2026 06:06:13 UTC (11,274 KB)",
+      "version_header": "[Submitted on 9 Nov 2026]</div>"
+    },
+    {
+      "arxiv": "2611.20568",
+      "ids": [
+        "sqrtvins3602026"
+      ],
+      "url": "https://arxiv.org/abs/2611.20568",
+      "submission_history": "From: Jungwoo Lee [ view email ] [v1] Mon, 16 Nov 2026 05:50:01 UTC (2,544 KB)",
+      "version_header": "[Submitted on 16 Nov 2026]</div>"
+    },
+    {
+      "arxiv": "2412.12392",
+      "ids": [
+        "mast3rslam2025"
+      ],
+      "url": "https://arxiv.org/abs/2412.12392",
+      "submission_history": "From: Riku Murai [ view email ] [v1] Mon, 16 Dec 2024 23:00:05 UTC (2,632 KB) [v2] Mon, 2 Jun 2025 13:44:10 UTC (2,627 KB)",
+      "version_header": "[Submitted on 16 Dec 2024 (<a href=\"https://arxiv.org/abs/2412.12392v1\">v1</a>), last revised 2 Jun 2025 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2510.04612",
+      "ids": [
+        "okvis2x2025"
+      ],
+      "url": "https://arxiv.org/abs/2510.04612",
+      "submission_history": "From: Simon Boche [ view email ] [v1] Mon, 6 Oct 2025 09:23:36 UTC (18,121 KB)",
+      "version_header": "[Submitted on 6 Oct 2025]</div>"
+    },
+    {
+      "arxiv": "2411.10546",
+      "ids": [
+        "ds_oxford_spires"
+      ],
+      "url": "https://arxiv.org/abs/2411.10546",
+      "submission_history": "From: Yifu Tao [ view email ] [v1] Fri, 15 Nov 2024 19:43:24 UTC (14,597 KB) [v2] Wed, 10 Sep 2025 20:11:59 UTC (19,000 KB)",
+      "version_header": "[Submitted on 15 Nov 2024 (<a href=\"https://arxiv.org/abs/2411.10546v1\">v1</a>), last revised 10 Sep 2025 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2501.00352",
+      "ids": [
+        "panoslam2025"
+      ],
+      "url": "https://arxiv.org/abs/2501.00352",
+      "submission_history": "From: Runnan Chen Dr. [ view email ] [v1] Tue, 31 Dec 2024 08:58:10 UTC (13,368 KB)",
+      "version_header": "[Submitted on 31 Dec 2024]</div>"
+    },
+    {
+      "arxiv": "2401.10560",
+      "ids": [
+        "360orbslam2024"
+      ],
+      "url": "https://arxiv.org/abs/2401.10560",
+      "submission_history": "From: Yichen Chen [ view email ] [v1] Fri, 19 Jan 2024 08:52:24 UTC (15,638 KB)",
+      "version_header": "[Submitted on 19 Jan 2024]</div>"
+    },
+    {
+      "arxiv": "2403.13714",
+      "ids": [
+        "dbafusion2024"
+      ],
+      "url": "https://arxiv.org/abs/2403.13714",
+      "submission_history": "From: Yuxuan Zhou [ view email ] [v1] Wed, 20 Mar 2024 16:20:54 UTC (43,588 KB)",
+      "version_header": "[Submitted on 20 Mar 2024]</div>"
+    },
+    {
+      "arxiv": "2408.01654",
+      "ids": [
+        "dpvslam2024"
+      ],
+      "url": "https://arxiv.org/abs/2408.01654",
+      "submission_history": "From: Lahav Lipson [ view email ] [v1] Sat, 3 Aug 2024 03:51:47 UTC (3,256 KB)",
+      "version_header": "[Submitted on 3 Aug 2024]</div>"
+    },
+    {
+      "arxiv": "2312.06741",
+      "ids": [
+        "monogs2024"
+      ],
+      "url": "https://arxiv.org/abs/2312.06741",
+      "submission_history": "From: Hidenobu Matsuki [ view email ] [v1] Mon, 11 Dec 2023 18:19:04 UTC (19,523 KB) [v2] Sun, 14 Apr 2024 22:33:27 UTC (20,624 KB)",
+      "version_header": "[Submitted on 11 Dec 2023 (<a href=\"https://arxiv.org/abs/2312.06741v1\">v1</a>), last revised 14 Apr 2024 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2208.04726",
+      "ids": [
+        "dpvo2023"
+      ],
+      "url": "https://arxiv.org/abs/2208.04726",
+      "submission_history": "From: Lahav Lipson [ view email ] [v1] Mon, 8 Aug 2022 04:47:38 UTC (1,315 KB) [v2] Tue, 23 May 2023 17:59:29 UTC (2,136 KB)",
+      "version_header": "[Submitted on 8 Aug 2022 (<a href=\"https://arxiv.org/abs/2208.04726v1\">v1</a>), last revised 23 May 2023 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2309.02436",
+      "ids": [
+        "goslam2023"
+      ],
+      "url": "https://arxiv.org/abs/2309.02436",
+      "submission_history": "From: Matteo Poggi [ view email ] [v1] Tue, 5 Sep 2023 17:59:58 UTC (16,723 KB)",
+      "version_header": "[Submitted on 5 Sep 2023]</div>"
+    },
+    {
+      "arxiv": "2209.05167",
+      "ids": [
+        "lfvislam2023"
+      ],
+      "url": "https://arxiv.org/abs/2209.05167",
+      "submission_history": "From: Kailun Yang [ view email ] [v1] Mon, 12 Sep 2022 11:51:20 UTC (4,031 KB) [v2] Fri, 17 Feb 2023 15:51:14 UTC (6,487 KB) [v3] Thu, 12 Oct 2023 03:09:25 UTC (12,560 KB)",
+      "version_header": "[Submitted on 12 Sep 2022 (<a href=\"https://arxiv.org/abs/2209.05167v1\">v1</a>), last revised 12 Oct 2023 (this version, v3)]</div>"
+    },
+    {
+      "arxiv": "2208.09825",
+      "ids": [
+        "ds_hilti2022"
+      ],
+      "url": "https://arxiv.org/abs/2208.09825",
+      "submission_history": "From: Lintong Zhang [ view email ] [v1] Sun, 21 Aug 2022 07:11:46 UTC (9,416 KB) [v2] Mon, 27 Feb 2023 14:01:24 UTC (9,917 KB) [v3] Mon, 15 May 2023 10:49:18 UTC (9,785 KB)",
+      "version_header": "[Submitted on 21 Aug 2022 (<a href=\"https://arxiv.org/abs/2208.09825v1\">v1</a>), last revised 15 May 2023 (this version, v3)]</div>"
+    },
+    {
+      "arxiv": "2109.13410",
+      "ids": [
+        "ds_kitti360"
+      ],
+      "url": "https://arxiv.org/abs/2109.13410",
+      "submission_history": "From: Yiyi Liao [ view email ] [v1] Tue, 28 Sep 2021 00:41:29 UTC (13,194 KB) [v2] Fri, 3 Jun 2022 07:09:53 UTC (14,612 KB)",
+      "version_header": "[Submitted on 28 Sep 2021 (<a href=\"https://arxiv.org/abs/2109.13410v1\">v1</a>), last revised 3 Jun 2022 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2202.09199",
+      "ids": [
+        "okvis2_2022"
+      ],
+      "url": "https://arxiv.org/abs/2202.09199",
+      "submission_history": "From: Stefan Leutenegger [ view email ] [v1] Fri, 18 Feb 2022 13:53:43 UTC (2,283 KB) [v2] Fri, 12 Aug 2022 10:53:55 UTC (2,283 KB)",
+      "version_header": "[Submitted on 18 Feb 2022 (<a href=\"https://arxiv.org/abs/2202.09199v1\">v1</a>), last revised 12 Aug 2022 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2211.16266",
+      "ids": [
+        "patchmatch_panorama2022"
+      ],
+      "url": "https://arxiv.org/abs/2211.16266",
+      "submission_history": "From: Hartmut Surmann HaSu [ view email ] [v1] Tue, 29 Nov 2022 14:54:01 UTC (27,741 KB)",
+      "version_header": "[Submitted on 29 Nov 2022]</div>"
+    },
+    {
+      "arxiv": "2012.10133",
+      "ids": [
+        "codevio2021"
+      ],
+      "url": "https://arxiv.org/abs/2012.10133",
+      "submission_history": "From: Xingxing Zuo [ view email ] [v1] Fri, 18 Dec 2020 09:42:54 UTC (3,066 KB) [v2] Wed, 30 Jun 2021 16:18:18 UTC (3,064 KB) [v3] Fri, 19 May 2023 09:12:35 UTC (3,065 KB)",
+      "version_header": "[Submitted on 18 Dec 2020 (<a href=\"https://arxiv.org/abs/2012.10133v1\">v1</a>), last revised 19 May 2023 (this version, v3)]</div>"
+    },
+    {
+      "arxiv": "2108.10869",
+      "ids": [
+        "droidslam2021"
+      ],
+      "url": "https://arxiv.org/abs/2108.10869",
+      "submission_history": "From: Zachary Teed [ view email ] [v1] Tue, 24 Aug 2021 17:50:10 UTC (9,430 KB) [v2] Wed, 2 Feb 2022 19:28:32 UTC (9,439 KB)",
+      "version_header": "[Submitted on 24 Aug 2021 (<a href=\"https://arxiv.org/abs/2108.10869v1\">v1</a>), last revised 2 Feb 2022 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2109.08238",
+      "ids": [
+        "ds_hm3d"
+      ],
+      "url": "https://arxiv.org/abs/2109.08238",
+      "submission_history": "From: Santhosh Kumar Ramakrishnan [ view email ] [v1] Thu, 16 Sep 2021 22:01:24 UTC (31,914 KB)",
+      "version_header": "[Submitted on 16 Sep 2021]</div>"
+    },
+    {
+      "arxiv": "2109.11316",
+      "ids": [
+        "ds_hilti2021"
+      ],
+      "url": "https://arxiv.org/abs/2109.11316",
+      "submission_history": "From: Michael Helmberger [ view email ] [v1] Thu, 23 Sep 2021 12:02:40 UTC (7,898 KB) [v2] Fri, 25 Feb 2022 06:55:07 UTC (8,285 KB) [v3] Mon, 20 Jun 2022 07:00:02 UTC (9,955 KB)",
+      "version_header": "[Submitted on 23 Sep 2021 (<a href=\"https://arxiv.org/abs/2109.11316v1\">v1</a>), last revised 20 Jun 2022 (this version, v3)]</div>"
+    },
+    {
+      "arxiv": "2011.02523",
+      "ids": [
+        "ds_hypersim"
+      ],
+      "url": "https://arxiv.org/abs/2011.02523",
+      "submission_history": "From: Mike Roberts [ view email ] [v1] Wed, 4 Nov 2020 20:12:07 UTC (7,715 KB) [v2] Sat, 7 Nov 2020 20:43:43 UTC (7,715 KB) [v3] Tue, 10 Nov 2020 08:05:56 UTC (7,715 KB) [v4] Tue, 17 Nov 2020 02:54:24 UTC (7,715 KB) [v5] Wed, 18 Aug 2021 03:16:16 UTC (8,099 KB) function toggleList(whichLayer,toggleThis) { var elem, vis; if( document.getElementById ) // standard elem = document.getElementById( whichLayer ); else if( document.all ) // old msie versions elem = document.all[whichLayer]; else if( document.layers ) // nn4 elem = document.layers[whichLayer]; vis = elem.style; // if the style.display value is blank we try to figure it out here if(vis.display==''&&elem.offsetWidth!=undefined&&elem.offsetHeight!=undefined) vis.display = (elem.offsetWidth!=0&&elem.offsetHeight!=0)?'inline':'none'; vis.display = (vis.display==''||vis.display=='inline')?'none':'inline'; // toggle link inner text status = vis.display; if(vis.display=='inline'){ document.getElementById('toggle').innerHTML = \"(collapse list)\"; document.getElementById('toggle').title = \"Collapse list\"; } else { document.getElementById('toggle').innerHTML = \"(\"+toggleThis+\")\"; document.getElementById('toggle').title = \"Show complete list\"; } }",
+      "version_header": "[Submitted on 4 Nov 2020 (<a href=\"https://arxiv.org/abs/2011.02523v1\">v1</a>), last revised 18 Aug 2021 (this version, v5)]</div>"
+    },
+    {
+      "arxiv": "2007.11898",
+      "ids": [
+        "orbslam3_2021"
+      ],
+      "url": "https://arxiv.org/abs/2007.11898",
+      "submission_history": "From: Carlos Campos Martínez [ view email ] [v1] Thu, 23 Jul 2020 10:09:54 UTC (6,859 KB) [v2] Fri, 23 Apr 2021 13:17:58 UTC (3,975 KB)",
+      "version_header": "[Submitted on 23 Jul 2020 (<a href=\"https://arxiv.org/abs/2007.11898v1\">v1</a>), last revised 23 Apr 2021 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2109.02749",
+      "ids": [
+        "ds_pano3d"
+      ],
+      "url": "https://arxiv.org/abs/2109.02749",
+      "submission_history": "From: Nikolaos Zioulis Mr. [ view email ] [v1] Mon, 6 Sep 2021 21:30:03 UTC (30,909 KB)",
+      "version_header": "[Submitted on 6 Sep 2021]</div>"
+    },
+    {
+      "arxiv": "1904.06504",
+      "ids": [
+        "basalt2020"
+      ],
+      "url": "https://arxiv.org/abs/1904.06504",
+      "submission_history": "From: Vladyslav Usenko [ view email ] [v1] Sat, 13 Apr 2019 08:15:00 UTC (1,157 KB) [v2] Mon, 29 Apr 2019 16:19:36 UTC (1,157 KB) [v3] Sat, 30 May 2020 19:01:09 UTC (1,158 KB)",
+      "version_header": "[Submitted on 13 Apr 2019 (<a href=\"https://arxiv.org/abs/1904.06504v1\">v1</a>), last revised 30 May 2020 (this version, v3)]</div>"
+    },
+    {
+      "arxiv": "2003.01060",
+      "ids": [
+        "d3vo2020"
+      ],
+      "url": "https://arxiv.org/abs/2003.01060",
+      "submission_history": "From: Nan Yang [ view email ] [v1] Mon, 2 Mar 2020 17:47:13 UTC (5,333 KB) [v2] Sat, 28 Mar 2020 21:08:41 UTC (9,110 KB)",
+      "version_header": "[Submitted on 2 Mar 2020 (<a href=\"https://arxiv.org/abs/2003.01060v1\">v1</a>), last revised 28 Mar 2020 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2003.08056",
+      "ids": [
+        "omnislam2020"
+      ],
+      "url": "https://arxiv.org/abs/2003.08056",
+      "submission_history": "From: Changhee Won [ view email ] [v1] Wed, 18 Mar 2020 05:52:10 UTC (3,583 KB)",
+      "version_header": "[Submitted on 18 Mar 2020]</div>"
+    },
+    {
+      "arxiv": "1908.00222",
+      "ids": [
+        "ds_structured3d"
+      ],
+      "url": "https://arxiv.org/abs/1908.00222",
+      "submission_history": "From: Jia Zheng [ view email ] [v1] Thu, 1 Aug 2019 06:01:19 UTC (6,612 KB) [v2] Sun, 15 Mar 2020 12:10:52 UTC (6,966 KB) [v3] Fri, 17 Jul 2020 04:27:08 UTC (7,095 KB)",
+      "version_header": "[Submitted on 1 Aug 2019 (<a href=\"https://arxiv.org/abs/1908.00222v1\">v1</a>), last revised 17 Jul 2020 (this version, v3)]</div>"
+    },
+    {
+      "arxiv": "2003.14338",
+      "ids": [
+        "ds_tartanair"
+      ],
+      "url": "https://arxiv.org/abs/2003.14338",
+      "submission_history": "From: Chen Wang [ view email ] [v1] Tue, 31 Mar 2020 16:21:55 UTC (5,843 KB) [v2] Sat, 8 Aug 2020 14:03:26 UTC (27,931 KB)",
+      "version_header": "[Submitted on 31 Mar 2020 (<a href=\"https://arxiv.org/abs/2003.14338v1\">v1</a>), last revised 8 Aug 2020 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "1908.00463",
+      "ids": [
+        "ds_diode"
+      ],
+      "url": "https://arxiv.org/abs/1908.00463",
+      "submission_history": "From: Igor Vasiljevic [ view email ] [v1] Thu, 1 Aug 2019 15:39:54 UTC (4,132 KB) [v2] Thu, 29 Aug 2019 04:17:49 UTC (4,155 KB)",
+      "version_header": "[Submitted on 1 Aug 2019 (<a href=\"https://arxiv.org/abs/1908.00463v1\">v1</a>), last revised 29 Aug 2019 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "1906.05797",
+      "ids": [
+        "ds_replica"
+      ],
+      "url": "https://arxiv.org/abs/1906.05797",
+      "submission_history": "From: Julian Straub [ view email ] [v1] Thu, 13 Jun 2019 16:29:58 UTC (9,398 KB)",
+      "version_header": "[Submitted on 13 Jun 2019]</div>"
+    },
+    {
+      "arxiv": "1905.01489",
+      "ids": [
+        "ds_woodscape"
+      ],
+      "url": "https://arxiv.org/abs/1905.01489",
+      "submission_history": "From: Senthil Yogamani [ view email ] [v1] Sat, 4 May 2019 13:14:12 UTC (4,999 KB) [v2] Fri, 16 Aug 2019 20:40:58 UTC (5,001 KB) [v3] Fri, 2 Jul 2021 22:16:13 UTC (5,001 KB)",
+      "version_header": "[Submitted on 4 May 2019 (<a href=\"https://arxiv.org/abs/1905.01489v1\">v1</a>), last revised 2 Jul 2021 (this version, v3)]</div>"
+    },
+    {
+      "arxiv": "1910.01122",
+      "ids": [
+        "stella_vslam"
+      ],
+      "url": "https://arxiv.org/abs/1910.01122",
+      "submission_history": "From: Ken Sakurada [ view email ] [v1] Wed, 2 Oct 2019 18:00:01 UTC (4,178 KB) [v2] Thu, 10 Oct 2019 06:43:19 UTC (4,178 KB) [v3] Thu, 6 Apr 2023 12:34:01 UTC (4,178 KB)",
+      "version_header": "[Submitted on 2 Oct 2019 (<a href=\"https://arxiv.org/abs/1910.01122v1\">v1</a>), last revised 6 Apr 2023 (this version, v3)]</div>"
+    },
+    {
+      "arxiv": "1807.09620",
+      "ids": [
+        "ds_3d60"
+      ],
+      "url": "https://arxiv.org/abs/1807.09620",
+      "submission_history": "From: Nikolaos Zioulis Mr. [ view email ] [v1] Wed, 25 Jul 2018 14:06:10 UTC (8,736 KB)",
+      "version_header": "[Submitted on 25 Jul 2018]</div>"
+    },
+    {
+      "arxiv": "1808.10654",
+      "ids": [
+        "ds_gibson"
+      ],
+      "url": "https://arxiv.org/abs/1808.10654",
+      "submission_history": "From: Amir Zamir [ view email ] [v1] Fri, 31 Aug 2018 09:56:43 UTC (9,382 KB) [v2] Tue, 20 Oct 2026 17:37:11 UTC (15,337 KB)",
+      "version_header": "[Submitted on 31 Aug 2018 (<a href=\"https://arxiv.org/abs/1808.10654v1\">v1</a>), last revised 20 Oct 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "1804.06120",
+      "ids": [
+        "ds_tum_vi"
+      ],
+      "url": "https://arxiv.org/abs/1804.06120",
+      "submission_history": "From: David Schubert [ view email ] [v1] Tue, 17 Apr 2018 09:11:23 UTC (5,690 KB) [v2] Thu, 20 Sep 2018 16:50:09 UTC (2,834 KB) [v3] Mon, 9 Mar 2020 13:42:21 UTC (2,875 KB)",
+      "version_header": "[Submitted on 17 Apr 2018 (<a href=\"https://arxiv.org/abs/1804.06120v1\">v1</a>), last revised 9 Mar 2020 (this version, v3)]</div>"
+    },
+    {
+      "arxiv": "1708.03852",
+      "ids": [
+        "vinsfusion2019"
+      ],
+      "url": "https://arxiv.org/abs/1708.03852",
+      "submission_history": "From: Tong Qin [ view email ] [v1] Sun, 13 Aug 2017 04:47:42 UTC (4,501 KB)",
+      "version_header": "[Submitted on 13 Aug 2017]</div>"
+    },
+    {
+      "arxiv": "1708.06500",
+      "ids": [
+        "ds_kitti_depth"
+      ],
+      "url": "https://arxiv.org/abs/1708.06500",
+      "submission_history": "From: Nick Schneider [ view email ] [v1] Tue, 22 Aug 2017 05:29:20 UTC (8,897 KB) [v2] Wed, 30 Aug 2017 18:12:47 UTC (9,498 KB)",
+      "version_header": "[Submitted on 22 Aug 2017 (<a href=\"https://arxiv.org/abs/1708.06500v1\">v1</a>), last revised 30 Aug 2017 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "1709.06158",
+      "ids": [
+        "ds_matterport3d"
+      ],
+      "url": "https://arxiv.org/abs/1709.06158",
+      "submission_history": "From: Matthias Nießner [ view email ] [v1] Mon, 18 Sep 2017 20:34:48 UTC (18,615 KB)",
+      "version_header": "[Submitted on 18 Sep 2017]</div>"
+    },
+    {
+      "arxiv": "1702.01105",
+      "ids": [
+        "ds_stanford2d3ds"
+      ],
+      "url": "https://arxiv.org/abs/1702.01105",
+      "submission_history": "From: Iro Armeni [ view email ] [v1] Fri, 3 Feb 2017 18:28:33 UTC (7,981 KB) [v2] Thu, 6 Apr 2017 01:46:13 UTC (14,342 KB)",
+      "version_header": "[Submitted on 3 Feb 2017 (<a href=\"https://arxiv.org/abs/1702.01105v1\">v1</a>), last revised 6 Apr 2017 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2607.06464",
+      "ids": [
+        "ds_hilti2026"
+      ],
+      "url": "https://arxiv.org/abs/2607.06464",
+      "submission_history": "From: Emilia Szymanska [ view email ] [v1] Tue, 7 Jul 2026 16:25:35 UTC (8,514 KB) [v2] Wed, 21 Oct 2026 09:33:05 UTC (8,478 KB)",
+      "version_header": "[Submitted on 7 Jul 2026 (<a href=\"https://arxiv.org/abs/2607.06464v1\">v1</a>), last revised 21 Oct 2026 (this version, v2)]</div>"
+    },
+    {
+      "arxiv": "2612.04356",
+      "ids": [
+        "lop3r2026"
+      ],
+      "url": "https://arxiv.org/abs/2612.04356",
+      "submission_history": "From: Jahyeok Koo [ view email ] [v1] Wed, 2 Dec 2026 18:59:43 UTC (17,356 KB)",
+      "version_header": "[Submitted on 2 Dec 2026]</div>"
+    },
+    {
+      "arxiv": "2608.00931",
+      "ids": [
+        "stipple2026"
+      ],
+      "url": "https://arxiv.org/abs/2608.00931",
+      "submission_history": "From: Mateo De Mayo [ view email ] [v1] Sun, 2 Aug 2026 02:17:05 UTC (3,956 KB) [v2] Thu, 3 Dec 2026 12:01:10 UTC (34,217 KB)",
+      "version_header": "[Submitted on 2 Aug 2026 (<a href=\"https://arxiv.org/abs/2608.00931v1\">v1</a>), last revised 3 Dec 2026 (this version, v2)]</div>"
+    }
+  ],
+  "discovery": [
+    {
+      "id": "http://arxiv.org/abs/2612.04356v1",
+      "title": "LoP3R: Long Sequence Panoramic 3D Reconstruction",
+      "published": "2026-12-02T18:59:43Z",
+      "updated": "2026-12-02T18:59:43Z",
+      "summary": "Panoramic cameras capture the full $360^\\circ$ surroundings in a single shot, allowing large environments to be scanned efficiently as long panoramic sequences. Existing methods reconstruct such sequences by projecting each panorama into perspective views and processing them in short chunks with feed-forward geometry transformers. However, they either ignore the fact that views from the same panorama share an optical center and have fixed relative rotations, or exploit it only before optimization, leaving the poses within each chunk unrefined. We propose LoP3R, which incorporates this panoramic structure into global optimization. Its panoramic pose graph represents each panorama as a single node from which the perspective view poses are derived through fixed rotations, so that the structure holds by construction, while the per-view motion estimates serve as edges that jointly refine camera motion. Experiments on multiple benchmarks show that LoP3R achieves state-of-the-art accuracy with high computational efficiency and consistent gains across reconstruction backbones."
+    },
+    {
+      "id": "http://arxiv.org/abs/2612.04142v1",
+      "title": "VIStream: Visual-Inertial Fusion with Streaming 3D Model for Robust Tracking and Dense Reconstruction",
+      "published": "2026-12-02T16:43:27Z",
+      "updated": "2026-12-02T16:43:27Z",
+      "summary": "Streaming 3D models enable online dense reconstruction, but accumulated pose drift and inconsistent scale limit their reliability in robotics. Visual-inertial estimators provide metric motion information yet remain vulnerable to degraded visual observations. We present VIStream, a tightly coupled system that combines a streaming 3D model with a visual-inertial estimator for robust pose estimation and real-time metric-scale dense reconstruction. VIStream incorporates a feature-free visual-inertial initialization method that robustly and reliably estimates the minimal set of initial states from predicted geometry and inertial measurements within short observation windows. During streaming estimation, we introduce model-derived factors that tightly fuse model predictions with sensory measurements within a unified graph optimization framework. To accommodate drift and scale variation in model predictions, we propose model adaptation parameters comprising shared geometric alignment and per-frame depth-scale. A hybrid keyframe architecture and asynchronous CPU-GPU execution enable real-time estimation alongside streaming model inference. Extensive experiments across indoor and outdoor environments, varied motion regimes, and visually degraded conditions demonstrate accurate odometry, robust tracking, and finely detailed metric reconstruction. Compared with baselines, VIStream reduces ATE by 13% on Oxford Spires and mean relative translation error by 32% on KITTI-360. It also significantly improves dense reconstruction quality on the Oxford Spires dataset, increasing the F1 score at a 10 cm from 0.16 to 0.45. On UMA-VI, VIStream achieves the highest success rate under visually degraded conditions. More visualization results and source code will be made available on our project page: https://rcl-robotics.github.io/VIStream/."
+    },
+    {
+      "id": "http://arxiv.org/abs/2612.03671v1",
+      "title": "DentUnity: One Deduplicated Dataset to Train and Evaluate Dental Classification, Detection and Segmentation",
+      "published": "2026-12-02T11:46:48Z",
+      "updated": "2026-12-02T11:46:48Z",
+      "summary": "Dental AI has no clean, multi-task dataset that can both train and evaluate models. Public data are scattered over single-task releases, and their splits leak copies of test images into training. We introduce DentUnity, a unified dataset for training and evaluating dental classification, detection and instance segmentation models on intraoral photographs and panoramic radiographs. DentUnity holds 10,456 distinct images with 64,226 annotations in four tasks, mapped to one taxonomy of 36 clinical concepts, with ready-to-train splits in standard formats. To our knowledge, it is the first dental dataset with one harmonised taxonomy across tasks and modalities, and the first whose splits are drawn over copy lineages jointly for every task, so no test image of any task has a detected copy in any task's training data. We contribute (i) a unified multi-task training set and taxonomy, (ii) copy-lineage-clean evaluation splits, (iii) a leakage audit of the source releases, and (iv) reference models for every task, trained only on copy-lineage-disjoint splits. The audit shows why clean splits matter: 96.1% of the official panoramic test images are copies of training images, 28.5-91.0% of the test images of a hash-deduplicated intraoral split still have a copy in training, depending on how strictly copies are linked, and leaked splits inflate classification macro-AP by 9.4 points and detection mAP slightly (+0.8). Our reference models reach 83.3 macro-AP on classification, significantly above fine-tuned networks alone, 14.8 and 14.1 mAP on intraoral and panoramic detection, and 8.7 mask mAP on segmentation. As training data, DentUnity points to a +2.6 mAP gain on the external DENTEX benchmark over standard pretraining (two seeds, 50 images). We release the build kit, splits, code and baselines."
+    },
+    {
+      "id": "http://arxiv.org/abs/2612.02831v1",
+      "title": "3D reconstruction and phenotyping of plants in field conditions using drone-based and 360-degree panoramic imaging",
+      "published": "2026-12-01T22:04:37Z",
+      "updated": "2026-12-01T22:04:37Z",
+      "summary": "Neural 3D reconstruction methods are usually compared by the quality of their rendered images rather than by the quality of the reconstructed geometry, from which plant traits are measured. Plant studies of neural reconstruction have also mostly been conducted indoors. We therefore compared the reconstructed geometry and canopy traits of field-grown soybean and mungbean plants across three imaging platforms and four neural reconstruction methods. The plants were imaged at three different time-points using a handheld smartphone, a drone, and a 360-degree camera on a ground robot, and were reconstructed using Nerfacto, Instant-NGP, 3D Gaussian Splatting (3DGS), and 2D Gaussian Splatting (2DGS). We used the close-range handheld reconstructions as a reference for the geometry of the drone and 360-degree reconstructions. We also measured the canopy height and projected canopy area of individual plants from the reconstructions. Rendered image quality was a poor indicator of geometric agreement and trait stability. The drone 3DGS reconstructions had high image quality but contained floating geometry above the canopy which affected trait measurements, whereas the Nerfacto reconstructions agreed best with the handheld reference despite their low image quality. The 360-degree robot gave canopy areas close to those from the drone, but not reliable heights. This study shows that neural reconstruction methods for plant phenotyping should therefore be compared by geometric agreement and trait reliability along with rendered image quality. Overall, we found that 2DGS combined high image quality with stable trait measurements, and that drone imaging with 2DGS or Nerfacto is a practical platform for measuring plant traits in the field."
+    },
+    {
+      "id": "http://arxiv.org/abs/2612.02599v1",
+      "title": "ARC3D: Agentic Reconstruction of Complete and Decomposable 3D Environments",
+      "published": "2026-12-01T19:00:12Z",
+      "updated": "2026-12-01T19:00:12Z",
+      "summary": "Reconstructing an outdoor driving scene requires assembling partially observed buildings, vehicles, and street objects into a coherent 3D world. We propose ARC3D, in which an LLM agent reconstructs such scenes from multi-view video and LiDAR as scene models that are complete, with geometry extending beyond the visible surfaces, and decomposable into separate object instances. Our key contribution is an agentic harness (i.e. a controller) that runs an LLM agent in a build-audit-fix loop, using a toolkit of predefined tools and a parametric scene representation, in which each object is described by a specification: a short list of values that determine its shape and placement. To build the scene, the agent measures each object with these tools (e.g. a vehicle's height from LiDAR) and writes the values into its specification, which a deterministic builder converts into a separate mesh. Because each mesh is generated in full from these values rather than fitted to the visible surfaces, it includes unobserved parts (e.g. building's roof and rear). The scene is then audited by explicit checks that detect physical errors, such as floating vehicles, and mismatches with the input frames. Finally, the agent fixes the failing objects by adjusting their specifications, and the loop repeats until all checks are passed or an iteration budget is exhausted. This results in scene models that are complete and decomposable. To evaluate completeness despite the lack of complete geometric ground truth, we augment nuScenes and KITTI-360 with building layouts from open map data. Experiments on these datasets and SS3DM show that ARC3D recovers more complete geometry than existing reconstruction methods and, compared to a general-purpose coding agent, places objects more plausibly and aligns better with the input frames. Project page: https://nicolasugrinovic.github.io/ARC3D/"
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.41312v1",
+      "title": "EmoRama3D: A Human-Annotated Dataset for Affective Perception in 3D Environments",
+      "published": "2026-11-30T14:45:14Z",
+      "updated": "2026-11-30T14:45:14Z",
+      "summary": "Understanding human emotional responses to 3D environments is important for affect-aware spatial design and virtual environment creation. However, existing visual affective datasets primarily focus on images and videos, with limited resources capturing human emotional responses to immersive 3D environments. To address this gap, we introduce EmoRama3D, a human-annotated dataset for affective perception of 3D environments, featuring diverse and editable 3D scenes, immersive VR-based annotations, and both dimensional and categorical affective representations (i.e., valence, arousal, and dominance (VAD) dimensions and Mikels-8 emotion categories). EmoRama3D comprises 159 editable 3D scenes and 186 panoramic renderings, annotated by 22 participants through immersive VR. To construct the dataset, we develop a pipeline for collecting and rendering 3D scenes, along with a VR-based annotation system for capturing human emotional responses. We further evaluate existing visual models on predicting human emotional responses to 3D environments, demonstrating the utility of EmoRama3D for computational affective understanding of spatial environments."
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.40342v1",
+      "title": "Fast 3D Gaussian Ray Tracing for Wide-Angle Reconstruction",
+      "published": "2026-11-30T03:32:07Z",
+      "updated": "2026-11-30T03:32:07Z",
+      "summary": "3D Gaussian Splatting's rasterization enables fast, high-quality novel-view synthesis, but is poorly suited to wide-angle lenses. While Gaussian ray tracing natively supports arbitrary camera models, early methods were slower, leading prior work to adapt rasterization instead. In this work, we present the first Gaussian ray tracer to match the performance of the original 3DGS method and, building on this advance, revisit wide-angle Gaussian reconstruction through ray tracing. Our generic method surpasses state-of-the-art rasterizers specialized for wide-angle fisheye benchmarks while supporting arbitrary lens distortion models, and outperforms omnidirectional methods by training directly on unstitched dual-fisheye inputs. We further use it to systematically evaluate more complex lens distortion functions, and find that accounting for non-central parallax can substantially improve reconstruction in scenes with near-field occluders. To demonstrate this, we introduce a new dataset of seven circular fisheye scenes. Our results suggest that ray tracing is not only a natural fit, but also a practical solution for wide-angle Gaussian reconstruction. All code and data will be released upon publication."
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.40149v1",
+      "title": "UniHDR: Universal HDR Reconstruction from a Single Image",
+      "published": "2026-11-29T23:15:19Z",
+      "updated": "2026-11-29T23:15:19Z",
+      "summary": "Single-image HDR reconstruction recovers linear radiance from an 8-bit image whose brightest content is clipped. Diffusion methods sample a new image conditioned on the input, although every unclipped pixel already measures the scene. We present UniHDR, which anchors the reconstruction to what the camera captured and generates what it clipped. We fine-tune a pretrained diffusion transformer and sample under noise-adaptive anchoring: the unclipped region is reset to the linearised input latent at every step but the last $K$, and $K$ is set by the input's sensor noise. Without an assumed curve or a separate estimator, we extract the inverse camera response curve from two unanchored steps of the generator to linearise the anchor. One model serves perspective images and 360-degree panoramas at input resolution. UniHDR outperforms prior methods in highlight recovery on perspective images, in scene lighting on panoramas scored by path-traced spheres, and in response estimation on camera and film curves. Code and models are publicly available at https://github.com/xpchu/UniHDR."
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.35802v2",
+      "title": "A 360 Vision Dataset for Two-Wheeler-Centric Autonomous Driving in Mixed Traffic",
+      "published": "2026-11-26T09:21:50Z",
+      "updated": "2026-12-02T18:42:09Z",
+      "summary": "A scooter observes traffic from a low viewpoint that tilts through turns, with nearby road users visible beside and behind the rider. We introduce Indi2Go, a dataset of Indian mixed traffic collected from an electric scooter equipped with six calibrated external RGB cameras covering the front, sides, and rear. From approximately nine hours of raw recordings, we curate 1,080 scenes from 69 independent recordings, comprising 59,657 timestamped six-camera keyframes and 1.43 million images including intermediate sweeps. The dataset pairs these observations with camera calibration, timestamped ego poses estimated from GPS, IMU, and visual--inertial odometry, and recording-disjoint training, validation, and test splits. On 1,736 test windows from 14 held-out recordings, a multilayer perceptron using two seconds of offline ego-pose history reduces three-second average displacement error from 3.684m for constant velocity to 3.327m. A pose-history classifier attains 0.643 macro-F1 for lateral-motion anticipation, compared with 0.394 for the constant-turn-rate velocity baseline. We benchmark 2D object detection on 200 scenes with human-verified bounding boxes across 38 classes. We also evaluate monocular depth consistency against a road-plane reference and zero-shot transfer of car-trained detection and planning models."
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.35184v1",
+      "title": "DhakaSense: A Multimodal Driving Dataset and Benchmark for Dense, Heterogeneous Traffic in Dhaka",
+      "published": "2026-11-25T20:16:38Z",
+      "updated": "2026-11-25T20:16:38Z",
+      "summary": "Most autonomous driving systems are developed and evaluated on data from structured roads where traffic keeps to marked lanes. South Asia holds around 25.4% of the world's population, and its urban traffic often mixes cars, buses, CNG auto-rickshaws, cycle rickshaws, motorcycles and pedestrians on dense, heterogeneous and frequently unmarked roads. Perception and planning for such traffic can only be trained and tested on 3D data that records where every road user is and how it moves. There are comparatively few 3D driving datasets that capture this type of traffic and the interactions that occur within it. We present DhakaSense, a multimodal driving dataset and benchmark collected in Dhaka, Bangladesh, covering 14 h 35 min of driving across 175 scenes from afternoon into dusk. A low-cost sensor rig combines a Livox Mid-360 LiDAR, stereo depth cameras, six RGB cameras and post-processed GNSS/INS ego pose. The released sequences include 3D bounding boxes, per-point labels and instance identities across an 8-class taxonomy, with CNG auto-rickshaws and cycle rickshaws represented as distinct categories. The data are annotated by a semiautomatic pipeline that combines a COCO detector, a regionally fine-tuned detector and foundation-model segmentation lifted into the LiDAR point cloud. The benchmark covers 3D detection, point segmentation, odometry, localization, depth and occupancy, with every result reported per traffic-density level. In the initial baselines, detection accuracy varies with the distribution of keyframes across traffic conditions, while LiDAR odometry maintains metre-level error over kilometre-scale sequences. The dataset, collection rig, annotation pipeline and evaluation protocol are released to support further study of autonomous driving in South Asian urban environments."
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.32335v2",
+      "title": "GOLD-SLAM: Gaussian-splatting Omnidirectional LiDAR-Depth SLAM",
+      "published": "2026-11-24T10:20:41Z",
+      "updated": "2026-11-25T13:50:27Z",
+      "summary": "Panoramic cameras capture nearly the entire spherical field of view in a single frame. However, the mismatch between this panoramic coverage and the field of view of LiDAR poses a substantial challenge for panoramic Gaussian splatting SLAM that relies on LiDAR depth priors. We introduce GOLD-SLAM, a Gaussian-splatting Omnidirectional LiDAR-Depth SLAM system that combines high-quality rendering with accurate geometric reconstruction. It performs tracking and mapping in the spherical domain and uses tracked visual features in regions without LiDAR coverage to improve pose estimation. To address insufficient coverage of newly observed surfaces and floating artifacts during incremental mapping, we introduce Depth-Aware Map Extension and Pruning (DAEP). To enable broader evaluation, we collect a new dataset, WHOLE, using a UAV platform across Weak-geometry, High-dynamic, Omnidirectional, Low-light, and Easy scenarios. Extensive experiments on public benchmarks and WHOLE demonstrate competitive rendering quality and improved geometric accuracy relative to perspective systems. Compared with existing panoramic baselines, GOLD-SLAM improves mean PSNR by 5.56-9.10 dB and reduces mean Depth-L1 by 71.9-83.9%. To assess deployment feasibility on resource-constrained platforms such as UAVs, we evaluate an embedded configuration of GOLD-SLAM on a Jetson Orin NX (16 GB), demonstrating online operation at the cost of reconstruction quality."
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.30734v1",
+      "title": "EgoDepth-Bench: Benchmarking Metric Depth for Egocentric Manipulation",
+      "published": "2026-11-23T14:12:47Z",
+      "updated": "2026-11-23T14:12:47Z",
+      "summary": "We introduce EgoDepth-Bench, comprising 941,233 synchronized samples collected across 37 distinct physical environments. Each sample combines six calibrated RGB views with metric depth in the native fisheye view, reconstructed from five active-infrared stereo modules. A calibrated ball-bar confirms millimeter-level geometric accuracy, with a median error of 1.27 mm on a known sphere spacing. Environment-held-out splits enable evaluation of generalization to unseen environments. Across monocular, stereo, and multi-view models, the benchmark measures both depth accuracy and prediction coverage, including on hands and objects. Fine-tuning MapAnything on EgoDepth-Bench reduces metric AbsRel from 0.708 to 0.091 and scale-aligned AbsRel from 0.327 to 0.072 on unseen environments. These results demonstrate that EgoDepth-Bench provides effective supervision and enables rigorous evaluation of metric and relative depth estimation in egocentric manipulation. The project page provides the evaluation code and interactive RGB-depth sequences."
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.25873v1",
+      "title": "WHU-Road3D: A dataset and benchmark towards fine-grained road surface mapping",
+      "published": "2026-11-19T10:30:10Z",
+      "updated": "2026-11-19T10:30:10Z",
+      "summary": "Accurately extracting and mapping road surface elements is crucial for applications such as high-definition maps, road asset management, and intelligent transportation systems. This study first provides a comprehensive review of the benchmark datasets for extracting and mapping road elements, encompassing overhead-to-perspective data, large-to-local scales, and coarse-to-fine details. Subsequently, we thoroughly review the relevant approaches for extracting road surface elements. However, we argue that existing datasets still require enhancements in semantic richness, data modality diversity, and scenario complexity. To bridge these gaps, this paper presents WHU-Road3D, a large-scale multimodal dataset for fine-grained road surface mapping to address these shortcomings. WHU-Road3D provides approximately 100 km of diverse Chinese highways and urban streets. It features a rich combination of MLS point clouds, associated panoramic images, vehicle trajectories, detailed vectorized annotations, and pointwise instance annotations for road surface elements. The dataset carefully annotates 15 distinct categories of road elements, including common markings like road boundaries, zebra crossings, lane dividers, stop lines, as well as 10 types of direction symbols. To our knowledge, WHU-Road3D stands as the first multimodal dataset for mapping such a comprehensive range of road surface elements, designed to facilitate cutting-edge research in instance segmentation, full-element extraction and mapping on road surfaces. Beyond these immediate applications, WHU-Road3D also provides a valuable source for hierarchical road topology reasoning, map updating, and street scene generation. The dataset, along with the code for our benchmark methods, will be made publicly available at \\href{https://github.com/WHU-USI3DV/WHU-Road3D.git}{https://github.com/WHU-USI3DV/WHU-Road3D.git}."
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.22235v2",
+      "title": "CoSphere-SLAM: Multi-Agent Panoramic Gaussian Splatting SLAM with Spherical Loop Closure",
+      "published": "2026-11-17T05:37:15Z",
+      "updated": "2026-11-22T10:01:20Z",
+      "summary": "Dense collaborative mapping is essential for search and rescue, building inspection, and warehouse automation, where panoramic cameras capture the entire surroundings in a single frame. Unlike pinhole agents that share views only at similar headings, panoramic agents observe overlapping scenes at any 3D orientation, yet searching full rotations also produces mutually consistent false loop closures across distinct symmetric rooms. Moreover, continuous monocular scale drift splits rigidly merged maps at revisited surfaces, while depth noise at short baselines distorts loop translation directions. To address these challenges, we propose CoSphere-SLAM, the first multi-agent Gaussian splatting SLAM framework for panoramic cameras, whose spherical loop closure aligns spherical features over $\\mathrm{SO}(3)$ via fast Fourier correlation across arbitrary orientations and rejects symmetric false closures through global $\\mathrm{Sim}(3)$ consensus. Building on these closures, directional global optimization solves a per-keyframe $\\mathrm{Sim}(3)$ pose graph with log-scale regularization to correct scale drift while separating optical-flow translation directions from depth-based magnitudes. Finally, omnidirectional Gaussian fusion transforms each Gaussian with its keyframe similarity and renders Gaussians at their maximum ray response to jointly refine poses and maps. Experiments on indoor and cross-session multi-agent panoramic benchmarks demonstrate that CoSphere-SLAM achieves state-of-the-art trajectory accuracy and rendering quality among single-agent and multi-agent methods. Project website: https://cosphere-slam.github.io."
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.21311v1",
+      "title": "A2A-UAV: A Multimodal Air-to-Air Dataset for UAV Detection and Identification",
+      "published": "2026-11-16T16:07:59Z",
+      "updated": "2026-11-16T16:07:59Z",
+      "summary": "The rapid growth of unmanned aerial vehicles (UAVs) in low-altitude airspace increases the risk of unauthorized intrusions, making reliable detection and identification of non-cooperative UAVs essential for low-altitude airspace safety. However, the existing public UAV datasets are mostly acquired from fixed ground-based viewpoints and are limited to imaging or radio-frequency (RF) observations, which restricts the sensing coverage and deployment flexibility. To address this gap, we present A2A-UAV, a multimodal air-to-air dataset for UAV detection and identification. Specifically, 15 target UAVs of 13 commercial models were recorded at three outdoor sites under daytime and nighttime conditions by using a UAV-mounted platform equipped with an RGB-thermal gimbal camera, a panoramic camera, an RF spectrum analyzer, and a millimeter-wave radar. The dataset contains 105,294 time-aligned samples of RGB, panoramic, thermal, and RF time-frequency images and radar point clouds. Moreover, all 209,539 bounding boxes of the predominantly small UAV targets were manually annotated and cross-checked. Therefore, A2A-UAV provides a valuable resource for air-to-air UAV detection, identification, and multimodal fusion in low-altitude airspace."
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.21143v1",
+      "title": "WinDEX: Metric 3D Hand Motion Reconstruction in the Wild for Dexterous Teleoperation and Policy Learning",
+      "published": "2026-11-16T14:14:54Z",
+      "updated": "2026-11-16T14:14:54Z",
+      "summary": "Human manipulation data are widely used to train robots for human-like dexterity. However, low-cost, large-scale collection in the wild remains challenging. Existing methods remain limited in geometrically grounded metric-scale reconstruction, real-world generalization and inference speed. We present WinDEX, integrating (1) geometric-temporal optimization for metric 3D hand annotation from in-the-wild egocentric stereo videos, combined with visual-inertial SLAM for world-frame reconstruction; (2) WinDEX-Net, an end-to-end, fisheye-native network combining calibrated stereo, local detail and temporal context, with a data-model flywheel of model-assisted annotation and retraining; (3) distilled models for offline reconstruction and causal streaming, supporting reinforcement learning and teleoperation; and (4) low-cost CyberCap stereo-inertial capture, forming the WinDEX-Hand dataset with 1,000 hours of training annotations and held-out human-annotated in-the-wild 2D and independent optical motion-capture evaluation sets. Offline reconstruction runs at 43.61 FPS and causal streaming at 171 FPS. On held-out data, offline reconstruction achieves state-of-the-art accuracy: 14.5 pixels in-the-wild reprojection error and, with visual-inertial odometry, 37.29 mm world-frame joint error. We achieve 7.6 and 3.6 times the task success rates of reinforcement learning policies trained with WiLoR and HaWoR motion references, respectively, and demonstrate real-time arm-hand teleoperation. Project website: https://fruitrabbit.github.io/WinDEX/."
+    },
+    {
+      "id": "http://arxiv.org/abs/2611.20568v1",
+      "title": "sqrtVINS-Based 360 Visual-Inertial SLAM Systems: Hilti-Trimble SLAM Challenge 2026 Entry",
+      "published": "2026-11-16T05:50:01Z",
+      "updated": "2026-11-16T05:50:01Z",
+      "summary": "This report describes our submission to the 2026 Hilti-Trimble SLAM Challenge. The system is a 360-camera visual-inertial pipeline that uses only the provided dual-fisheye image streams and IMU measurements. First, raw images are preprocessed with low-light enhancement and static/dynamic masking, and then fed into a $\\sqrt{\\text{VINS}}$ frontend as the local odometry, with deep learning-based SuperPoint features, ELSED line segments, and LightGlue matching. The resulting trajectory is refined using a GTSAM-based backend that performs tightly-coupled factor graph optimization with SALAD global descriptor and visual bundle adjustment (BA). The backend performs local-to-global structureless BA, tightly regularized intrinsic and extrinsic refinement, and global scale adjustment supported by the known inter-camera baseline and cross-view constraints. The design targets long indoor sequences with dark regions, repetitive corridors, dynamic objects, and limited geometric parallax, while keeping the pipeline reproducible in the provided ROS2 workspace. Fig. 1 demonstrates that our proposed method aligns well with the floorplan across several indoor sequences."
+    }
+  ],
+  "host_metadata": [
+    {
+      "id": "gxfzju/SynPano",
+      "sha": "6ca1bf731c7b1417ea84c8830fff1a73aa08516c",
+      "lastModified": "2026-10-27T03:44:44.000Z",
+      "createdAt": "2026-10-26T13:04:52.000Z",
+      "gated": false,
+      "private": false,
+      "cardData": {
+        "license": "mit"
+      },
+      "url": "https://huggingface.co/api/datasets/gxfzju/SynPano",
+      "status": 200,
+      "file_count": 5374,
+      "kind": "datasets"
+    },
+    {
+      "id": "ouou123/Holo360D",
+      "sha": "1830410720d9dc14e9c3a2a37ecaecaa27be43bf",
+      "lastModified": "2026-11-26T05:01:57.000Z",
+      "createdAt": "2026-05-27T14:06:30.000Z",
+      "gated": false,
+      "private": false,
+      "cardData": null,
+      "url": "https://huggingface.co/api/datasets/ouou123/Holo360D",
+      "status": 200,
+      "file_count": 129,
+      "kind": "datasets"
+    },
+    {
+      "id": "chris1004336379/360DVO",
+      "sha": "ccafffac8c4b8056756efc8fcd114c8d5bbcbe71",
+      "lastModified": "2026-03-25T04:38:43.000Z",
+      "createdAt": "2026-01-04T15:01:28.000Z",
+      "gated": false,
+      "private": false,
+      "cardData": {
+        "license": "cc-by-nc-sa-4.0",
+        "task_categories": [
+          "robotics"
+        ]
+      },
+      "url": "https://huggingface.co/api/datasets/chris1004336379/360DVO",
+      "status": 200,
+      "file_count": 20030,
+      "kind": "datasets"
+    },
+    {
+      "id": "Hilti-Research/hilti-trimble-slam-challenge-2026",
+      "sha": "8c6404da6cec3d1e2a32bf3ab1bb2f7f9f483aa3",
+      "lastModified": "2026-11-24T10:42:40.000Z",
+      "createdAt": "2026-07-28T07:13:12.000Z",
+      "gated": false,
+      "private": false,
+      "cardData": {
+        "license": "cc-by-nc-sa-3.0",
+        "tags": [
+          "robotics",
+          "slam",
+          "localization",
+          "visual-inertial-odometry",
+          "ros2",
+          "360-camera",
+          "floor-plans",
+          "construction"
+        ]
+      },
+      "url": "https://huggingface.co/api/datasets/Hilti-Research/hilti-trimble-slam-challenge-2026",
+      "status": 200,
+      "file_count": 173,
+      "kind": "datasets"
+    },
+    {
+      "id": "Soon122/PanoCARLA",
+      "sha": "450119731a3a5ca54ea7ecd62035c1a40776e383",
+      "lastModified": "2026-10-08T13:39:15.000Z",
+      "createdAt": "2026-05-23T12:27:38.000Z",
+      "gated": "auto",
+      "private": false,
+      "cardData": {
+        "pretty_name": "PanoCARLA",
+        "annotations_creators": [
+          "machine-generated"
+        ],
+        "task_categories": [
+          "depth-estimation",
+          "image-segmentation"
+        ],
+        "tags": [
+          "panorama-understanding",
+          "panoramic",
+          "video",
+          "carla",
+          "depth",
+          "segmentation"
+        ],
+        "size_categories": [
+          "100K<n<1M"
+        ],
+        "license": "cc-by-4.0"
+      },
+      "url": "https://huggingface.co/api/datasets/Soon122/PanoCARLA",
+      "status": 200,
+      "file_count": 200,
+      "kind": "datasets"
+    },
+    {
+      "id": "Soon122/PanoCARLA-Static",
+      "sha": "6d7be847f6f0a1c65ae74263b2530912f6322e47",
+      "lastModified": "2026-11-07T07:26:07.000Z",
+      "createdAt": "2026-10-07T06:57:14.000Z",
+      "gated": false,
+      "private": false,
+      "cardData": {
+        "license": "cc-by-4.0",
+        "size_categories": [
+          "100K<n<1M"
+        ],
+        "task_categories": [
+          "depth-estimation",
+          "image-segmentation"
+        ],
+        "tags": [
+          "panorama-understanding",
+          "panoramic",
+          "video",
+          "carla",
+          "depth",
+          "segmentation",
+          "static-scene",
+          "camera-roaming"
+        ]
+      },
+      "url": "https://huggingface.co/api/datasets/Soon122/PanoCARLA-Static",
+      "status": 200,
+      "file_count": 206,
+      "kind": "datasets"
+    },
+    {
+      "id": "Rit888/DEX_KITTI360_Eval",
+      "sha": "2a3e022bf594054f005d0dfb3488cfa2cd50ed85",
+      "lastModified": "2026-11-09T21:25:44.000Z",
+      "createdAt": "2026-11-09T21:19:02.000Z",
+      "gated": false,
+      "private": false,
+      "cardData": {
+        "pretty_name": "KITTI-360 fisheye depth evaluation subset for DEX",
+        "task_categories": [
+          "depth-estimation"
+        ]
+      },
+      "url": "https://huggingface.co/api/datasets/Rit888/DEX_KITTI360_Eval",
+      "status": 200,
+      "file_count": 802,
+      "kind": "datasets"
+    },
+    {
+      "id": "InSAI-Lab/WHOLE",
+      "sha": "0033548fa703b52586a01c41b93f3ece23c0d642",
+      "lastModified": "2026-11-23T05:24:19.000Z",
+      "createdAt": "2026-11-20T07:58:21.000Z",
+      "gated": false,
+      "private": false,
+      "cardData": {
+        "pretty_name": "WHOLE",
+        "tags": [
+          "robotics",
+          "slam",
+          "panoramic-vision",
+          "lidar",
+          "imu"
+        ]
+      },
+      "url": "https://huggingface.co/api/datasets/InSAI-Lab/WHOLE",
+      "status": 200,
+      "file_count": 111,
+      "kind": "datasets"
+    },
+    {
+      "id": "genrobot2025/EgoDepth-Bench",
+      "sha": "71f67b86653d6c2923ba331f771ac365667f2095",
+      "lastModified": "2026-11-24T09:00:31.000Z",
+      "createdAt": "2026-11-23T11:00:43.000Z",
+      "gated": false,
+      "private": false,
+      "cardData": {
+        "pretty_name": "EgoDepth-Bench",
+        "license": "cc-by-sa-4.0",
+        "task_categories": [
+          "depth-estimation"
+        ],
+        "size_categories": [
+          "100K<n<1M"
+        ],
+        "tags": [
+          "robotics",
+          "egocentric",
+          "fisheye",
+          "multi-view",
+          "metric-depth"
+        ],
+        "viewer": false
+      },
+      "url": "https://huggingface.co/api/datasets/genrobot2025/EgoDepth-Bench",
+      "status": 200,
+      "file_count": 2826,
+      "kind": "datasets"
+    },
+    {
+      "id": "Jingong/Any3R",
+      "sha": "fa0dec07c5769d15a51b76877342f912ee6ae39f",
+      "lastModified": "2026-11-02T01:38:19.000Z",
+      "createdAt": "2026-10-31T23:39:04.000Z",
+      "gated": false,
+      "private": false,
+      "cardData": {
+        "license": "other",
+        "license_name": "fair-noncommercial-research-license",
+        "license_link": "LICENSE",
+        "library_name": "any3r",
+        "pipeline_tag": "image-to-3d",
+        "tags": [
+          "3d-reconstruction",
+          "camera-pose-estimation",
+          "depth-estimation",
+          "fisheye",
+          "panorama",
+          "omnidirectional",
+          "feed-forward"
+        ]
+      },
+      "url": "https://huggingface.co/api/models/Jingong/Any3R",
+      "status": 200,
+      "file_count": 5,
+      "kind": "models"
+    },
+    {
+      "id": "Rit888/DEX",
+      "sha": "ec31e44facec227a1ac676cd5090d0a02800b006",
+      "lastModified": "2026-11-10T06:18:17.000Z",
+      "createdAt": "2026-11-09T01:35:34.000Z",
+      "gated": false,
+      "private": false,
+      "cardData": {
+        "license": "apache-2.0"
+      },
+      "url": "https://huggingface.co/api/models/Rit888/DEX",
+      "status": 200,
+      "file_count": 5,
+      "kind": "models"
+    },
+    {
+      "id": "buraks1/DEFDVO",
+      "sha": "50abd14d58df31eef1724f3118ea1ece10409b85",
+      "lastModified": "2026-11-26T16:51:57.000Z",
+      "createdAt": "2026-11-26T16:42:55.000Z",
+      "gated": false,
+      "private": false,
+      "cardData": {
+        "license": "mit",
+        "tags": [
+          "visual-odometry",
+          "360-degree",
+          "equirectangular",
+          "pytorch"
+        ]
+      },
+      "url": "https://huggingface.co/api/models/buraks1/DEFDVO",
+      "status": 200,
+      "file_count": 3,
+      "kind": "models"
+    },
+    {
+      "id": "gnam8991/omniray",
+      "url": "https://huggingface.co/api/models/gnam8991/omniray",
+      "status": 401,
+      "kind": "models"
+    }
+  ],
+  "pending_release_fronts": [
+    {
+      "id": "mild",
+      "url": "https://mild-web.github.io/",
+      "status": 200,
+      "links": [
+        "https://github.com/Zjj587/MILD-AprilVINS/tree/main/capture/x5/calibration/x5_1920",
+        "https://github.com/Zjj587/MILD-AprilVINS/blob/main/capture/x5/README.md",
+        "https://github.com/Zjj587/MILD-AprilVINS"
+      ],
+      "release_excerpt": [
+        "eo 1:25 ▶ Play background MILD & AprilVINS × Download video (MP4, 19 MB) Contents MILD Dataset overview Sensor setup Localization comparison with AprilVINS Start your own millimeter-level UMI localizatio",
+        "onfigurations for MILD-style acquisition. We release the Insta360 X5 reference calibration , including\n          camera intrinsics, camera–IMU extrinsics, timing, and measured IMU noise\n          parame",
+        "denotes\n          no evaluable trajectory; unavailable entries explain recording,\n          input-processing, or evaluation issues.\n          Metrics are APE RMSE (m) / time completion .\n          Each ro",
+        "a two-hour static recording.\n            The release includes calibration files, source reports, and the recording\n            and conversion tools needed to prepare AprilVINS sensor input. The referenc",
+        "ion files, and AprilVINS processing code are available on GitHub . Top ↑"
+      ]
+    },
+    {
+      "id": "omnipoint",
+      "url": "https://botaoye.github.io/omnipoint/",
+      "status": 200,
+      "links": [
+        "https://github.com/nerfies/nerfies.github.io"
+      ],
+      "release_excerpt": []
+    },
+    {
+      "id": "omniray",
+      "url": "https://nam1410.github.io/omniray/",
+      "status": 200,
+      "links": [
+        "https://github.com/nam1410/omniray",
+        "https://huggingface.co/gnam8991/omniray"
+      ],
+      "release_excerpt": []
+    },
+    {
+      "id": "holorecon",
+      "url": "https://zhuoxiaoli.github.io/HoloRecon_page/",
+      "status": 200,
+      "links": [],
+      "release_excerpt": [
+        "igh detail Dense and Sparse both display all available points by default. Choose a lower budget for a lighter view; this reloads the current cloud. Orbit Left drag · Pan Right drag · Zoom Scroll / pinch T"
+      ]
+    },
+    {
+      "id": "spatialfoundry",
+      "url": "https://ranolabs.com/Blog/spatial-foundry",
+      "status": 200,
+      "links": [],
+      "release_excerpt": []
+    },
+    {
+      "id": "tartanair",
+      "url": "https://tartanair.org/modalities.html",
+      "status": 200,
+      "links": [
+        "https://github.com/castacks/tartanairpy/tree/main/segfiles.zip",
+        "https://github.com/castacks/tartanairpy/tree/main/examples/seg_vis_example.py",
+        "https://github.com/uzh-rpg/rpg_esim",
+        "https://github.com/readthedocs/sphinx_rtd_theme"
+      ],
+      "release_excerpt": [
+        "very large value.\nFor the convenience of the downloading, we compress the depth image, which is H x W 32-bit format, to 4 channel PNG format H x W x 4 8-bit, which is lossless. The decoding code is as fo",
+        "nd visualize the segmentation images, please download the segmentation mapping file . We provide an example code in the examples folder. It uses the seg_label_map.json file to map the labels to semantic ",
+        " away from pre-computing the flow labels for download, as they can simply be generated from pose, intrinsics, and depth locally. Please refer to examples/flow_resampling_example.py for the code to genera",
+        "ole and fisheye). For the convenience of the downloading, we compress the optical flow to use 8-bit representation. The decoding code is as follows. import cv2 import numpy as np def read_decode_flow ( f",
+        "s one of the fastest event camera simulators available and close to SoTA performance. We sample the 640 x 640 RGB images at 1000 Hz and then generate the events using the simulator. To improve the general",
+        " maps are built while the data collection as will be detailed in the data collection pipeline section. The resolution of the map ranges from 0.125 m to 0.5 m depending on the size of the environment. Th"
+      ]
+    },
+    {
+      "id": "rpgfov",
+      "url": "https://rpg.ifi.uzh.ch/fov.html",
+      "status": 200,
+      "links": [
+        "https://github.com/uzh-rpg",
+        "https://github.com/uzh-rpg/rpg_blender_omni_camera",
+        "https://github.com/zhangzichao/omni_cam"
+      ],
+      "release_excerpt": [
+        "ustom omnidirectional camera model, which we release as an open-source patch for Blender . The Blender scene for the urban canyon dataset was generated using the addon Scene City . The Blender file is a",
+        "g the addon Scene City . The Blender file is available here . The Blender scene used for the room environment can be found here . The camera calibrations, groundtruth trajectories and depth maps are provi",
+        "maps) Ground truth Ground truth Ground truth License This dataset and the Blender patch are released under the Creative Commons license (CC BY-NC-SA 3.0) , which is free for non-commercial use (includin",
+        "cense This dataset and the Blender patch are released under the Creative Commons license (CC BY-NC-SA 3.0) , which is free for non-commercial use (including research). References Z. Zhang, H. Rebecq, C.",
+        "atch are released under the Creative Commons license (CC BY-NC-SA 3.0) , which is free for non-commercial use (including research). References Z. Zhang, H. Rebecq, C. Forster, D. Scaramuzza Benefit of L"
+      ]
+    }
+  ],
+  "new_method_fetches": [
+    {
+      "url": "https://arxiv.org/pdf/2612.04356v1",
+      "file": "library\\pdfs\\lop3r2026.pdf",
+      "status": 200,
+      "bytes": 18625615
+    },
+    {
+      "url": "https://arxiv.org/pdf/2608.00931v2",
+      "file": "library\\pdfs\\stipple2026.pdf",
+      "status": 200,
+      "bytes": 38448285
+    },
+    {
+      "url": "https://cvlab-kaist.github.io/LoP3R/",
+      "file": "library\\weekly_20261207\\lop3r-project.html",
+      "status": 200,
+      "bytes": 64221
+    },
+    {
+      "url": "https://arxiv.org/abs/2608.00931v2",
+      "file": "library\\weekly_20261207\\stipple-abs.html",
+      "status": 200,
+      "bytes": 39949
+    },
+    {
+      "url": "https://huggingface.co/api/datasets/genrobot2025/EgoDepth-Bench",
+      "file": "library\\weekly_20261207\\egodepth-api.json",
+      "status": 200,
+      "bytes": 203673
+    },
+    {
+      "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/raw/71f67b86653d6c2923ba331f771ac365667f2095/README.md",
+      "file": "library\\weekly_20261207\\egodepth-card.md",
+      "status": 200,
+      "bytes": 5742
+    }
+  ],
+  "paper_manuscript_license_links": {
+    "2608.00931": "http://arxiv.org/licenses/nonexclusive-distrib/1.0/"
+  },
+  "ego_starter_verification": {
+    "source_revision": "71f67b86653d6c2923ba331f771ac365667f2095",
+    "starter_sha256_verified": true,
+    "samples_checked": 12,
+    "sites_checked": 4,
+    "numeric_arrays_valid": true,
+    "samples": [
+      {
+        "token": "s_1cd28e972a09e7dc0c884264",
+        "site": "site_031",
+        "dtype": "float16",
+        "mask_dtype": "bool",
+        "shape": [
+          416,
+          512
+        ],
+        "valid_pixels": 111546,
+        "valid_z_min_m": 0.03271484375,
+        "valid_z_max_m": 0.9072265625
+      },
+      {
+        "token": "s_98eb0f2211f686593d89e385",
+        "site": "site_017",
+        "dtype": "float16",
+        "mask_dtype": "bool",
+        "shape": [
+          416,
+          512
+        ],
+        "valid_pixels": 147052,
+        "valid_z_min_m": 0.06414794921875,
+        "valid_z_max_m": 1.4169921875
+      },
+      {
+        "token": "s_252bc47f4bd378990aa8db92",
+        "site": "site_024",
+        "dtype": "float16",
+        "mask_dtype": "bool",
+        "shape": [
+          416,
+          512
+        ],
+        "valid_pixels": 150040,
+        "valid_z_min_m": 0.0606689453125,
+        "valid_z_max_m": 1.908203125
+      },
+      {
+        "token": "s_3edab8fce5e0a3dac51f1b1d",
+        "site": "site_024",
+        "dtype": "float16",
+        "mask_dtype": "bool",
+        "shape": [
+          416,
+          512
+        ],
+        "valid_pixels": 155388,
+        "valid_z_min_m": 0.096923828125,
+        "valid_z_max_m": 2.458984375
+      },
+      {
+        "token": "s_4ff27697a79e08f2a4760230",
+        "site": "site_025",
+        "dtype": "float16",
+        "mask_dtype": "bool",
+        "shape": [
+          416,
+          512
+        ],
+        "valid_pixels": 119353,
+        "valid_z_min_m": 0.10467529296875,
+        "valid_z_max_m": 4.4296875
+      },
+      {
+        "token": "s_4ddb4d57a47ee69968b2a15d",
+        "site": "site_031",
+        "dtype": "float16",
+        "mask_dtype": "bool",
+        "shape": [
+          416,
+          512
+        ],
+        "valid_pixels": 146841,
+        "valid_z_min_m": 0.06378173828125,
+        "valid_z_max_m": 2.271484375
+      },
+      {
+        "token": "s_4fbee7ded29d66c3007d2dd7",
+        "site": "site_024",
+        "dtype": "float16",
+        "mask_dtype": "bool",
+        "shape": [
+          416,
+          512
+        ],
+        "valid_pixels": 153078,
+        "valid_z_min_m": 0.060760498046875,
+        "valid_z_max_m": 2.970703125
+      },
+      {
+        "token": "s_954ddd74deaaa30fec86a22e",
+        "site": "site_031",
+        "dtype": "float16",
+        "mask_dtype": "bool",
+        "shape": [
+          416,
+          512
+        ],
+        "valid_pixels": 165459,
+        "valid_z_min_m": 0.053802490234375,
+        "valid_z_max_m": 2.2421875
+      },
+      {
+        "token": "s_02a78c34d7d39aa628ea01e5",
+        "site": "site_017",
+        "dtype": "float16",
+        "mask_dtype": "bool",
+        "shape": [
+          416,
+          512
+        ],
+        "valid_pixels": 153871,
+        "valid_z_min_m": 0.1439208984375,
+        "valid_z_max_m": 4.2109375
+      },
+      {
+        "token": "s_bfe291703be74a27439e6041",
+        "site": "site_017",
+        "dtype": "float16",
+        "mask_dtype": "bool",
+        "shape": [
+          416,
+          512
+        ],
+        "valid_pixels": 159910,
+        "valid_z_min_m": 0.06536865234375,
+        "valid_z_max_m": 2.94921875
+      },
+      {
+        "token": "s_85983a2ebb154b355a33179d",
+        "site": "site_025",
+        "dtype": "float16",
+        "mask_dtype": "bool",
+        "shape": [
+          416,
+          512
+        ],
+        "valid_pixels": 134321,
+        "valid_z_min_m": 0.059783935546875,
+        "valid_z_max_m": 4.46484375
+      },
+      {
+        "token": "s_eb2145370f319134f0261778",
+        "site": "site_025",
+        "dtype": "float16",
+        "mask_dtype": "bool",
+        "shape": [
+          416,
+          512
+        ],
+        "valid_pixels": 136880,
+        "valid_z_min_m": 0.103759765625,
+        "valid_z_max_m": 5.453125
+      }
+    ],
+    "limitations": "Only12 training anchors inspected; no full454.75GB download or benchmark/model execution."
+  },
+  "ego_shard_head": {
+    "status": 200,
+    "path": "downloads/shards/test/site_010/rec_0e69cf588d476da0-000.tar.zst",
+    "listed_compressed_bytes": 387624214,
+    "header_content_length": "387624214",
+    "payload_bytes_downloaded": 0
+  },
+  "mild_source_head": {
+    "sha": "464ed079588890385e6a0ff6f0ff3fd610f90b52",
+    "date": "2026-12-01T15:09:29Z",
+    "subject": "Check IMU gaps exactly before decoding sensor input"
+  },
+  "mild_tree_entry_count": 316,
+  "okvis_patch": {
+    "url": "https://github.com/ethz-mrl/OKVIS2-X/commit/f5eede2a728919511108caf7b0abe14ee1720af1",
+    "scope": "ROS2 real-time prediction applies accelerometer s_a; main ThreadedSlam scaling already existed; no local estimator build/run"
+  },
+  "limitations": [
+    "No estimator training, inference, SDK capture or accuracy benchmark reproduced.",
+    "EgoDepth:only6.53MB/12-training-anchor starter plus metadata and one shard HEAD checked; full454.75GB not downloaded/checksummed.",
+    "MILD:actual estimator/calibration components public, full benchmark/reference archives and frozen causal paper reproduction unconfirmed.",
+    "Stipple search-indexed repository returned404; author page CLI fetch failed; current code/license not inferred from old search snippets.",
+    "VIStream project web-reader access failed; retained as a full-interface/gauge/release audit candidate.",
+    "OmniRay model endpoint remains401; no permission bypass attempted."
+  ]
+}

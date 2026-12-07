@@ -394,6 +394,14 @@ Figure 2, PDF page 4. HoloRecon anchors Pi3 depths to sparse landmarks, verifies
 - Screenshot: [assets/papers/holorecon2026.webp](../site/assets/papers/holorecon2026.webp)
 - Local PDF SHA-256: `014ff6bddd528454a18e15ee374aafda8f56fd10237df241b09f8bc0da5bc7c7`
 
+## LoP3R
+
+Figure 2, PDF page 3. Original LoP3R overview: local perspective-view reconstruction, depth-ratio chunk alignment, panorama-node pose graph and loop chunks.
+
+- PDF: https://arxiv.org/pdf/2612.04356v1
+- Screenshot: [assets/papers/lop3r2026.webp](../site/assets/papers/lop3r2026.webp)
+- Local PDF SHA-256: `9cddffcd7b9fa7f7f240e4004e987068b3967f55c02b086648a84ad2cf3d7c7a`
+
 ## ODGS-SLAM
 
 Figure 1, PDF page 1. Panoramic tracking, keyframe management and spherical Gaussian mapping.
@@ -449,6 +457,14 @@ Figure 2, PDF page 4. Chunked panoramic reconstruction with yaw-robust retrieval
 - PDF: https://diglib7.eg.org/bitstreams/55a9089c-0201-403e-bd17-e58872d044fd/download
 - Screenshot: [assets/papers/panoloop2026.webp](../site/assets/papers/panoloop2026.webp)
 - Local PDF SHA-256: `afe4c6ca289ce4f28d31a5ef1e7635698f8d0e6ea51080a70edd1a2acfb353db`
+
+## Stipple
+
+Figure 2, PDF page 3. Original Stipple overview: VI tracker signals drive batched Gaussian mapping, stereo seeding and raw-fisheye vignette/exposure optimization.
+
+- PDF: https://arxiv.org/pdf/2608.00931v2
+- Screenshot: [assets/papers/stipple2026.webp](../site/assets/papers/stipple2026.webp)
+- Local PDF SHA-256: `8f8630f19518e36213cd500e9ae5021397b358051716b5da095b202d9ffcb2e9`
 
 ## S²D-FVO
 

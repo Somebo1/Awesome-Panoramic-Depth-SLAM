@@ -6,7 +6,7 @@ A curated index of **panoramic, fisheye and pinhole depth estimation, visual odo
 
 **[Explore the website →](https://somebo1.github.io/Awesome-Panoramic-Depth-SLAM/?lang=en)** · [Panoramic localization and mapping](https://somebo1.github.io/Awesome-Panoramic-Depth-SLAM/?collection=slam&category=panoramic&lang=en) · [Datasets](https://somebo1.github.io/Awesome-Panoramic-Depth-SLAM/?collection=datasets&category=all&lang=en) · [Full JSON](docs/data/catalog.json) · [CSV](docs/data/catalog.csv)
 
-Latest incremental literature-search cutoff: **2026-11-30**, with overlap from 2026-11-09; individual evidence dates remain separate. The atlas contains **127** records: **42** depth and geometry methods (29 include a panoramic pipeline, 20 have pinhole-input evidence), **41** SLAM / VO / VIO / localization methods (18 have explicit ERP input evidence), and **44** datasets (22 involve panoramic data or an explicit rendering or resampling protocol). Categories overlap. This is a manually verified index organized around research tasks, not a performance ranking or an exhaustive survey.
+Latest incremental literature-search cutoff: **2026-12-07**, with overlap from 2026-11-16; individual evidence dates remain separate. The atlas contains **129** records: **42** depth and geometry methods (29 include a panoramic pipeline, 20 have pinhole-input evidence), **43** SLAM / VO / VIO / localization methods (19 have explicit ERP input evidence), and **44** datasets (22 involve panoramic data or an explicit rendering or resampling protocol). Categories overlap. This is a manually verified index organized around research tasks, not a performance ranking or an exhaustive survey.
 
 ## Using the atlas
 
@@ -48,7 +48,7 @@ Dataset routes such as camera observations, reprojection, rendering and stitchin
 Keep these distinctions in mind:
 
 - **TartanAir V2** distinguishes the original perspective Z-depth from ray distance in customized fisheye or ERP views; the original paper year is not presented as the V2 release date. **Hilti 2026** includes 30 indoor floor sequences and reference trajectories from a LiDAR-inertial system. The released raw sequences do not include LiDAR, and reference poses do not imply dense depth ground truth. See the [source audit](references/tartanair_v2_hilti2026_sources.md).
-- **MILD**, associated with AprilVINS, introduces real X5 and Insight9 data and MILD-Sim. Robot-kinematic TCP references have a specific scope. The official site still states that data, code and further details will be released after paper acceptance; licensing, full splits and public downloads remain unverified. Preview videos and a restricted upload service do not establish open data access. See the [MILD source audit](references/mild_dataset_sources.md).
+- **MILD/AprilVINS** now publishes X5 capture/calibration, an offline tag-IMU optimizer and modified ROS1 backend source. Default output is body pose, not TCP; tag-assisted replay uses a whole-recording estimated map. Released components do not establish reproduction of the causal paper configuration. Complete benchmark/reference archives and dataset terms remain unconfirmed. See the [current audit](references/weekly_20261207_sources.md).
 - **UZH RPG Multi-FoV** provides synthetic urban and indoor scenes with perspective, fisheye and catadioptric models. Its `.depth` files store ray distance. A 360° catadioptric annular image is not a complete ERP, and the urban depth-file coverage limitation is recorded separately. The data license is CC BY-NC-SA 3.0. See the [format and source audit](references/rpg_fov_sources.md).
 - **360DVO Dataset** uses SfM pseudo ground truth. Real Pro depth in **ODGS-SLAM Dataset** is estimated from stereo, X4 has no depth, and synthetic subsets are listed separately. **PanoCARLA-Static** and the dynamic version do not share frame-by-frame poses. See the [weekly source audit](references/weekly_20261019_sources.md).
 - **PanoAir** still plans its official code release in the coming months. The authors' Drive links for data and calibration have not been unpacked or audited; a visible link does not establish a verified implementation, RTK file contents, or complete 6DoF reference coverage.
@@ -68,8 +68,8 @@ The canonical records are `source_data/datasets_depth.json` and `source_data/dat
 | Video and multi-view geometry references | PVDepth, Video Depth Anything, Depth Anything 3, VGGT, VGGT-Ω |
 | Pinhole depth and geometry baselines | Depth Anything V2, UniDepthV2, Metric3Dv2, Depth Pro, MoGe-2, MoGe-3, Marigold |
 | RGB-D completion and refinement | LingBot-Depth (MDM) |
-| Localization and mapping with ERP input | GOLD-SLAM, CoSphere-SLAM, DEFDVO, S²D-FVO, OpenVIO, stella_vslam, HoloRecon, OmniVLoc, 360VO, 360-VIO, 360DVO, PatchMatch-Stereo-Panorama, Cube-Splat, PanoLoop, 360ORB-SLAM, ODGS-SLAM, PanoGS-SLAM, PanoAir |
-| Fisheye, wide-FOV and inertial methods | sqrtVINS 360 (Hilti2026), S²D-FVO, DEX, OpenVIO, OpenVINS, ORB-SLAM3, Basalt, VINS-Fusion, OKVIS2/2-X, SVO Pro, OmniSLAM, LF-VISLAM, P2U-SLAM |
+| Localization and mapping with ERP input | LoP3R, GOLD-SLAM, CoSphere-SLAM, DEFDVO, S²D-FVO, OpenVIO, stella_vslam, HoloRecon, OmniVLoc, 360VO, 360-VIO, 360DVO, PatchMatch-Stereo-Panorama, Cube-Splat, PanoLoop, 360ORB-SLAM, ODGS-SLAM, PanoGS-SLAM, PanoAir |
+| Fisheye, wide-FOV and inertial methods | Stipple, sqrtVINS 360 (Hilti2026), S²D-FVO, DEX, OpenVIO, OpenVINS, ORB-SLAM3, Basalt, VINS-Fusion, OKVIS2/2-X, SVO Pro, OmniSLAM, LF-VISLAM, P2U-SLAM |
 | Learned VO and SLAM | DROID-SLAM, DPVO, DPV-SLAM, MASt3R-SLAM, DBA-Fusion, D3VO, CodeVIO |
 | RGB-D, neural implicit and Gaussian maps | SplaTAM, GO-SLAM, MonoGS, PanoSLAM |
 
@@ -106,7 +106,9 @@ DAC and UniDAC may appear in multiple categories because they document calibrate
 
 ## Update records and figure provenance
 
-All 83 methods include verified paper figures; previews for the 44 datasets are attributed separately.
+All 85 methods include verified paper figures; previews for the 44 datasets are attributed separately.
+
+The [2026-12-07 audit](references/weekly_20261207_sources.md) adds **LoP3R** long panoramic reconstruction and backfills **Stipple** raw-fisheye VI Gaussian mapping following its December3 v2 revision; both have original method figures. **EgoDepth-Bench** is now public: the6.53MB starter and12 real Z/mask arrays were checked, retaining estimated-reference provenance and moving to specialized priority; the full corpus was not downloaded. **AprilVINS** X5 calibration/capture and estimator components are partially released; the full MILD benchmark remains unconfirmed. **OKVIS2-X** fixes accelerometer scaling in real-time IMU prediction. Overlap starts November16, with61 existing repositories,95 arXiv identities and official data/model fronts checked; scale, polar coverage, causality, TCP frames and latency limits remain explicit.
 
 The [2026-11-30 audit](references/weekly_20261130_sources.md) adds **GOLD-SLAM, WHOLE and EgoDepth-Bench**, each with an individually inspected genuine preview. GOLD-SLAM fuses ERP/LiDAR/IMU, with estimator code pending. WHOLE publishes sensor inputs, excluding GT; paper pose references cover endpoints only. EgoDepth-Bench uses learned active-IR stereo camera2 Z references; numeric host401 leaves full access pending. **DEFDVO** source/weights released November26; camera-to-world export and ERP azimuth conventions are corrected. **Any3R v2** encoding/evaluation definitions and **CoSphere v2** author metadata update original records. Also updates **Holo360D** dataset CC BY-NC4.0 terms and **Hilti2026** registered DOI/assigned RA-L issue; GT provenance is unchanged. Overlap starts November9:60 existing repositories,93 arXiv identities and11 official Atom candidates reviewed; older revisions are not new models.
 

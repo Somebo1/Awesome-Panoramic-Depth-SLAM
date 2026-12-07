@@ -1,6 +1,6 @@
 # Official-source index
 
-Literature search cutoff 2026-11-30. Incremental method and dataset checks: 2026-11-30; earlier per-record review dates remain distinct. Per-record dates and ledgers describe review scope; no local reproduction is claimed.
+Literature search cutoff 2026-12-07. Incremental method and dataset checks: 2026-12-07; earlier per-record review dates remain distinct. Per-record dates and ledgers describe review scope; no local reproduction is claimed.
 
 ## Any3R (2026)
 
@@ -489,12 +489,19 @@ UniFuse: Unidirectional Fusion for 360° Panorama Depth Estimation
 
 Towards Accurate End-Effector Localization for UMI-Style Robotic Manipulation Teaching
 
-- Paper IV defines ray residuals, local tag layout and guarded output; V uses SE(3) without scale fitting. Official project footer confirms release after acceptance; public website backend is a pilot/template, not verified estimator source. No local estimator reproduction.
+- Original paper plus actual public Python pipeline, ROS1 estimator source and calibration/replay documentation reviewed. Release routes are distinguished from the paper method; no build, inference or accuracy reproduction.
 - https://arxiv.org/abs/2610.09857
 - https://arxiv.org/html/2610.09857v1
 - https://arxiv.org/pdf/2610.09857
 - https://mild-web.github.io/
-- https://github.com/mild-web/mild-web.github.io
+- https://github.com/Zjj587/MILD-AprilVINS
+- https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/README.md
+- https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/aprilvins/README.md
+- https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/aprilvins/pipeline.py
+- https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/ros1/README.md
+- https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/ros1/src/vins_estimator/src/estimator/estimator.cpp
+- https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/capture/x5/calibration/x5_1920/README.md
+- https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/LICENSE
 
 ## CoSphere-SLAM (2026)
 
@@ -545,6 +552,12 @@ EgoDepth-Bench: Benchmarking Metric Depth for Egocentric Manipulation
 - https://egodepth-bench.github.io/
 - https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md
 - https://github.com/Chris004869/EgoDepth-Bench
+- https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/README.md
+- https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/LICENSE
+- https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/release_manifest.json
+- https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/downloads/starter_manifest.json
+- https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/downloads/download_manifest.json
+- https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/metadata/calibrations.json
 - https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench
 
 ## GOLD-SLAM (2026)
@@ -599,12 +612,26 @@ HoloRecon: Incremental Reconstruction of Long-Range Panoramas with Global Consis
 - https://arxiv.org/pdf/2610.36876v1
 - https://zhuoxiaoli.github.io/HoloRecon_page/
 
+## LoP3R (2026)
+
+LoP3R: Long Sequence Panoramic 3D Reconstruction
+
+- https://arxiv.org/abs/2612.04356v1
+- https://arxiv.org/html/2612.04356v1
+- https://cvlab-kaist.github.io/LoP3R/
+- https://github.com/cvlab-kaist/LoP3R/tree/76771ecfa936d58eb6cc8db50cbdcb196cab4867
+- https://github.com/cvlab-kaist/LoP3R
+
 ## MILD / MILD-Sim (2026)
 
 Towards Accurate End-Effector Localization for UMI-Style Robotic Manipulation Teaching
 
 - https://mild-web.github.io/
 - https://arxiv.org/abs/2610.09857
+- https://github.com/Zjj587/MILD-AprilVINS
+- https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/capture/x5/calibration/x5_1920/README.md
+- https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/ros1/README.md
+- https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/README.md
 
 ## ODGS-SLAM (2026)
 
@@ -732,6 +759,13 @@ Spatial Foundry: A Multimodal Dataset for Spatial Intelligence
 - https://arxiv.org/html/2611.17318v1
 - https://ranolabs.com/Blog/spatial-foundry
 
+## Stipple (2026)
+
+Stipple: Real-Time Photometric 3DGS with Visual-Inertial SLAM
+
+- https://arxiv.org/abs/2608.00931v2
+- https://arxiv.org/html/2608.00931v2
+
 ## SynPano (2026)
 
 SynPano: A Synthetic Panoramic Dataset for SLAM
@@ -783,6 +817,7 @@ OKVIS2-X: Open Keyframe-Based Visual-Inertial SLAM Configurable With Dense Depth
 - https://arxiv.org/abs/2510.04612
 - https://github.com/ethz-mrl/OKVIS2-X
 - https://github.com/ethz-mrl/OKVIS2-X/commit/a246c7addc87840ed5e95e82e2d737b94e810711
+- https://github.com/ethz-mrl/OKVIS2-X/commit/f5eede2a728919511108caf7b0abe14ee1720af1
 
 ## Oxford Spires (2025)
 

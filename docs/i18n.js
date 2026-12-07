@@ -1653,5 +1653,152 @@
   zhRecords.any3r2026[3].push("本轮补查11月20日v2与11月23／27日README：射线角坐标同时用于旋转和绝对位置编码；Acc为Sim(3)＋ICP后最近邻重建误差，姿态AUC15／30取相对旋转与平移方向误差较大者，FIORD镜头为200度；移除论文Any3R*变体不代表新权重或新相机模式。原Figure3保持v1来源。");
   zhRecords.cosphereslam2026[3].push("本轮补查11月22日v2：作者末尾顺序改为Liang Li、Baoru Huang，并加通讯作者信息；全文差异未见算法或评测改变。官网估计器仍待发布，原Figure2保持v1来源。");
   summaries.any3r2026 = "Calibrated ray angles condition both rotary and absolute positional encodings, with solid-angle supervision, to fuse ERP, fisheye and pinhole views into relative range, points and poses. Calibration is required and global scale remains arbitrary.";
+  // Reviewed weekly methods and resource changes: 2026-12-07.
+  Object.assign(summaries, {
+  "lop3r2026": "A training-free long-ERP pipeline preserves one rigid camera center per panorama while depth-ratio chunk alignment, per-view pose edges and panoramic loop closures refine the global trajectory. Scale remains relative; poles and code-release limits are explicit.",
+  "stipple2026": "VI-SLAM keyframes, covisibility and loop corrections drive stereo-seeded Gaussian mapping with raw-fisheye exposure/vignette calibration. Known baselines and IMU constrain scale; dense-map insertion trails capture by seconds, and no ERP entry is verified."
+});
+  Object.assign(zhRecords, {
+  "lop3r2026": [
+    "有序长ERP RGB序列，用冻结几何Transformer重建短重叠窗口；不输入实测深度、IMU或运行位姿。",
+    "输出相机到世界的全景估计位姿、跨块尺度对齐的逐视图深度和点云，经回环及全局SE(3)图优化后仍保留全局相似变换歧义。",
+    "重叠预测深度比例只统一块间尺度；轨迹按Sim(3)对齐，绝对公制仍不可观。",
+    [
+      "完整ERP是主要外部输入，骨干只见透视切片不改变该入口；六个虚拟视图共心，不增加立体基线。",
+      "附录C.7分别评测双鱼眼提取六透视图和同步NAVER六透视相机；多相机属性指这些实物输入，未推断一般非中心／基线感知公制模型。",
+      "预测深度比例只把块统一到任意尺度；SE(3)优化和Sim(3)对齐评分不使推理成为公制。",
+      "明确排除天花板和地板极区，完整ERP输入不等于每个球面像素都有有效深度。",
+      "依赖冻结pi3／VGGT-Omega／DA3权重与Grounded-SAM2人体掩码；无需训练不等于无需权重或许可统一。",
+      "全局图与回环块使用重访窗口，运行表是完整序列成本，未证明因果实时；下游称Hilti为GT不改变其估计参考来源。",
+      "当前固定仓库树仅3个README／资源项，推理／评测代码与交互演示仍列待发布，未核实估计器许可。"
+    ]
+  ],
+  "stipple2026": [
+    "标定实物双目／多相机跟踪rig（2至N相机）与同步IMU；仅选定锚点内部估计稠密双目深度，不是输入实测RGB-D。",
+    "输出相机／rig估计轨迹、回环后关键帧位姿更新和增量高斯地图，可渲染外观／深度；稠密建图不反馈到CPU跟踪器。",
+    "标定实物基线与视觉惯性约束支持公制；Sim(3)／ICP对齐评分不独立证明未对齐绝对精度。",
+    [
+      "本轮因12月3日v2修订补录8月2日预印本，不冒充12月首次发表；旧标题为Real-Time Incremental Gaussian Splatting with Visual-Inertial Tracking，不重复arXiv身份。",
+      "明确原始KB4／RT8模型及EuRoC透视／鱼眼rig评测；实物多相机不是ERP虚拟切片，未核实完整ERP外部入口。",
+      "RootSLAM式VIO／mapper提供关键帧、共视、回环及在线PGBA，高斯跟随锚点修正，稠密地图不反馈到CPU跟踪器。",
+      "锚点深度由Fast-FoundationStereo预测，基线／IMU约束公制；Sim(3)渲染／ATE与ICP网格评测不等于独立未对齐测量精度。",
+      "主实时协议按采集节奏输入，录像结束即导出，但关键帧约4秒后才入图；额外60秒细化属于另一条件。",
+      "5.7ms VIO和3.95秒入图延迟的测量边界不同，不能拼成端到端帧率。",
+      "Brush训练器跨GPU厂商，不证明完整学习式双目流水线在所有非CUDA设备可用；第三方权重／后端另有条件。",
+      "未核实当前可用Stipple估计器／权重／许可；检索索引的仓库端点404，旧摘要含不匹配arXiv链接，不作为当前发布或合并其他论文依据。"
+    ]
+  ]
+});
+  Object.assign(specifications, {
+  "lop3r2026": {
+    "input": {
+      "frames": "有序长ERP RGB序列，用冻结几何Transformer重建短重叠窗口；不输入实测深度、IMU或运行位姿。",
+      "projection": "主要外部入口为完整ERP，内部切为六个共心透视视图；附录C.7另评测KITTI-360双鱼眼经透视提取，以及需标定旋转的NAVER六透视相机rig。",
+      "intrinsics": "已知ERP球面网格、虚拟视图内参与旋转；NAVER需标定旋转，鱼眼提取需匹配标定，并非任意镜头免标定。",
+      "resolution": "六个水平90度、偏航间隔60度视图；VGGT-Omega688×384、DA3504×280、pi3518×294。每块10时刻／60图，相邻重叠5时刻；排除天花板／地板极区。",
+      "extrinsics": "ERP虚拟视图共心且相对旋转固定；实物rig用标定旋转，未确立一般基线感知rig模型或由该基线恢复公制。",
+      "imu": "无需。",
+      "gravity": "未记录实测重力输入。",
+      "synchronization": "主入口是有序单相机ERP流；NAVER附录为硬件同步多相机，回环块用两次重访附近窗口并作全局细化。"
+    },
+    "output": {
+      "primary": "输出相机到世界的全景估计位姿、跨块尺度对齐的逐视图深度和点云，经回环及全局SE(3)图优化后仍保留全局相似变换歧义。",
+      "point_map": "选定冻结骨干的深度按优化位姿反投影，不是新训练的统一点图／深度预测头。",
+      "normal": "未记录独立法线头。",
+      "confidence": "骨干置信度筛选尺度估计像素，不是校准物理误差界。",
+      "camera_parameters": "估计位姿，虚拟几何及实物rig旋转需给定。",
+      "depth_convention": "骨干逐透视视图深度用于比例和反投影；论文未确立所有骨干统一的已发布ERP range／Z导出，需核对各适配器。点云仍为任意全局尺度且排除极区。",
+      "metric_status": "尺度不变／相对重建，比例对齐只统一块间尺度。",
+      "pose_output": "输出相机到世界估计轨迹，单个全景节点维持共心及固定旋转，保留全局相似变换歧义。",
+      "runtime": "附录C.6／表13统计选定序列完整重建、回环、尺度对齐和全局优化耗时；不是在线逐帧延迟或已验证端到端实时SLAM，本站未复现。"
+    }
+  },
+  "stipple2026": {
+    "input": {
+      "frames": "标定实物双目／多相机跟踪rig（2至N相机）与同步IMU；仅选定锚点内部估计稠密双目深度，不是输入实测RGB-D。",
+      "projection": "原始KB4鱼眼与RT8径向切向模型，论文评测EuRoC及鱼眼跟踪rig；未确立完整ERP／球面拼接入口。",
+      "intrinsics": "需逐相机投影、畸变和图像几何；在线优化暗角与逐图曝光，不是免标定相机模型。",
+      "resolution": "沿用数据集原图网格；批训练采用0.25／0.5／0.75图像金字塔，空闲细化用全分辨率，未核实统一公开API形状。",
+      "extrinsics": "双目深度及VI-SLAM需已知刚性相机基线和相机—IMU外参。",
+      "imu": "VIO与运动模糊估计需要。",
+      "gravity": "通过视觉惯性跟踪约束，仍有初始化／可观性条件。",
+      "synchronization": "需要多相机／IMU时序标定；跟踪与高斯建图异步，关键帧可能等数秒才入图。"
+    },
+    "output": {
+      "primary": "输出相机／rig估计轨迹、回环后关键帧位姿更新和增量高斯地图，可渲染外观／深度；稠密建图不反馈到CPU跟踪器。",
+      "point_map": "高斯均值／尺度表示场景，评测网格或点云是派生产品，不是独立预测头。",
+      "normal": "无独立法线头；各向异性正则不等于法线预测。",
+      "confidence": "共视、模糊拒绝与初始化概率指导建图，不是校准逐像素深度不确定性。",
+      "camera_parameters": "跟踪器估计位姿，建图器优化逐图亮度和逐相机暗角，空间标定需给定。",
+      "depth_convention": "Fast-FoundationStereo预测锚点双目深度，用于初始化及对期望渲染深度的逆深度／视差损失；论文未确立原始KB4／RT8渲染深度统一已发布的欧氏range或光轴Z导出，不能由鱼眼／损失名字推断。",
+      "metric_status": "已知双目基线与视觉惯性约束支持公制；对齐评测不独立验证未对齐绝对尺度。",
+      "pose_output": "输出视觉惯性相机／rig轨迹及回环／PGBA修正，公开轨迹文件的坐标系与导出格式未核实。",
+      "runtime": "作者Ryzen9 9950X＋RTX5060Ti16GB，5次运行；主协议录像结束即导出，不额外优化。图5平均VIO5.7ms，但关键帧采集至入图3.95秒（等待1.70＋批处理2.25），不是毫秒端到端稠密建图，本站未运行。"
+    }
+  }
+});
+  Object.assign(licenses, {
+  "lop3r2026": {
+    "code": "未核实已发布LoP3R估计器及其许可，README／图片不等于推理代码。",
+    "weights": "没有新训练LoP3R权重；pi3、VGGT-Omega、DA3及分割权重分别适用各自条款。"
+  },
+  "stipple2026": {
+    "code": "Stipple实现许可未核实，依赖开源不等于整套系统已发布或获得相同许可。",
+    "weights": "未核实Stipple训练权重；Fast-FoundationStereo等后端分别需要各自检查点和条款。"
+  }
+});
+  Object.assign(environments, {
+  "lop3r2026": "冻结几何Transformer、ERP投影、鲁棒尺度估计及LM／SE(3)图优化；未核实可安装推理／评测环境，本站未运行。",
+  "stipple2026": "CPU视觉惯性跟踪／在线PGBA、Brush高斯训练及Fast-FoundationStereo；论文平台Ryzen9 9950X／RTX5060Ti16GB。完整可安装项目环境未核实，本轮未运行。"
+});
+  families["training-free long-sequence panoramic reconstruction with pose-graph optimization"]="无需训练的长序列全景重建与位姿图优化";
+  families["tracker-driven visual-inertial Gaussian mapping with raw-camera photometric calibration"]="由跟踪器驱动并校准原始相机光度的视觉惯性高斯建图";
+  zhRecords.okvis2x2025[3].push("12月5日官方提交f5eede2在ROS2 Subscriber中，对实时realtimePredict／realtimePredictAndPublish之前的加速度作s_a逐分量缩放，修正以g为单位传感器的实时传播；ThreadedSlam主估计器此前已处理缩放，原始观测仍送入addImuMeasurement，不是新增ERP模式，也未独立验证ATE提升。");
+  // Actual AprilVINS components versus pending benchmark: 2026-12-07.
+  summaries.aprilvins2026 = "Tag-assisted fisheye VIO now has public X5 capture/calibration, an offline tag-IMU optimizer and ROS1 backend source. Default exports are body poses requiring TCP conversion; offline routes and the still-unverified MILD benchmark do not establish reproduction of the causal paper configuration.";
+  zhRecords.aprilvins2026 = [
+  "论文输入标定鱼眼与IMU及已知尺寸标记；公开X5路线接收两路1920×1920鱼眼和IMU，由当前录制估计标记布局，不输入GT。",
+  "论文body／TCP估计需标定转换；公开离线默认输出T_anchor_tag_body及标记地图，ROS1输出局部world或锚点地图下的机体位姿，TCP不是默认结果。",
+  "标定IMU和已知物理标记尺寸约束公制；论文TCP误差经SE(3)对齐且依赖设备、参考与同步条件。",
+  [
+    "已核实真实Python联合估计／pipeline、修改的VINS-Fisheye源码与X5标定／采集工具，不只是网页；固定12月1日提交含316个树项，本轮未运行。",
+    "默认python -m aprilvins是整段tag—IMU优化，不含自然特征VIO、固定时滞窗口或边缘化先验；ROS1另有这些后端组件。",
+    "文档tag辅助ROS回放使用完整录制估计的固定标记地图和视觉初值，不用GT或最终离线轨迹；属于离线集成路线，不等于论文因果配置已复现。",
+    "离线trajectory.tum为T_anchor_tag_body，时间是相对设备秒、平移米；需另作TCP转换，≤0.1秒采样、覆盖与收敛均不代表精度／吞吐。",
+    "流水线保留最后收敛阶段，首阶段不收敛即失败；reference／baseline变量指当前录制的视觉初值，不是独立GT。",
+    "公开X5标定及两小时IMU噪声报告；共享td不同于两次单镜头拟合延迟，ROS CPU的IMU权重为实测噪声100倍，须与物理标定区分。",
+    "定位检测边框0.108m不同于完整打印0.180m；论文SE(3)对齐误差仍需body到TCP、时钟对齐和独立执行参考。",
+    "完整86段MILD、仿真数值数据、机器人参考清单、冻结评测配置和数据许可仍未核实；公开软件／标定不等于发布独立深度／轨迹GT。"
+  ]
+];
+  specifications.aprilvins2026 = {
+  "input": {
+    "frames": "论文输入标定鱼眼与IMU及已知尺寸标记；公开X5路线接收两路1920×1920鱼眼和IMU，由当前录制估计标记布局，不输入GT。",
+    "projection": "公开原始未拼接双鱼眼，不是ERP；内部虚拟针孔平面用于标记PnP，不构成外部针孔估计器入口。",
+    "intrinsics": "公开POLYFISHEYE标定；tagCustom48h12定位用检测边框0.108m，与完整打印图案0.180m不同。",
+    "resolution": "X5参考未拼接3840×1920拆为两路1920×1920，名义图像30Hz／IMU500Hz，需检查实际速率与缺口；不代表所有基准录制模式。",
+    "extrinsics": "需body_T_cam和逐设备标定；默认导出IMU机体原点，TCP需给定T_body_tcp并显式相乘。",
+    "imu": "需要；公开预处理将角速度／加速度转为rad/s与m/s²。",
+    "gravity": "离线联合估计重力和偏置；论文VIO路线另有初始化／可观性条件。",
+    "synchronization": "相对SDK相机时钟，t_imu=t_image+td；共享td=-0.00886767s是流水线配置，不证明两镜头独立标定延迟相同。"
+  },
+  "output": {
+    "primary": "论文body／TCP估计需标定转换；公开离线默认输出T_anchor_tag_body及标记地图，ROS1输出局部world或锚点地图下的机体位姿，TCP不是默认结果。",
+    "point_map": "仅稀疏特征／标记，不是稠密深度或点图预测。",
+    "normal": "无法线预测。",
+    "confidence": "收敛／观测门控不等于校准逐像素不确定性或独立精度证书。",
+    "camera_parameters": "公开路线由图像／IMU估计机体状态和标记几何，空间相机／TCP标定需给定。",
+    "depth_convention": "稀疏几何和标记约束，不预测稠密range或光轴Z；硬件RGB-D名称不证明已发布深度GT。",
+    "metric_status": "标定IMU及已知物理标记尺寸约束公制，需有效观测及匹配评测。",
+    "pose_output": "导出估计机体到精化锚点标记的变换；T_anchor_tcp=T_anchor_body×T_body_tcp，不是独立真值。",
+    "runtime": "Python默认整段离线优化，节点间隔≤0.1秒不是10FPS处理；ROS1默认0.25倍回放和CPU隔帧配置也不是实测吞吐。本站未构建、调用SDK、采集或运行。"
+  }
+};
+  licenses.aprilvins2026 = {
+  "code": "AprilVINS及修改ROS1后端GPL-3.0；capture/x5工具／标定MIT；AprilTag检测器BSD-2-Clause；外部Insta360 CameraSDK需供应商授权，基准数据条款另列。",
+  "weights": "所述tag／VIO估计器不需学习权重；供应商SDK不是模型检查点。"
+};
+  environments.aprilvins2026 = "离线处理：Linux、Python3.8–3.11、CMake≥3.16及C检测器；可选ROS1后端：Ubuntu20.04／Noetic、C++14、Eigen3、OpenCV4、Ceres1.14。只有采集额外需要外部CameraSDK2.1.1.1 Linux x86_64；处理已有包不需要SDK，本站未安装／运行。";
+  families["fiducial-assisted fisheye VIO"]="标记辅助鱼眼视觉惯性定位";
   window.ATLAS_I18N = { ui, summaries, zhRecords, families, licenses, environments, specifications };
 })();

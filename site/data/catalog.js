@@ -1,5 +1,5 @@
 window.ATLAS_DATA = {
-  "updated": "2026-11-30",
+  "updated": "2026-12-07",
   "repoUrl": "https://github.com/Somebo1/Awesome-Panoramic-Depth-SLAM",
   "title": "Panoramic Depth Atlas",
   "description": "Panoramic, fisheye and wide-FOV depth estimation and SLAM literature.",
@@ -7020,9 +7020,10 @@ window.ATLAS_DATA = {
       "venue": "arXiv preprint 2610.09857v1, 7 October 2026; submitted to IEEE, acceptance not established",
       "authors": "Junjie Zhang; Deteng Zhang; Zhisong Xu; Bo Sun; Liuyang Li; Yihong Tian; Jie Yin",
       "institutions": "Chongqing University; Northwestern Polytechnical University; The University of Tokyo; Jiaxing University; Sichuan University; Beijing Institute of Technology; Shanghai Jiao Tong University",
-      "summary": "将鱼眼 VIO 与序列局部 AprilTag 几何结合，分别控制位姿先验接纳和联合状态导出，面向 UMI 近距离示教定位；代码与 MILD 数据待录用后发布。",
+      "summary": "标记辅助鱼眼视觉惯性定位；已公开X5标定／采集、离线tag-IMU和ROS1后端源码。公开默认导出为IMU机体位姿，需另转TCP；离线流程不等于论文因果配置已复现，完整MILD基准仍待核实。",
       "cameras": [
-        "fisheye"
+        "fisheye",
+        "multi"
       ],
       "scale": "metric",
       "scaleNote": "Metric constraints from calibrated IMU and known physical tag sizes; requires calibration, synchronization and suitable observations. Reported TCP error uses SE(3) alignment without scale fitting.",
@@ -7030,72 +7031,103 @@ window.ATLAS_DATA = {
       "metricStatus": "metric with calibrated IMU, known tag sizes and valid geometry; SE(3)-aligned evaluation",
       "depthType": "none",
       "outputs": [
-        "none",
-        "pose"
+        "camera_poses",
+        "tag_map"
       ],
       "pose": true,
-      "inputSummary": "Calibrated fisheye images and synchronized IMU; known AprilTag IDs and physical sizes; camera-body and TCP extrinsics. Sequence-local tag poses are estimated, without a pre-surveyed tag map.",
-      "outputSummary": "Visual-inertial body poses, velocity and IMU biases; guarded TCP trajectory after calibrated frame conversion; sequence-local fiducial geometry",
+      "inputSummary": "Paper: calibrated fisheye and IMU with known tag IDs/sizes. Public X5 routes accept dual1920x1920 fisheyes and IMU; fixed tag geometry is initialized from the current recording, without GT.",
+      "outputSummary": "Paper body/TCP estimates are conditional on calibrated frame conversion. Public offline runner exports T_anchor_tag_body plus optimized tag map; ROS1 exports body odometry in local world or anchor-map coordinates. TCP is not the default export.",
       "inputs": {
-        "requirements": "Calibrated fisheye images and synchronized IMU; known AprilTag IDs and physical sizes; camera-body and TCP extrinsics. Sequence-local tag poses are estimated, without a pre-surveyed tag map.",
-        "imu": true
+        "frames": "Paper: calibrated fisheye and IMU with known tag IDs/sizes. Public X5 routes accept dual1920x1920 fisheyes and IMU; fixed tag geometry is initialized from the current recording, without GT.",
+        "projection": "Released native unstitched dual fisheye, not ERP. Tag PnP uses an internal virtual pinhole plane; this is not an external pinhole estimator interface.",
+        "intrinsics": "Released POLYFISHEYE lens profiles; tagCustom48h12 detection border0.108m (full printed pattern0.180m is different). Known physical size supplies metric geometry.",
+        "resolution": "X5 reference profile splits unstitched3840x1920 into2x1920x1920, nominal30Hz images/500Hz IMU; delivered rates/gaps require checking. Reference profile is not every MILD recording.",
+        "extrinsics": "Known body_T_cam transforms and per-device calibration. Export is IMU/body origin; TCP requires calibrated T_body_tcp and explicit frame multiplication.",
+        "imu": "Required. Published processing converts raw sensor values to rad/s and m/s2.",
+        "gravity": "Offline joint estimator optimizes gravity/biases; paper VIO route has its own initialization/observability conditions.",
+        "synchronization": "Relative SDK camera clock, t_imu=t_image+td. Shared released td=-0.00886767s is a pipeline setting, not proof of identical independently calibrated lens delays."
       },
       "outputDetails": {
-        "primary": "Visual-inertial body poses, velocity and IMU biases; guarded TCP trajectory after calibrated frame conversion; sequence-local fiducial geometry",
+        "primary": "Paper body/TCP estimates are conditional on calibrated frame conversion. Public offline runner exports T_anchor_tag_body plus optimized tag map; ROS1 exports body odometry in local world or anchor-map coordinates. TCP is not the default export.",
+        "point_map": "Sparse features/tags, not dense depth or dense point-map prediction.",
+        "normal": "No normal prediction.",
+        "confidence": "Convergence/observation gates are not calibrated per-pixel uncertainty or an independent accuracy certificate.",
+        "camera_parameters": "Current public routes estimate body state and tag geometry from input images/IMU; spatial camera/TCP calibration is supplied.",
         "depth_convention": "Sparse geometric feature/tag constraints; no dense range or camera-axis Z-depth prediction",
         "metric_status": "metric with calibrated IMU, known tag sizes and valid geometry; SE(3)-aligned evaluation",
-        "pose_output": "Yes: guarded visual-inertial body and TCP trajectory; an exported sample requires an accepted joint solution",
-        "runtime": "Unknown: no comparable local measurement or verified full estimator release"
+        "pose_output": "Yes: estimated IMU/body trajectory. Public offline export maps body into the refined anchor-tag frame; TCP requires T_anchor_tcp=T_anchor_body*T_body_tcp. Not an independent ground-truth trajectory.",
+        "runtime": "Default Python route optimizes the complete recording offline; output node spacing<=0.1s is sampling, not10FPS processing. ROS1 guide defaults to0.25x replay and every-second-frame CPU profile; neither is measured end-to-end throughput. No local build, SDK use, device recording or estimator run."
       },
-      "codeStatus": "none",
-      "codeUrl": "",
+      "codeStatus": "partial",
+      "codeUrl": "https://github.com/Zjj587/MILD-AprilVINS",
       "paperUrl": "https://arxiv.org/abs/2610.09857",
       "projectUrl": "https://mild-web.github.io/",
       "weightsUrl": "",
-      "license": "Unknown: estimator and dataset release terms not yet verified; public paper and website do not establish a software license",
+      "license": {
+        "code": "GPL-3.0 AprilVINS and modified ROS1 VINS-Fisheye; MIT capture/x5 tools and calibration; BSD-2-Clause bundled AprilTag. External Insta360 CameraSDK has separate vendor approval/terms. Dataset distribution terms are separate.",
+        "weights": "No learned weights required for the described tag/VIO estimators; vendor SDK is not a model checkpoint."
+      },
       "evidence": [
-        "Paper IV defines ray residuals, local tag layout and guarded output; V uses SE(3) without scale fitting. Official project footer confirms release after acceptance; public website backend is a pilot/template, not verified estimator source. No local estimator reproduction.",
+        "Original paper plus actual public Python pipeline, ROS1 estimator source and calibration/replay documentation reviewed. Release routes are distinguished from the paper method; no build, inference or accuracy reproduction.",
         "https://arxiv.org/abs/2610.09857",
         "https://arxiv.org/html/2610.09857v1",
         "https://arxiv.org/pdf/2610.09857",
         "https://mild-web.github.io/",
-        "https://github.com/mild-web/mild-web.github.io"
+        "https://github.com/Zjj587/MILD-AprilVINS",
+        "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/README.md",
+        "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/aprilvins/README.md",
+        "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/aprilvins/pipeline.py",
+        "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/ros1/README.md",
+        "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/ros1/src/vins_estimator/src/estimator/estimator.cpp",
+        "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/capture/x5/calibration/x5_1920/README.md",
+        "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/LICENSE"
       ],
       "notes": [
-        "The paired MILD benchmark is announced; its dataset download, license and manifests remain pending acceptance.",
-        "The public X5 upload pilot requires an access key and processes offline; it is not evidence of an open-source estimator release.",
+        "Public release now includes actual Python joint-estimator/pipeline, modified VINS-Fisheye source and X5 calibration/capture tools, not only a website. Source tree316 entries and pinned December1 commit were inspected; no local estimator run.",
+        "Default python -m aprilvins is whole-recording tag-IMU optimization: no natural-feature VIO frontend, fixed-lag window or marginalization prior. ROS1 separately includes those backend components.",
+        "Documented tag-assisted ROS replay uses a fixed tag map and visual initialization estimated from the complete recording, not GT or the final offline trajectory. It is an offline integration route, not a reproduced causal paper configuration.",
+        "Offline trajectory.tum is T_anchor_tag_body with relative device seconds and meter translations; TCP=T_anchor_body*T_body_tcp must be supplied explicitly. Sample spacing<=0.1s, coverage and convergence are not accuracy/throughput measurements.",
+        "Pipeline keeps the last converged stage, fails if the first stage does not converge, and writes input/source provenance. Variables named reference/baseline are current-recording visual initialization, not independent reference truth.",
+        "X5 reference calibration and measured two-hour IMU noise are public. Shared td differs from the two independently fitted single-camera offsets; ROS CPU profile IMU weights are100x measured noise and are separate estimator settings.",
+        "Known tag detection border0.108m differs from full0.180m print pattern. Body/TCP extrinsics, clock alignment and independent executed TCP reference remain necessary for the paper SE(3)-aligned error claim.",
+        "Complete86-recording MILD benchmark, simulation numeric release, robot-reference manifests, frozen evaluation configuration and dataset license remain unverified. Public calibration/software does not release independent depth/trajectory GT.",
         "Close-range marker-assisted teaching; no established native ERP or global loop closure. TCP reference comes from robot kinematics/encoders, not independent motion capture. Millimeter SE(3)-aligned error is conditional on the tested AprilTag4 recordings and sequence-specific profiles; not an absolute precision guarantee.",
-        "Paper and public project available; code, datasets and evaluation manifests promised after acceptance, not released as verified artifacts"
+        "Public X5 capture/calibration, offline tag-IMU optimizer and modified ROS1 VINS-Fisheye source verified at464ed079588890385e6a0ff6f0ff3fd610f90b52. Partial paper/reproduction scope: default optimizer and documented tag-assisted ROS replay are offline; frozen paper configurations, complete MILD sensor/GT and evaluation manifests unverified."
       ],
-      "tags": [],
+      "tags": [
+        "camera_poses",
+        "tag_map"
+      ],
       "family": "fiducial-assisted fisheye VIO",
       "imu": true,
       "loopClosure": "Unknown: no global loop-closure module established by this paper",
       "nativePanoramic": false,
-      "sourceChecked": "2026-10-19",
+      "sourceChecked": "2026-12-07",
       "publiclyVerified": true,
-      "verificationLevel": "Official paper and public project reviewed; method figure visually inspected; estimator and data not locally reproduced",
-      "codeEntry": "Unknown",
-      "environment": "VINS-Fisheye sliding window plus AprilTag front end; installable implementation and dependency versions not released as verified artifacts",
+      "verificationLevel": "L2_original_paper_actual_public_estimator_components_and_calibration_review_no_local_run",
+      "codeEntry": "python -m aprilvins; aprilvins/pipeline.py; aprilvins/joint_estimator.py; ros1/prepare_run.py; ros1/src/vins_estimator/src/estimator/estimator.cpp; ros1/export_tum.py; capture/x5/prepare_input.py",
+      "environment": "Offline processing:Linux,Python3.8-3.11,CMake>=3.16 and bundled C AprilTag. Optional ROS1 backend:Ubuntu20.04/Noetic,C++14,Eigen3,OpenCV4,Ceres1.14. Capture only additionally needs external CameraSDK2.1.1.1 Linux x86_64; saved-package processing does not. Not installed/run locally.",
       "cameraSupport": [
         {
           "geometry": "fisheye",
           "route": "direct",
-          "availability": "documented",
+          "availability": "released",
           "note": {
-            "en": "Fisheye observations are documented; camera-specific calibration and valid image domains still apply.",
-            "zh": "文档明确包含鱼眼观测，仍需使用对应标定与有效成像区域。"
+            "en": "Published X5 routes take two calibrated native fisheyes and IMU. Whole-recording/offline tag-assisted replay differs from the paper causal mapping; no complete ERP or external pinhole entry.",
+            "zh": "公开X5入口为两路标定原始鱼眼与IMU；整段离线／tag辅助回放区别于论文因果建图，无完整ERP或外部针孔入口。"
           },
           "evidence": [
             "https://arxiv.org/abs/2610.09857",
             "https://arxiv.org/html/2610.09857v1",
-            "https://arxiv.org/pdf/2610.09857"
+            "https://arxiv.org/pdf/2610.09857",
+            "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/README.md",
+            "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/ros1/README.md"
           ]
         }
       ],
       "projectionSubtypes": [],
       "additionalSupport": [],
-      "cameraReview": "carried_forward_from_existing_source_review",
+      "cameraReview": "actual_public_X5_dual_fisheye_input_routes_partial_paper_scope_2026-12-07",
       "figure": {
         "thumbnail": "assets/papers/aprilvins2026-thumb.webp",
         "image": "assets/papers/aprilvins2026.webp",
@@ -7641,28 +7673,31 @@ window.ATLAS_DATA = {
         ]
       },
       "groundTruth": [
-        "Paper/SDK stereo-derived camera2 Z reference; full access unconfirmed",
-        "Static rig extrinsics, not trajectory GT"
+        "Estimated camera2 metric Z reference",
+        "Reference validity masks",
+        "Static camera-to-rig calibration, not trajectory GT"
       ],
       "groundTruthLabels": {
         "en": [
-          "Paper/SDK stereo-derived camera2 Z reference; full access unconfirmed",
-          "Static rig extrinsics, not trajectory GT"
+          "Estimated camera2 metric Z reference",
+          "Reference validity masks",
+          "Static camera-to-rig calibration, not trajectory GT"
         ],
         "zh": [
-          "论文／SDK双目重建相机2 Z参考，完整获取待核实",
-          "静态rig外参，不是轨迹GT"
+          "估计得到的相机2米制Z参考",
+          "参考有效性掩码",
+          "静态相机到rig标定，并非轨迹GT"
         ]
       },
-      "access": "restricted",
+      "access": "open",
       "homepageUrl": "https://egodepth-bench.github.io/",
       "paperUrl": "https://arxiv.org/abs/2611.30734v1",
       "downloadUrl": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench",
       "license": {
-        "en": "Official README/DATA.md declares dataset CC BY-SA4.0 and original SDK/evaluator Apache-2.0. Unauthenticated Hugging Face API/card returned401; actual archive access and matching terms remain unverified.",
-        "zh": "官方README／DATA.md声明数据CC BY-SA4.0、原SDK／评分器Apache-2.0；未认证Hugging Face API／数据卡返回401，实际压缩包获取和匹配条款待核实。"
+        "en": "Dataset and annotations:CC BY-SA4.0, verified in the official pinned LICENSE and card at71f67b86653d6c2923ba331f771ac365667f2095. Original SDK/evaluator code declares Apache-2.0 separately. Public ungated access verified; third-party model terms are separate.",
+        "zh": "已核实固定版本官方LICENSE与数据卡，数据及标注采用CC BY-SA4.0；原SDK／评分器另声明Apache-2.0，第三方模型另有条款。已核实公开无门控获取。"
       },
-      "summary": "六路同步原始鱼眼用于真实操作深度评测，相机2米制Z参考来自学习式主动IR双目；完整数值获取未确认，作为待核实新资源。",
+      "summary": "六路同步原始鱼眼用于操作场景，相机2米制Z参考来自学习式主动IR双目；已核实公开下载，保留参考来源、有效性与评分覆盖。",
       "details": {
         "en": {
           "Scope and projection": "941233 synchronized timestamps,1155 recordings,37 physical sites and8.72hours with five participants. Double-sphere fisheye: camera2 about163deg horizontal/136deg vertical, over200deg diagonal. No full ERP product documented.",
@@ -7671,7 +7706,7 @@ window.ATLAS_DATA = {
           "Calibration and time": "Six RGB/five IR stereo modules share30Hz hardware triggering. Per-camera double-sphere parameters, original timestamps and static metric camera-to-rig transforms are documented. Rig extrinsics are not a moving trajectory GT.",
           "Splits and scoring": "Site-disjoint24/5/8 train/validation/test,609652/134637/196944 timestamps. Training anchors3Hz, validation/test1Hz;6574test anchors. Score0.25–2m reference support, pool pixels per site then weight sites equally, report coverage with error. Oracle target-depth alignment is a separate protocol.",
           "Physical validation": "Ball-bar spacing499.9903mm: median absolute spacing error1.27mm over1220 accepted reconstructions. This is a selected physical-validation test, not a universal per-pixel millimetre accuracy guarantee.",
-          "Release and access": "Public SDK/evaluator and interactive RGB-depth examples verified. DATA.md describes12-anchor starter and1195 full-release shards,454.75GB compressed; official Hugging Face API and raw card both returned401. No gate bypass, starter/full archive or numeric annotation payload fetched; complete coverage unconfirmed."
+          "Release and access": "Public ungated release verified December7 at71f67b86653d6c2923ba331f771ac365667f2095. All1195 compressed-shard paths are present in the2826-file inventory and their listed sizes sum to454745936224bytes. One387624214-byte test shard HEAD resolves200 with matching length. The6.53MB starter SHA256 matches, and all12 training anchors across4sites contain512x416 float16 Z and boolean valid masks. Full454.75GB corpus was not downloaded or checksum-verified; no benchmark/model executed. Prior401 describes the earlier observation, not current access."
         },
         "zh": {
           "范围与投影": "5位参与者，941233个同步时间戳、1155段、37个实体场所、8.72小时。双球鱼眼相机2水平约163度／垂直136度、对角超过200度；未记录完整ERP产品。",
@@ -7680,19 +7715,21 @@ window.ATLAS_DATA = {
           "标定与时间": "六路RGB／五组IR双目共用30Hz硬触发；提供逐相机双球参数、原始时间戳及静态米制相机到rig变换，rig外参不是运动轨迹GT。",
           "划分与评分": "场所互斥训练／验证／测试24／5／8个，对应609652／134637／196944时间戳。训练3Hz、验证测试1Hz锚点，测试6574个；在0.25–2m参考支持上评分，场所内汇总像素后场所等权，误差须带预测覆盖。真值对齐属于另一协议。",
           "物理验证": "球心距499.9903mm的球杆，1220次通过筛选的重建中位绝对间距误差1.27mm；只说明特定物理验证，不代表普遍逐像素毫米精度。",
-          "发布与获取": "已核实公开SDK／评分器及交互RGB—深度示例；DATA.md描述12锚点入门包及1195完整分片、压缩454.75GB，但官方HF API和原始数据卡均401。未绕过门控、未获取入门／完整包和数值标注，完整覆盖待核实。"
+          "发布与获取": "12月7日固定版本已核实公开无门控；2826文件索引包含全部1195个压缩分片，清单总计454745936224字节。一个387624214字节测试分片HEAD为200且长度匹配。6.53MB入门包SHA256一致，4场所12训练锚点均有512×416 float16 Z与布尔有效掩码。未下载／全量校验454.75GB数据，未跑模型或基准；此前401是旧观察，不是当前状态。"
         }
       },
       "notes": {
         "en": [
-          "Learned active-IR reconstruction and filtering are estimated reference provenance, not independent dense measured truth.",
-          "Static rig calibration, reference-depth oracle alignment and prediction coverage are distinct; full archive access is still unconfirmed.",
-          "Indoor manipulation scenes are documented in paper/site examples; the complete site-by-site environment inventory could not be inspected behind the numeric-data access limit. No additional outdoor scope is inferred."
+          "References remain learned active-IR stereo estimates, not independent dense laser truth. The ball-bar validation is not universal per-pixel accuracy.",
+          "Only12 training anchors and metadata/inventory plus one shard HEAD were checked; full-corpus checksums and model benchmarks were not executed.",
+          "All37 site records and24/5/8 splits were inspected. Environment groups and verified examples support indoor manipulation; no additional outdoor label is inferred.",
+          "Access changed from the previous observed401 to public200. Dataset revision timestamps do not establish when permissions changed or a new data-capture release date."
         ],
         "zh": [
-          "学习式主动IR重建和筛选属于估计参考来源，不是独立稠密实测真值。",
-          "静态rig标定、参考深度对齐和预测覆盖需区分；完整包获取仍待核实。",
-          "论文／官网示例明确室内操作场景；完整逐场所环境清单受数值访问限制未核实，不推断额外室外范围。"
+          "参考仍是学习式主动IR双目估计，不是独立稠密激光真值；球杆验证不代表普遍逐像素精度。",
+          "仅核验12训练锚点、元数据／索引和一个分片HEAD，未执行全量校验或模型基准。",
+          "已读37场所及24／5／8划分；环境分组和已核实例支持室内操作，不推断额外室外标签。",
+          "获取从此前观察到的401变为公开200；数据修订时间不证明权限何时变化或新的采集发布日期。"
         ]
       },
       "evidence": [
@@ -7713,15 +7750,41 @@ window.ATLAS_DATA = {
           "title": "Actual public SDK and license declarations"
         },
         {
+          "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/README.md",
+          "title": "Current public card, geometry and acquisition"
+        },
+        {
+          "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/LICENSE",
+          "title": "Actual dataset CC BY-SA4.0 license"
+        },
+        {
+          "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/release_manifest.json",
+          "title": "Actual numeric product and global counts"
+        },
+        {
+          "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/downloads/starter_manifest.json",
+          "title": "Checksum-verified12-anchor training starter"
+        },
+        {
+          "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/downloads/download_manifest.json",
+          "title": "Actual1195-shard inventory and SHA256 manifest"
+        },
+        {
+          "title": "Camera / annotation source",
+          "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/metadata/calibrations.json",
+          "checked": "2026-12-07"
+        },
+        {
+          "title": "Camera / annotation source",
           "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench",
-          "title": "Official data host; unauthenticated API/card401"
+          "checked": "2026-12-07"
         }
       ],
-      "checked": "2026-11-30",
+      "checked": "2026-12-07",
       "collection": "datasets",
       "localizedSummary": {
-        "en": "Six synchronized native fisheye views and camera2 metric Z references for real manipulation. References come from learned active-IR stereo; complete numeric access is unconfirmed, so this new resource remains pending.",
-        "zh": "六路同步原始鱼眼用于真实操作深度评测，相机2米制Z参考来自学习式主动IR双目；完整数值获取未确认，作为待核实新资源。"
+        "en": "Six synchronized native fisheye views with camera2 metric Z references for manipulation. Public download is verified; reference depth is reconstructed by learned active-IR stereo, with explicit validity and scoring coverage.",
+        "zh": "六路同步原始鱼眼用于操作场景，相机2米制Z参考来自学习式主动IR双目；已核实公开下载，保留参考来源、有效性与评分覆盖。"
       },
       "datasetDetails": {
         "en": {
@@ -7731,7 +7794,7 @@ window.ATLAS_DATA = {
           "Calibration and time": "Six RGB/five IR stereo modules share30Hz hardware triggering. Per-camera double-sphere parameters, original timestamps and static metric camera-to-rig transforms are documented. Rig extrinsics are not a moving trajectory GT.",
           "Splits and scoring": "Site-disjoint24/5/8 train/validation/test,609652/134637/196944 timestamps. Training anchors3Hz, validation/test1Hz;6574test anchors. Score0.25–2m reference support, pool pixels per site then weight sites equally, report coverage with error. Oracle target-depth alignment is a separate protocol.",
           "Physical validation": "Ball-bar spacing499.9903mm: median absolute spacing error1.27mm over1220 accepted reconstructions. This is a selected physical-validation test, not a universal per-pixel millimetre accuracy guarantee.",
-          "Release and access": "Public SDK/evaluator and interactive RGB-depth examples verified. DATA.md describes12-anchor starter and1195 full-release shards,454.75GB compressed; official Hugging Face API and raw card both returned401. No gate bypass, starter/full archive or numeric annotation payload fetched; complete coverage unconfirmed."
+          "Release and access": "Public ungated release verified December7 at71f67b86653d6c2923ba331f771ac365667f2095. All1195 compressed-shard paths are present in the2826-file inventory and their listed sizes sum to454745936224bytes. One387624214-byte test shard HEAD resolves200 with matching length. The6.53MB starter SHA256 matches, and all12 training anchors across4sites contain512x416 float16 Z and boolean valid masks. Full454.75GB corpus was not downloaded or checksum-verified; no benchmark/model executed. Prior401 describes the earlier observation, not current access."
         },
         "zh": {
           "范围与投影": "5位参与者，941233个同步时间戳、1155段、37个实体场所、8.72小时。双球鱼眼相机2水平约163度／垂直136度、对角超过200度；未记录完整ERP产品。",
@@ -7740,55 +7803,58 @@ window.ATLAS_DATA = {
           "标定与时间": "六路RGB／五组IR双目共用30Hz硬触发；提供逐相机双球参数、原始时间戳及静态米制相机到rig变换，rig外参不是运动轨迹GT。",
           "划分与评分": "场所互斥训练／验证／测试24／5／8个，对应609652／134637／196944时间戳。训练3Hz、验证测试1Hz锚点，测试6574个；在0.25–2m参考支持上评分，场所内汇总像素后场所等权，误差须带预测覆盖。真值对齐属于另一协议。",
           "物理验证": "球心距499.9903mm的球杆，1220次通过筛选的重建中位绝对间距误差1.27mm；只说明特定物理验证，不代表普遍逐像素毫米精度。",
-          "发布与获取": "已核实公开SDK／评分器及交互RGB—深度示例；DATA.md描述12锚点入门包及1195完整分片、压缩454.75GB，但官方HF API和原始数据卡均401。未绕过门控、未获取入门／完整包和数值标注，完整覆盖待核实。"
+          "发布与获取": "12月7日固定版本已核实公开无门控；2826文件索引包含全部1195个压缩分片，清单总计454745936224字节。一个387624214字节测试分片HEAD为200且长度匹配。6.53MB入门包SHA256一致，4场所12训练锚点均有512×416 float16 Z与布尔有效掩码。未下载／全量校验454.75GB数据，未跑模型或基准；此前401是旧观察，不是当前状态。"
         }
       },
       "datasetNotes": {
         "en": [
-          "Learned active-IR reconstruction and filtering are estimated reference provenance, not independent dense measured truth.",
-          "Static rig calibration, reference-depth oracle alignment and prediction coverage are distinct; full archive access is still unconfirmed.",
-          "Indoor manipulation scenes are documented in paper/site examples; the complete site-by-site environment inventory could not be inspected behind the numeric-data access limit. No additional outdoor scope is inferred."
+          "References remain learned active-IR stereo estimates, not independent dense laser truth. The ball-bar validation is not universal per-pixel accuracy.",
+          "Only12 training anchors and metadata/inventory plus one shard HEAD were checked; full-corpus checksums and model benchmarks were not executed.",
+          "All37 site records and24/5/8 splits were inspected. Environment groups and verified examples support indoor manipulation; no additional outdoor label is inferred.",
+          "Access changed from the previous observed401 to public200. Dataset revision timestamps do not establish when permissions changed or a new data-capture release date."
         ],
         "zh": [
-          "学习式主动IR重建和筛选属于估计参考来源，不是独立稠密实测真值。",
-          "静态rig标定、参考深度对齐和预测覆盖需区分；完整包获取仍待核实。",
-          "论文／官网示例明确室内操作场景；完整逐场所环境清单受数值访问限制未核实，不推断额外室外范围。"
+          "参考仍是学习式主动IR双目估计，不是独立稠密激光真值；球杆验证不代表普遍逐像素精度。",
+          "仅核验12训练锚点、元数据／索引和一个分片HEAD，未执行全量校验或模型基准。",
+          "已读37场所及24／5／8划分；环境分组和已核实例支持室内操作，不推断额外室外标签。",
+          "获取从此前观察到的401变为公开200；数据修订时间不证明权限何时变化或新的采集发布日期。"
         ]
       },
       "datasetLicense": {
-        "en": "Official README/DATA.md declares dataset CC BY-SA4.0 and original SDK/evaluator Apache-2.0. Unauthenticated Hugging Face API/card returned401; actual archive access and matching terms remain unverified.",
-        "zh": "官方README／DATA.md声明数据CC BY-SA4.0、原SDK／评分器Apache-2.0；未认证Hugging Face API／数据卡返回401，实际压缩包获取和匹配条款待核实。"
+        "en": "Dataset and annotations:CC BY-SA4.0, verified in the official pinned LICENSE and card at71f67b86653d6c2923ba331f771ac365667f2095. Original SDK/evaluator code declares Apache-2.0 separately. Public ungated access verified; third-party model terms are separate.",
+        "zh": "已核实固定版本官方LICENSE与数据卡，数据及标注采用CC BY-SA4.0；原SDK／评分器另声明Apache-2.0，第三方模型另有条款。已核实公开无门控获取。"
       },
-      "sourceChecked": "2026-11-30",
+      "sourceChecked": "2026-12-07",
       "aliases": [],
       "cameraSupport": [
         {
           "geometry": "fisheye",
           "route": "direct",
-          "availability": "documented",
+          "availability": "released",
           "note": {
-            "en": "Paper/SDK documents six native double-sphere fisheye views and physical baselines; full numeric acquisition unconfirmed. Wide diagonal FoV does not imply ERP.",
-            "zh": "论文／SDK明确六路具有物理基线的原始双球鱼眼；完整数值获取未确认，宽对角视场不等于ERP。"
+            "en": "Six native double-sphere fisheye RGB views and physical rig transforms are in the public release;12 numeric training anchors/calibration inspected. Wide diagonal FoV does not imply ERP.",
+            "zh": "公开发布含六路原始双球鱼眼RGB和实物rig变换；已检查12数值训练锚点及标定，宽对角视场不等于ERP。"
           },
           "evidence": [
             "https://arxiv.org/abs/2611.30734v1",
-            "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md"
+            "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md",
+            "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/metadata/calibrations.json"
           ]
         }
       ],
       "projectionSubtypes": [],
       "additionalSupport": [],
       "nativePanoramic": false,
-      "cameraReview": "focused_primary_source_review_2026-11-30",
+      "cameraReview": "actual_public_inventory_calibration_and12_numeric_samples_review_2026-12-07",
       "annotations": {
         "depth": {
-          "status": "unknown",
+          "status": "reference",
           "provenance": [
             "estimated"
           ],
           "note": {
-            "en": "Paper/SDK describes camera2 metric Z from learned active-IR stereo with consistency filtering (authors call it GT). Full numeric host returned401, so downloadable depth/mask coverage remains unconfirmed; source is estimated reference, not independent dense measured truth.",
-            "zh": "论文／SDK描述由学习式主动IR双目与一致性筛选生成相机2米制Z（作者称GT）；完整数值入口401，深度／掩码可获取覆盖待核实；来源是估计参考，不是独立稠密实测真值。"
+            "en": "Released camera2 metric optical-axis Z comes from learned active-IR stereo with consistency/visibility filtering. Public arrays/masks verified on12 training anchors; only camera2 and valid support, not every spherical pixel or independent dense measured truth. Full-corpus checksums not executed.",
+            "zh": "已发布相机2米制光轴Z来自学习式主动IR双目及一致性／可见性筛选；已核验12训练锚点数组／掩码。仅相机2有效支持，不是球面全像素或独立稠密实测真值，未做全量校验。"
           }
         },
         "trajectory": {
@@ -7802,20 +7868,22 @@ window.ATLAS_DATA = {
         "evidence": [
           "https://arxiv.org/abs/2611.30734v1",
           "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md",
-          "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench"
+          "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench",
+          "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/release_manifest.json",
+          "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/downloads/starter_manifest.json"
         ],
-        "checked": "2026-11-30"
+        "checked": "2026-12-07"
       },
       "curation": {
-        "tier": "pending",
-        "rank": 5,
+        "tier": "specialized",
+        "rank": 14,
         "scope": {
           "en": "Native fisheye metric depth and coverage in dynamic egocentric manipulation",
           "zh": "动态第一视角操作的原始鱼眼公制深度与覆盖"
         },
         "reason": {
-          "en": "New specialized resource with public SDK and genuine reference previews; complete numeric access unconfirmed after401. Keep learned-stereo provenance and target coverage explicit, after mature benchmarks.",
-          "zh": "新专项资源公开SDK和真实参考预览，但401后完整数值获取未确认；明确学习式双目来源与目标覆盖，排在成熟基准之后。"
+          "en": "Public numeric release and12 training anchors now verified, so it moves from pending to specialized. Learned-stereo reference provenance and camera2 coverage remain; it follows mature common benchmarks, not a citation/download/performance rank.",
+          "zh": "已核实公开数值发布与12训练锚点，由待核实转专项资源；保留学习式双目来源和相机2覆盖，排在成熟常用基准后，不是引用／下载／性能排名。"
         },
         "evidence": [
           {
@@ -7829,9 +7897,17 @@ window.ATLAS_DATA = {
           {
             "url": "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md",
             "title": "Official SDK geometry, split and acquisition contract"
+          },
+          {
+            "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/README.md",
+            "title": "Verified public release and reference contract"
+          },
+          {
+            "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/downloads/starter_manifest.json",
+            "title": "Actual sample verification source"
           }
         ],
-        "checked": "2026-11-30"
+        "checked": "2026-12-07"
       },
       "figure": {
         "thumbnail": "assets/datasets/ds_egodepth_bench-thumb.webp",
@@ -8809,6 +8885,197 @@ window.ATLAS_DATA = {
       }
     },
     {
+      "id": "lop3r2026",
+      "collection": "slam",
+      "name": "LoP3R",
+      "title": "LoP3R: Long Sequence Panoramic 3D Reconstruction",
+      "year": 2026,
+      "firstYear": 2026,
+      "yearConvention": "Formal publication year when identified; otherwise preprint/software year. Check venue/version notes.",
+      "venue": "arXiv2612.04356v1; submitted2026-12-02; no verified formal venue",
+      "authors": [
+        "Mungyeom Kim",
+        "Jahyeok Koo",
+        "Jongmin Lee",
+        "Honggyu An",
+        "Minkyeong Jeon",
+        "Jaeyeong Kim",
+        "Wonjun Seong",
+        "Hyeongbok Kim",
+        "Seungryong Kim"
+      ],
+      "institutions": [
+        "KAIST AI",
+        "AIWORKX"
+      ],
+      "summary": "将每张ERP绑定为一个全景位姿节点，以逐视图相对运动、重叠深度比例和全景回环优化长序列；内部透视切片共享光心，仍有全局尺度歧义且排除极区，实现待发布。",
+      "cameras": [
+        "panoramic",
+        "fisheye",
+        "perspective",
+        "wide",
+        "multi"
+      ],
+      "scale": "relative",
+      "scaleNote": "Relative reconstruction: overlapping predicted-depth ratios align chunk scales but do not observe absolute metric scale. Trajectory evaluation uses Sim(3) alignment; metre-valued ATE is not an unaligned metric guarantee.",
+      "aliases": [
+        "LoP3R",
+        "Long Sequence Panoramic Reconstruction",
+        "panoramic pose graph"
+      ],
+      "metricStatus": "scale_invariant",
+      "depthType": "points",
+      "outputs": [
+        "camera_poses",
+        "point_cloud",
+        "per_view_depth"
+      ],
+      "pose": true,
+      "inputSummary": "A long ordered ERP RGB sequence; short overlapping windows are reconstructed with frozen geometry transformers. No measured depth, IMU or deployment poses.",
+      "outputSummary": "Estimated camera-to-world panorama poses, scale-aligned per-view depth and reconstructed point clouds, with loops and global SE(3) pose-graph refinement; one global similarity gauge remains.",
+      "inputs": {
+        "frames": "A long ordered ERP RGB sequence; short overlapping windows are reconstructed with frozen geometry transformers. No measured depth, IMU or deployment poses.",
+        "projection": "Main external input is full ERP, internally projected into six co-centered perspective views. AppendixC.7 additionally evaluates two-fisheye KITTI-360 through perspective extraction and a six-perspective-camera NAVER rig with calibrated rotations.",
+        "intrinsics": "ERP spherical grid and known virtual rotations/intrinsics. Six-camera NAVER requires calibrated rotations; raw-fisheye extraction needs matching calibration. This is not calibration-free arbitrary-lens inference.",
+        "resolution": "Six90-degree horizontal views at60-degree yaw intervals; backbone resolutions688x384(VGGT-Omega),504x280(DA3),518x294(pi3). Chunks contain10 timesteps/60 images with5-timestep overlap. Polar ceiling/floor regions are excluded.",
+        "extrinsics": "Virtual views share one center and fixed rotations. Additional real rigs use calibrated camera rotations; paper does not establish a general baseline-aware rig model or metric scale from that baseline.",
+        "imu": "No",
+        "gravity": "No measured gravity input documented.",
+        "synchronization": "Main single-camera ERP sequence is ordered. NAVER appendix uses synchronized physical cameras; loop chunks use observations around both revisits and global refinement."
+      },
+      "outputDetails": {
+        "primary": "Estimated camera-to-world panorama poses, scale-aligned per-view depth and reconstructed point clouds, with loops and global SE(3) pose-graph refinement; one global similarity gauge remains.",
+        "point_map": "Depth predictions from the chosen frozen backbone are backprojected using optimized poses; no newly trained universal point-map or depth head.",
+        "normal": "No separate normal-output head documented.",
+        "confidence": "Backbone confidence selects scale-estimation pixels; not a calibrated physical error bound.",
+        "camera_parameters": "Poses are estimated; virtual camera geometry and real-rig rotations are supplied.",
+        "depth_convention": "Backbones predict perspective-view depths used in ratios and backprojection. The paper does not establish one released full-ERP range/Z export convention across all backbones; verify each adapter. Point clouds retain arbitrary global scale, and polar regions are excluded.",
+        "metric_status": "scale_invariant",
+        "pose_output": "Yes: estimated camera-to-world panoramic trajectory, up to one global similarity; per-panorama graph nodes maintain shared-center/fixed-rotation structure.",
+        "runtime": "AppendixC.6/Table13 reports complete reconstruction, loop, scale-alignment and global-optimization time on selected sequences. These offline sequence costs are not online frame latency or demonstrated end-to-end real-time SLAM. No local timing/accuracy reproduction."
+      },
+      "codeStatus": "none",
+      "codeUrl": "https://github.com/cvlab-kaist/LoP3R",
+      "paperUrl": "https://arxiv.org/abs/2612.04356v1",
+      "projectUrl": "https://cvlab-kaist.github.io/LoP3R/",
+      "weightsUrl": "",
+      "license": {
+        "code": "No released LoP3R estimator license verified; public README/assets are not inference code.",
+        "weights": "No newly trained LoP3R checkpoint; third-party pi3,VGGT-Omega,DA3 and segmentation weights retain their own terms."
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2612.04356v1",
+        "https://arxiv.org/html/2612.04356v1",
+        "https://cvlab-kaist.github.io/LoP3R/",
+        "https://github.com/cvlab-kaist/LoP3R/tree/76771ecfa936d58eb6cc8db50cbdcb196cab4867",
+        "https://github.com/cvlab-kaist/LoP3R"
+      ],
+      "notes": [
+        "Full ERP is the main external input, even though the frozen backbone sees perspective crops. The six co-centered virtual views create no stereo baseline.",
+        "AppendixC.7 separately evaluates six perspective views extracted from two KITTI-360 fisheyes and a synchronized six-perspective-camera NAVER rig. The multi-camera attribute refers to these physical inputs, not virtual ERP faces. No general noncentral/baseline-aware metric model is inferred.",
+        "Predicted-depth ratios place chunks in a common arbitrary scale; SE(3) graph optimization and Sim(3)-aligned evaluation do not make inference metric.",
+        "Ceiling/floor polar regions are explicitly excluded. Full ERP input therefore does not imply a valid dense depth prediction for every spherical pixel.",
+        "Uses frozen pi3,VGGT-Omega or DA3 checkpoints plus Grounded-SAM2 human masks. Training-free does not mean weight-free or one common checkpoint/license.",
+        "Global graph optimization and loop chunks require revisits/windows; runtime tables are complete-sequence costs, not demonstrated causal real-time tracking. Hilti pose references remain estimated; downstream paper GT terminology does not change dataset provenance.",
+        "Current repository tree76771ecfa936d58eb6cc8db50cbdcb196cab4867 has three README/asset entries. Inference/evaluation scripts and interactive demo are explicitly unchecked future work. No estimator source/license verified.",
+        "Paper/project public; actual inference/evaluation source and Hugging Face demo coming soon as checked2026-12-07."
+      ],
+      "tags": [
+        "ERP",
+        "long-sequence",
+        "relative-scale",
+        "pose-graph",
+        "loop-closure",
+        "training-free",
+        "camera_poses",
+        "point_cloud",
+        "per_view_depth"
+      ],
+      "family": "training-free long-sequence panoramic reconstruction with pose-graph optimization",
+      "imu": false,
+      "loopClosure": true,
+      "nativePanoramic": true,
+      "sourceChecked": "2026-12-07",
+      "publiclyVerified": true,
+      "verificationLevel": "L2_original_paper_and_visible_release_review_no_local_estimator_run",
+      "codeEntry": "No estimator entry released; README checklist promises inference/evaluation code.",
+      "environment": "Paper uses frozen geometry transformers, ERP projection, robust scale estimation and Levenberg-Marquardt SE(3) graph optimization. No installable inference/evaluation environment verified; no local run.",
+      "cameraSupport": [
+        {
+          "geometry": "panoramic",
+          "route": "direct",
+          "availability": "paper",
+          "note": {
+            "en": "Main complete ERP entry; perspective crops are internal, with polar depth excluded.",
+            "zh": "主要入口为完整ERP，透视切片在内部生成，深度排除极区。"
+          },
+          "evidence": [
+            "https://arxiv.org/abs/2612.04356v1",
+            "https://cvlab-kaist.github.io/LoP3R/"
+          ]
+        },
+        {
+          "geometry": "fisheye",
+          "route": "reprojected",
+          "availability": "paper",
+          "note": {
+            "en": "AppendixC.7 evaluates two KITTI-360 fisheyes through six perspective views; no standalone raw-fisheye backbone or released loader verified.",
+            "zh": "附录C.7将KITTI-360双鱼眼提为六透视图评测，未核实独立原始鱼眼骨干或已发布加载器。"
+          },
+          "evidence": [
+            "https://arxiv.org/abs/2612.04356v1"
+          ]
+        },
+        {
+          "geometry": "perspective",
+          "route": "direct",
+          "availability": "paper",
+          "note": {
+            "en": "AppendixC.7 explicitly evaluates a synchronized six-perspective-camera NAVER rig with calibrated rotations.",
+            "zh": "附录C.7明确评测需标定旋转的同步NAVER六透视相机rig。"
+          },
+          "evidence": [
+            "https://arxiv.org/abs/2612.04356v1"
+          ]
+        }
+      ],
+      "projectionSubtypes": [],
+      "additionalSupport": [],
+      "cameraReview": "focused_primary_paper_and_visible_release_review_2026-12-07",
+      "figure": {
+        "image": "assets/papers/lop3r2026.webp",
+        "thumbnail": "assets/papers/lop3r2026-thumb.webp",
+        "paperUrl": "https://arxiv.org/pdf/2612.04356v1",
+        "sourcePageUrl": "https://arxiv.org/abs/2612.04356v1",
+        "sourceType": "paper-pdf",
+        "page": 3,
+        "figureLabel": "Figure 2",
+        "caption": {
+          "en": "Original LoP3R overview: local perspective-view reconstruction, depth-ratio chunk alignment, panorama-node pose graph and loop chunks.",
+          "zh": "LoP3R原总览：局部透视重建、深度比例块对齐、全景节点位姿图与回环块。"
+        },
+        "credit": {
+          "en": "Source: Mungyeom Kim et al., original Figure2, PDF page3; cropped/resized for literature review.",
+          "zh": "来源：Mungyeom Kim等，PDF第3页原Figure2；为文献介绍裁剪缩放。"
+        },
+        "kind": "method",
+        "verified": true,
+        "cropBox": [
+          57,
+          72,
+          554,
+          203
+        ],
+        "pdfSha256": "9cddffcd7b9fa7f7f240e4004e987068b3967f55c02b086648a84ad2cf3d7c7a",
+        "imageSha256": "2fa52d1c46550e728e840b6d4ff0be665edef1728dd58ac474577b0079c9766a",
+        "originalCaption": "Figure 2: Overall pipeline of LoP3R.",
+        "sourceLicense": "Original authors; see the versioned arXiv manuscript license. Implementation/checkpoint rights are separate. No blanket software reuse permission is inferred.",
+        "reviewedAt": "2026-12-07",
+        "selectionNotes": "Original complete page and final WebP/thumbnail individually viewed; all method branches and labels retained.",
+        "verification": "Complete PDF page, final crop and thumbnail inspected for method identity, bounds, readable content and source attribution."
+      }
+    },
+    {
       "id": "ds_mild2026",
       "name": "MILD / MILD-Sim",
       "title": "Towards Accurate End-Effector Localization for UMI-Style Robotic Manipulation Teaching",
@@ -8872,40 +9139,42 @@ window.ATLAS_DATA = {
       "access": "unknown",
       "homepageUrl": "https://mild-web.github.io/",
       "paperUrl": "https://arxiv.org/abs/2610.09857",
-      "downloadUrl": "https://mild-web.github.io/",
+      "downloadUrl": "https://github.com/Zjj587/MILD-AprilVINS",
       "license": {
-        "en": "A dataset reuse license is not specified on the public project page or in the paper. Dataset, code and evaluation-manifest release is announced for acceptance; the paper's arXiv license does not establish a dataset license.",
-        "zh": "公开项目页与论文尚未明确数据集再利用许可。数据、代码与评测清单计划于论文录用后发布；论文的 arXiv 许可不能视为数据集许可。"
+        "en": "Full MILD benchmark data license remains unverified. Public capture/x5 source/calibration is MIT, AprilVINS/ROS1 code GPL-3.0 and detector BSD-2-Clause; these do not establish distribution terms for the86 sensor/robot-reference recordings or MILD-Sim data.",
+        "zh": "完整MILD基准数据许可仍未核实。公开capture/x5源码／标定为MIT、AprilVINS／ROS1代码GPL-3.0、检测器BSD-2-Clause；这些不确定86段传感器／机器人参考及MILD-Sim的数据分发条款。"
       },
-      "summary": "面向近距离操作定位的已公布基准：包含 Insta360 X5 与 Insight9 的 86 段真实录制、实际执行的机器人 TCP 参考轨迹，以及 Isaac Sim 仿真子集；完整数据待论文录用后发布。",
+      "summary": "已介绍86段真实操作录制及仿真子集；X5标定／采集和处理代码已公开，完整传感器／机器人参考基准包与数据条款仍待核实。",
       "details": {
         "en": {
           "Scope and coverage": "Real-world subset: 86 sensor recordings, comprising 67 Insta360 X5 and 19 Insight9 recordings across 15 repeated tabletop tasks on an AGIbot G2. The paper also lists nine MILD-Sim task entries; these are not nine additional real sensor recordings.",
-          "Imaging and inputs": "X5 provides dual-fisheye observations and inertial measurements; Insight9 is described as a stereo/RGB-D sensing route. MILD-Sim uses Isaac Sim, with simulated fisheye stereo and RGB views shown on the project page. A raw ERP panorama release, exact lens FoV, resolutions and sampling rates are not established by the public release description.",
+          "Imaging and inputs": "X5 routes now publish POLYFISHEYE profiles for unstitched3840x1920 video split into2x1920x1920, nominal30Hz images/500Hz IMU. This reference mode is not a verified manifest for every benchmark recording. Insight9/simulation descriptions remain distinct; no ERP dataset release established.",
           "Reference provenance": "Each real execution has its own end-effector/TCP reference derived from logged robot kinematics and encoder feedback. It is not an external motion-capture reference or an AprilTag-surveyed global trajectory; residual robot-state, extrinsic-calibration and timing uncertainty remains.",
-          "Calibration and synchronization": "The paper describes calibration assets for converting camera or visual-inertial estimates to the robot TCP frame. A downloadable manifest of sensor transforms, clock alignment and synchronization specifications is not yet available. Project comparison clips align separate recordings by normalized reference-trajectory progress, which does not establish hardware synchronization between devices.",
+          "Calibration and synchronization": "X5 MIT calibration files and source Kalibr/Allan reports are public. body_T_cam maps camera to IMU; shared td=-0.00886767s means t_imu=t_image+td, not identical per-lens calibration delays. Measured IMU noise and estimator weight inflation are separate. Robot body-to-TCP and full benchmark clock/reference manifests remain unverified.",
           "Scenes and evaluation": "Plain, textured/tablecloth, ArUco and AprilTag workspaces isolate feature scarcity, occlusion and marker-layout effects. Known marker IDs and sizes do not imply pre-surveyed marker poses. Evaluate SE(3)-aligned TCP-relative APE together with time completion and continuity, using each recording's executed reference rather than a shared command trajectory.",
           "Simulation and depth": "MILD-Sim supplies controlled robot/object/trajectory states and manipulation replay studies. Public descriptions do not establish a downloadable dense image-depth ground-truth release, depth convention, validity masks or a depth-estimation split; RGB-D hardware naming alone does not establish those annotations.",
-          "Release and splits": "As checked on 2026-10-19, the paper and project page announce code, datasets and evaluation manifests upon acceptance. A complete public data-download endpoint, official train/validation/test split and dataset license are not confirmed. The restricted trajectory-upload pilot is an evaluation interface rather than a dataset download."
+          "Release and splits": "Repository now exposes capture/calibration, offline tag-IMU and modified ROS1 source. Its316-entry tree has no benchmark sensor bags or robot-reference TUM archives. Full86-recording/MILD-Sim numeric data, train/test split and evaluation manifests remain unverified. Exported estimated body trajectories are not benchmark reference release."
         },
         "zh": {
           "范围与规模": "真实子集由 AGIbot G2 执行 15 项重复桌面任务，录制 86 段传感器序列，其中 Insta360 X5 为 67 段、Insight9 为 19 段。论文另列 9 项 MILD-Sim 任务条目，不应将其理解为另外 9 段真实传感器录制。",
-          "成像与输入": "X5 提供双鱼眼观测和惯性测量；Insight9 被描述为双目/RGB-D 感知路线。MILD-Sim 使用 Isaac Sim，项目页展示仿真鱼眼双目和 RGB 视图。公开发布说明尚未确认原始 ERP 全景数据、准确单镜头视场角、分辨率与采样率。",
+          "成像与输入": "X5现公开未拼接3840×1920分为2×1920×1920的POLYFISHEYE配置，名义图像30Hz／IMU500Hz；这是参考模式，不是每段基准的已核实清单。Insight9与仿真说明仍分开，未确立ERP数据发布。",
           "参考轨迹来源": "每次真实执行均有独立的末端执行器/TCP 参考，由机器人运动学日志与编码器反馈得到。它不是外部动作捕捉真值，也不是经全局测量的 AprilTag 轨迹；仍包含机器人状态、外参标定与同步的残余不确定性。",
-          "标定与同步": "论文描述了将相机或视觉惯性估计转换到机器人 TCP 坐标系的标定资产。传感器变换、时钟对齐和同步规格的可下载清单尚未公开。项目页的跨设备对比片段按参考轨迹的归一化进度对齐，不能据此推断设备之间硬件同步。",
+          "标定与同步": "X5 MIT标定及Kalibr／Allan来源报告已公开，body_T_cam将相机变到IMU；共享td=-0.00886767s采用t_imu=t_image+td，不代表两个镜头各自延迟相同。实测噪声与估计器权重膨胀分开；机器人机体到TCP及完整基准时钟／参考清单仍未核实。",
           "场景与评测": "无标记、纹理桌布、ArUco 与 AprilTag 工作区用于区分特征稀缺、遮挡和标记布局影响。已知标记 ID 与尺寸不代表已测量标记全局位姿。以各次执行自己的参考轨迹进行 SE(3) 对齐的 TCP 相对 APE 评测，并同时考察时间完成率与连续性，而不是共用指令轨迹。",
           "仿真与深度": "MILD-Sim 提供可观测的机器人、物体与轨迹状态及操作回放研究。公开说明尚未确认可下载的稠密图像深度真值、深度定义、有效掩码或深度估计划分；不能仅凭 RGB-D 硬件名称推断这些标注已发布。",
-          "发布与划分": "截至 2026-10-19，论文和项目页仍声明代码、数据集与评测清单于录用后发布。完整公开下载入口、官方训练/验证/测试划分及数据许可尚未确认。受限轨迹上传试点是评测接口，不是数据集下载入口。"
+          "发布与划分": "仓库现公开采集／标定、离线tag-IMU及修改的ROS1源码；316项树未见基准传感器bag或机器人参考TUM包。完整86段／MILD-Sim数值数据、训练测试划分及评测清单仍未核实；估计机体轨迹导出不等于基准参考发布。"
         }
       },
       "notes": {
         "en": [
           "Relevant to fisheye/wide-FoV visual-inertial localization for UMI-style manipulation; full-sphere ERP support is not inferred from the Insta360 product name.",
-          "Public video excerpts and upload-duration limits do not specify the complete dataset's sequence durations."
+          "Public video excerpts and upload-duration limits do not specify the complete dataset's sequence durations.",
+          "Software/calibration release does not upgrade benchmark GT availability. Default estimated body/anchor output requires separate body-to-TCP conversion and independent robot reference for accuracy evaluation."
         ],
         "zh": [
           "适用于 UMI 式操作的鱼眼/广视场视觉惯性定位研究；不从 Insta360 产品名称推断原生完整球面 ERP 支持。",
-          "公开展示片段与上传时长限制不代表完整数据集的序列时长。"
+          "公开展示片段与上传时长限制不代表完整数据集的序列时长。",
+          "软件／标定发布不提升基准GT可获取状态；默认估计机体／锚点输出需另作机体到TCP转换，并用独立机器人参考评估精度。"
         ]
       },
       "evidence": [
@@ -8916,70 +9185,90 @@ window.ATLAS_DATA = {
         {
           "url": "https://arxiv.org/abs/2610.09857",
           "title": "MILD and AprilVINS paper, arXiv 2610.09857v1, Sections III and V"
+        },
+        {
+          "url": "https://github.com/Zjj587/MILD-AprilVINS",
+          "title": "Actual public software/calibration release; full benchmark archives unconfirmed"
+        },
+        {
+          "url": "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/capture/x5/calibration/x5_1920/README.md",
+          "title": "Actual reference calibration and time conventions"
+        },
+        {
+          "url": "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/ros1/README.md",
+          "title": "Offline integration and body/TCP distinction"
+        },
+        {
+          "title": "Camera / annotation source",
+          "url": "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/README.md",
+          "checked": "2026-12-07"
         }
       ],
-      "checked": "2026-10-19",
+      "checked": "2026-12-07",
       "authors": "Junjie Zhang; Deteng Zhang; Zhisong Xu; Bo Sun; Liuyang Li; Yihong Tian; Jie Yin",
       "venue": "arXiv preprint 2610.09857v1, 7 October 2026; submitted to IEEE, acceptance not established",
       "collection": "datasets",
       "localizedSummary": {
-        "en": "Announced close-range manipulation-localization benchmark: 86 real recordings with Insta360 X5 and Insight9, executed robot TCP references, and an Isaac Sim companion subset. Full data release is pending acceptance.",
-        "zh": "面向近距离操作定位的已公布基准：包含 Insta360 X5 与 Insight9 的 86 段真实录制、实际执行的机器人 TCP 参考轨迹，以及 Isaac Sim 仿真子集；完整数据待论文录用后发布。"
+        "en": "Announced86-recording real manipulation benchmark with simulated companion. X5 calibration/capture and processing code are now public; complete benchmark sensor/robot-reference archives and dataset terms remain unconfirmed.",
+        "zh": "已介绍86段真实操作录制及仿真子集；X5标定／采集和处理代码已公开，完整传感器／机器人参考基准包与数据条款仍待核实。"
       },
       "datasetDetails": {
         "en": {
           "Scope and coverage": "Real-world subset: 86 sensor recordings, comprising 67 Insta360 X5 and 19 Insight9 recordings across 15 repeated tabletop tasks on an AGIbot G2. The paper also lists nine MILD-Sim task entries; these are not nine additional real sensor recordings.",
-          "Imaging and inputs": "X5 provides dual-fisheye observations and inertial measurements; Insight9 is described as a stereo/RGB-D sensing route. MILD-Sim uses Isaac Sim, with simulated fisheye stereo and RGB views shown on the project page. A raw ERP panorama release, exact lens FoV, resolutions and sampling rates are not established by the public release description.",
+          "Imaging and inputs": "X5 routes now publish POLYFISHEYE profiles for unstitched3840x1920 video split into2x1920x1920, nominal30Hz images/500Hz IMU. This reference mode is not a verified manifest for every benchmark recording. Insight9/simulation descriptions remain distinct; no ERP dataset release established.",
           "Reference provenance": "Each real execution has its own end-effector/TCP reference derived from logged robot kinematics and encoder feedback. It is not an external motion-capture reference or an AprilTag-surveyed global trajectory; residual robot-state, extrinsic-calibration and timing uncertainty remains.",
-          "Calibration and synchronization": "The paper describes calibration assets for converting camera or visual-inertial estimates to the robot TCP frame. A downloadable manifest of sensor transforms, clock alignment and synchronization specifications is not yet available. Project comparison clips align separate recordings by normalized reference-trajectory progress, which does not establish hardware synchronization between devices.",
+          "Calibration and synchronization": "X5 MIT calibration files and source Kalibr/Allan reports are public. body_T_cam maps camera to IMU; shared td=-0.00886767s means t_imu=t_image+td, not identical per-lens calibration delays. Measured IMU noise and estimator weight inflation are separate. Robot body-to-TCP and full benchmark clock/reference manifests remain unverified.",
           "Scenes and evaluation": "Plain, textured/tablecloth, ArUco and AprilTag workspaces isolate feature scarcity, occlusion and marker-layout effects. Known marker IDs and sizes do not imply pre-surveyed marker poses. Evaluate SE(3)-aligned TCP-relative APE together with time completion and continuity, using each recording's executed reference rather than a shared command trajectory.",
           "Simulation and depth": "MILD-Sim supplies controlled robot/object/trajectory states and manipulation replay studies. Public descriptions do not establish a downloadable dense image-depth ground-truth release, depth convention, validity masks or a depth-estimation split; RGB-D hardware naming alone does not establish those annotations.",
-          "Release and splits": "As checked on 2026-10-19, the paper and project page announce code, datasets and evaluation manifests upon acceptance. A complete public data-download endpoint, official train/validation/test split and dataset license are not confirmed. The restricted trajectory-upload pilot is an evaluation interface rather than a dataset download."
+          "Release and splits": "Repository now exposes capture/calibration, offline tag-IMU and modified ROS1 source. Its316-entry tree has no benchmark sensor bags or robot-reference TUM archives. Full86-recording/MILD-Sim numeric data, train/test split and evaluation manifests remain unverified. Exported estimated body trajectories are not benchmark reference release."
         },
         "zh": {
           "范围与规模": "真实子集由 AGIbot G2 执行 15 项重复桌面任务，录制 86 段传感器序列，其中 Insta360 X5 为 67 段、Insight9 为 19 段。论文另列 9 项 MILD-Sim 任务条目，不应将其理解为另外 9 段真实传感器录制。",
-          "成像与输入": "X5 提供双鱼眼观测和惯性测量；Insight9 被描述为双目/RGB-D 感知路线。MILD-Sim 使用 Isaac Sim，项目页展示仿真鱼眼双目和 RGB 视图。公开发布说明尚未确认原始 ERP 全景数据、准确单镜头视场角、分辨率与采样率。",
+          "成像与输入": "X5现公开未拼接3840×1920分为2×1920×1920的POLYFISHEYE配置，名义图像30Hz／IMU500Hz；这是参考模式，不是每段基准的已核实清单。Insight9与仿真说明仍分开，未确立ERP数据发布。",
           "参考轨迹来源": "每次真实执行均有独立的末端执行器/TCP 参考，由机器人运动学日志与编码器反馈得到。它不是外部动作捕捉真值，也不是经全局测量的 AprilTag 轨迹；仍包含机器人状态、外参标定与同步的残余不确定性。",
-          "标定与同步": "论文描述了将相机或视觉惯性估计转换到机器人 TCP 坐标系的标定资产。传感器变换、时钟对齐和同步规格的可下载清单尚未公开。项目页的跨设备对比片段按参考轨迹的归一化进度对齐，不能据此推断设备之间硬件同步。",
+          "标定与同步": "X5 MIT标定及Kalibr／Allan来源报告已公开，body_T_cam将相机变到IMU；共享td=-0.00886767s采用t_imu=t_image+td，不代表两个镜头各自延迟相同。实测噪声与估计器权重膨胀分开；机器人机体到TCP及完整基准时钟／参考清单仍未核实。",
           "场景与评测": "无标记、纹理桌布、ArUco 与 AprilTag 工作区用于区分特征稀缺、遮挡和标记布局影响。已知标记 ID 与尺寸不代表已测量标记全局位姿。以各次执行自己的参考轨迹进行 SE(3) 对齐的 TCP 相对 APE 评测，并同时考察时间完成率与连续性，而不是共用指令轨迹。",
           "仿真与深度": "MILD-Sim 提供可观测的机器人、物体与轨迹状态及操作回放研究。公开说明尚未确认可下载的稠密图像深度真值、深度定义、有效掩码或深度估计划分；不能仅凭 RGB-D 硬件名称推断这些标注已发布。",
-          "发布与划分": "截至 2026-10-19，论文和项目页仍声明代码、数据集与评测清单于录用后发布。完整公开下载入口、官方训练/验证/测试划分及数据许可尚未确认。受限轨迹上传试点是评测接口，不是数据集下载入口。"
+          "发布与划分": "仓库现公开采集／标定、离线tag-IMU及修改的ROS1源码；316项树未见基准传感器bag或机器人参考TUM包。完整86段／MILD-Sim数值数据、训练测试划分及评测清单仍未核实；估计机体轨迹导出不等于基准参考发布。"
         }
       },
       "datasetNotes": {
         "en": [
           "Relevant to fisheye/wide-FoV visual-inertial localization for UMI-style manipulation; full-sphere ERP support is not inferred from the Insta360 product name.",
-          "Public video excerpts and upload-duration limits do not specify the complete dataset's sequence durations."
+          "Public video excerpts and upload-duration limits do not specify the complete dataset's sequence durations.",
+          "Software/calibration release does not upgrade benchmark GT availability. Default estimated body/anchor output requires separate body-to-TCP conversion and independent robot reference for accuracy evaluation."
         ],
         "zh": [
           "适用于 UMI 式操作的鱼眼/广视场视觉惯性定位研究；不从 Insta360 产品名称推断原生完整球面 ERP 支持。",
-          "公开展示片段与上传时长限制不代表完整数据集的序列时长。"
+          "公开展示片段与上传时长限制不代表完整数据集的序列时长。",
+          "软件／标定发布不提升基准GT可获取状态；默认估计机体／锚点输出需另作机体到TCP转换，并用独立机器人参考评估精度。"
         ]
       },
       "datasetLicense": {
-        "en": "A dataset reuse license is not specified on the public project page or in the paper. Dataset, code and evaluation-manifest release is announced for acceptance; the paper's arXiv license does not establish a dataset license.",
-        "zh": "公开项目页与论文尚未明确数据集再利用许可。数据、代码与评测清单计划于论文录用后发布；论文的 arXiv 许可不能视为数据集许可。"
+        "en": "Full MILD benchmark data license remains unverified. Public capture/x5 source/calibration is MIT, AprilVINS/ROS1 code GPL-3.0 and detector BSD-2-Clause; these do not establish distribution terms for the86 sensor/robot-reference recordings or MILD-Sim data.",
+        "zh": "完整MILD基准数据许可仍未核实。公开capture/x5源码／标定为MIT、AprilVINS／ROS1代码GPL-3.0、检测器BSD-2-Clause；这些不确定86段传感器／机器人参考及MILD-Sim的数据分发条款。"
       },
-      "sourceChecked": "2026-10-19",
+      "sourceChecked": "2026-12-07",
       "cameraSupport": [
         {
           "geometry": "fisheye",
           "route": "direct",
           "availability": "announced",
           "note": {
-            "en": "Real X5 and simulated fisheye routes are described, but the dataset release is announced for acceptance; no raw ERP release is established.",
-            "zh": "描述真实X5和仿真鱼眼路线，但数据仍计划录用后发布；未确立原始ERP发布。"
+            "en": "X5 calibration/software is released, but complete real/sim benchmark image archives remain unconfirmed. Fisheye benchmark availability is still announced, not an ERP release.",
+            "zh": "X5标定／软件已发布，但完整真实／仿真基准图像包仍未核实；鱼眼基准可获取性仍为已宣布，不是ERP发布。"
           },
           "evidence": [
             "https://mild-web.github.io/",
-            "https://arxiv.org/abs/2610.09857"
+            "https://arxiv.org/abs/2610.09857",
+            "https://github.com/Zjj587/MILD-AprilVINS"
           ]
         }
       ],
       "projectionSubtypes": [],
       "additionalSupport": [],
       "nativePanoramic": false,
-      "cameraReview": "carried_forward_from_existing_source_review",
+      "cameraReview": "public_calibration_and_tools_without_verified_benchmark_image_release_2026-12-07",
       "annotations": {
         "depth": {
           "status": "unknown",
@@ -8996,15 +9285,16 @@ window.ATLAS_DATA = {
             "rendered"
           ],
           "note": {
-            "en": "Real TCP references from logged robot kinematics and simulation states are announced; dataset and manifests remain pending release, so availability is unconfirmed.",
-            "zh": "已声明由机器人运动学日志生成真实 TCP 参考及仿真状态，但数据与清单仍待发布，可获取性尚未确认。"
+            "en": "Robot-kinematic TCP and simulated references remain announced/unconfirmed as benchmark archives. New public processing exports estimated body poses, not independent GT or automatic TCP.",
+            "zh": "机器人运动学TCP及仿真参考的基准文件仍待核实；新公开处理流程导出估计机体位姿，不是独立GT或自动TCP。"
           }
         },
         "evidence": [
           "https://mild-web.github.io/",
-          "https://arxiv.org/abs/2610.09857"
+          "https://arxiv.org/abs/2610.09857",
+          "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/README.md"
         ],
-        "checked": "2026-10-20"
+        "checked": "2026-12-07"
       },
       "curation": {
         "tier": "pending",
@@ -9014,16 +9304,20 @@ window.ATLAS_DATA = {
           "en": "UMI teaching localization"
         },
         "reason": {
-          "zh": "论文已介绍，完整数据、代码及评测清单仍待录用后发布。",
-          "en": "Announced benchmark; complete data, code and evaluation manifests await acceptance."
+          "en": "Public X5 calibration and estimator components are useful, but full benchmark sensor/reference archives, evaluation manifests and dataset terms remain unconfirmed; keep pending after mature available benchmarks.",
+          "zh": "X5标定和估计器组件已公开，但完整基准传感器／参考、评测清单和数据条款仍未核实，继续作为待核实资源排在成熟可获取基准之后。"
         },
         "evidence": [
           {
             "url": "https://mild-web.github.io/",
             "title": "Official dataset protocol and release documentation"
+          },
+          {
+            "url": "https://github.com/Zjj587/MILD-AprilVINS",
+            "title": "Scope of current software/calibration release"
           }
         ],
-        "checked": "2026-10-20"
+        "checked": "2026-12-07"
       },
       "figure": {
         "image": "assets/datasets/ds_mild2026.webp",
@@ -11579,6 +11873,175 @@ window.ATLAS_DATA = {
       }
     },
     {
+      "id": "stipple2026",
+      "collection": "slam",
+      "name": "Stipple",
+      "title": "Stipple: Real-Time Photometric 3DGS with Visual-Inertial SLAM",
+      "year": 2026,
+      "firstYear": 2026,
+      "yearConvention": "Formal publication year when identified; otherwise preprint/software year. Check venue/version notes.",
+      "venue": "arXiv2608.00931v2; original2026-08-02, revised2026-12-03; no verified archival proceedings for this revision",
+      "authors": [
+        "Kilian Northoff",
+        "Mateo de Mayo",
+        "Daniel Cremers"
+      ],
+      "institutions": [
+        "Technical University of Munich",
+        "Munich Center for Machine Learning"
+      ],
+      "summary": "由视觉惯性跟踪的关键帧、共视和回环驱动增量高斯建图，结合双目深度初始化与原始鱼眼曝光／暗角优化；输入为标定实物多相机与IMU，不是ERP深度模型，建图存在秒级滞后。",
+      "cameras": [
+        "fisheye",
+        "perspective",
+        "wide",
+        "multi"
+      ],
+      "scale": "metric",
+      "scaleNote": "Metric constraints come from known stereo baseline and visual-inertial tracking. Reported evaluation aligns training poses/maps by Sim(3), and mesh evaluation also uses ICP; these aligned scores do not independently verify unaligned absolute-scale accuracy.",
+      "aliases": [
+        "Stipple",
+        "Real-Time Incremental Gaussian Splatting with Visual-Inertial Tracking",
+        "3DGS"
+      ],
+      "metricStatus": "metric_stereo_inertial",
+      "depthType": "unknown",
+      "outputs": [
+        "camera_poses",
+        "gaussian_map",
+        "rendered_depth"
+      ],
+      "pose": true,
+      "inputSummary": "A calibrated physical stereo/multi-camera tracking rig (2-N cameras) and synchronized IMU. Dense stereo predictions are computed for selected anchor frames, not supplied measured RGB-D input.",
+      "outputSummary": "Estimated rig/camera trajectory, loop-corrected keyframe pose updates and an incremental Gaussian map with rendered appearance/depth. Mapping does not feed dense geometry back into the CPU tracker.",
+      "inputs": {
+        "frames": "A calibrated physical stereo/multi-camera tracking rig (2-N cameras) and synchronized IMU. Dense stereo predictions are computed for selected anchor frames, not supplied measured RGB-D input.",
+        "projection": "Raw KB4 fisheye and RT8 radial-tangential camera models; paper evaluates EuRoC and fisheye tracking rigs. No complete ERP or stitched spherical input is established.",
+        "intrinsics": "Known per-camera projection/distortion and image geometry. Vignette and per-image exposure are optimized, not a calibration-free camera model.",
+        "resolution": "Uses dataset-native sensor grids. Batch bursts train over0.25/0.5/0.75 image scales and idle refinement uses full resolution; no single released universal input shape verified.",
+        "extrinsics": "Known rigid camera-camera baseline and camera-IMU transforms required for stereo depth and VI-SLAM.",
+        "imu": "Required by the VIO tracker and motion-blur estimation.",
+        "gravity": "Constrained through the visual-inertial tracker, subject to observability/initialization.",
+        "synchronization": "Requires calibrated multi-camera/IMU timing. Tracker and Gaussian mapping run asynchronously; new keyframes can wait seconds before map insertion."
+      },
+      "outputDetails": {
+        "primary": "Estimated rig/camera trajectory, loop-corrected keyframe pose updates and an incremental Gaussian map with rendered appearance/depth. Mapping does not feed dense geometry back into the CPU tracker.",
+        "point_map": "Gaussian primitive means/scales encode the scene; meshes/point clouds used in evaluation are derived products, not an independent prediction head.",
+        "normal": "No independent normal-output head; anisotropy regularization is not a normal predictor.",
+        "confidence": "Tracker covisibility, blur rejection and seeding probabilities guide mapping, not calibrated per-pixel depth uncertainty.",
+        "camera_parameters": "Tracker estimates poses; trainer optimizes per-image brightness and per-camera vignette. Spatial sensor calibration is supplied.",
+        "depth_convention": "Fast-FoundationStereo predicts dense stereo depth for seeding and an inverse-depth/disparity loss against expected rendered depth. The reviewed paper does not establish a released unified Euclidean-range versus optical-axis-Z export convention for raw KB4/RT8 rendered depth; do not infer it from fisheye geometry or loss names.",
+        "metric_status": "metric_stereo_inertial",
+        "pose_output": "Yes: visual-inertial estimated rig/camera trajectory and loop/PGBA keyframe corrections; exact public pose-file frame/export format not verified.",
+        "runtime": "Authors use Ryzen9 9950X and RTX5060Ti16GB, five runs. Causal evaluation exports at recording end without extra optimization. Figure5 profiles mean VIO latency5.7ms but capture-to-map keyframe latency3.95s (waiting1.70s+batch2.25s); this is not millisecond end-to-end dense mapping. No local reproduction."
+      },
+      "codeStatus": "none",
+      "codeUrl": "",
+      "paperUrl": "https://arxiv.org/abs/2608.00931v2",
+      "projectUrl": "",
+      "weightsUrl": "",
+      "license": {
+        "code": "Stipple implementation license unverified; named open-source dependencies do not establish a license/release for this full system.",
+        "weights": "No Stipple-trained checkpoint verified. Fast-FoundationStereo or other stereo backends require their own checkpoints and terms."
+      },
+      "evidence": [
+        "https://arxiv.org/abs/2608.00931v2",
+        "https://arxiv.org/html/2608.00931v2"
+      ],
+      "notes": [
+        "Backfill prompted by the December3 v2 revision of an August2 preprint, not a newly first-published December method. Earlier title: Real-Time Incremental Gaussian Splatting with Visual-Inertial Tracking. Do not duplicate the same arXiv identity.",
+        "Raw KB4 and RT8 camera models are explicit; EuRoC perspective and fisheye-rig evaluations support the two input categories. Physical stereo/multi-camera is not a virtual ERP cubemap; no external full-ERP interface verified.",
+        "RootSLAM-style VIO/mapper supplies keyframes, covisibility, loop closure and online pose-graph BA. Gaussians follow anchor pose corrections; dense mapping is not fed back into the CPU tracker.",
+        "Fast-FoundationStereo supplies predicted anchor depth. Baseline/IMU constrain metric scale, but Sim(3)-aligned rendering/ATE and ICP-aligned mesh comparisons are not independent unaligned metrology.",
+        "Real-time protocol paces frames at capture time and exports when recording ends, while keyframes enter the map about4seconds after capture. Optional additional60second refinement is a separate condition.",
+        "Paper reports5.7ms VIO versus3.95s keyframe-to-map latency in the profiled aggregate. These different boundaries must not be combined into an end-to-end frame rate.",
+        "Brush trainer is GPU-vendor agnostic, but this does not independently verify the complete learned-stereo pipeline on every non-CUDA GPU. Third-party backends and weights retain their own requirements.",
+        "No current official Stipple estimator implementation/checkpoint/license verified. A search-indexed repository endpoint returned404; old snippets contain a mismatched arXiv link and are not used to assert current release or merge another paper identity.",
+        "Original v2 manuscript public; no verified current Stipple estimator source or checkpoint as checked2026-12-07."
+      ],
+      "tags": [
+        "fisheye",
+        "stereo",
+        "IMU",
+        "Gaussian-mapping",
+        "online-photometric-calibration",
+        "loop-closure",
+        "camera_poses",
+        "gaussian_map",
+        "rendered_depth"
+      ],
+      "family": "tracker-driven visual-inertial Gaussian mapping with raw-camera photometric calibration",
+      "imu": true,
+      "loopClosure": true,
+      "nativePanoramic": false,
+      "sourceChecked": "2026-12-07",
+      "publiclyVerified": true,
+      "verificationLevel": "L2_original_paper_and_visible_release_review_no_local_estimator_run",
+      "codeEntry": "No verified released Stipple estimator entry; paper method/dependency identities only.",
+      "environment": "Paper uses CPU visual-inertial tracking/online PGBA, Brush-based Gaussian training and Fast-FoundationStereo; measured configuration Ryzen9 9950X/RTX5060Ti16GB. Full installable project environment not verified; no run.",
+      "cameraSupport": [
+        {
+          "geometry": "fisheye",
+          "route": "direct",
+          "availability": "paper",
+          "note": {
+            "en": "Paper explicitly trains on raw KB4 fisheye tracking views; known lens/rig calibration required, no ERP inference claimed.",
+            "zh": "论文明确在原始KB4鱼眼跟踪图上训练建图，需镜头／rig标定，不推断ERP入口。"
+          },
+          "evidence": [
+            "https://arxiv.org/abs/2608.00931v2"
+          ]
+        },
+        {
+          "geometry": "perspective",
+          "route": "direct",
+          "availability": "paper",
+          "note": {
+            "en": "RT8 radial-tangential model and raw EuRoC perspective-camera evaluation are explicit; this is a calibrated physical stereo input.",
+            "zh": "明确RT8模型及原始EuRoC透视评测，属于已标定实物双目输入。"
+          },
+          "evidence": [
+            "https://arxiv.org/abs/2608.00931v2"
+          ]
+        }
+      ],
+      "projectionSubtypes": [],
+      "additionalSupport": [],
+      "cameraReview": "focused_primary_paper_and_visible_release_review_2026-12-07",
+      "figure": {
+        "image": "assets/papers/stipple2026.webp",
+        "thumbnail": "assets/papers/stipple2026-thumb.webp",
+        "paperUrl": "https://arxiv.org/pdf/2608.00931v2",
+        "sourcePageUrl": "https://arxiv.org/abs/2608.00931v2",
+        "sourceType": "paper-pdf",
+        "page": 3,
+        "figureLabel": "Figure 2",
+        "caption": {
+          "en": "Original Stipple overview: VI tracker signals drive batched Gaussian mapping, stereo seeding and raw-fisheye vignette/exposure optimization.",
+          "zh": "Stipple原总览：视觉惯性跟踪信号驱动分批高斯建图、双目初始化及原始鱼眼暗角／曝光优化。"
+        },
+        "credit": {
+          "en": "Source: Kilian Northoff et al., original Figure2, v2 PDF page3; cropped/resized for literature review.",
+          "zh": "来源：Kilian Northoff等，v2 PDF第3页原Figure2；为文献介绍裁剪缩放。"
+        },
+        "kind": "method",
+        "verified": true,
+        "cropBox": [
+          57,
+          71,
+          554,
+          272
+        ],
+        "pdfSha256": "8f8630f19518e36213cd500e9ae5021397b358051716b5da095b202d9ffcb2e9",
+        "imageSha256": "ed4f1fb86bdd9034532d866303c20a60b5ce62fd95c6ce11a2b80da922d9dc50",
+        "originalCaption": "Figure 2. Overview of Stipple.",
+        "sourceLicense": "Original authors; see the versioned arXiv manuscript license. Implementation/checkpoint rights are separate. No blanket software reuse permission is inferred.",
+        "reviewedAt": "2026-12-07",
+        "selectionNotes": "Original complete page and final WebP/thumbnail individually viewed; all method branches and labels retained.",
+        "verification": "Complete PDF page, final crop and thumbnail inspected for method identity, bounds, readable content and source attribution."
+      }
+    },
+    {
       "id": "ds_synpano",
       "name": "SynPano",
       "title": "SynPano: A Synthetic Panoramic Dataset for SLAM",
@@ -12599,10 +13062,12 @@ window.ATLAS_DATA = {
         "Official README provides T-RO citation/DOI, depth-fusion apps, metric scaling and causal/final trajectory files.",
         "https://arxiv.org/abs/2510.04612",
         "https://github.com/ethz-mrl/OKVIS2-X",
-        "https://github.com/ethz-mrl/OKVIS2-X/commit/a246c7addc87840ed5e95e82e2d737b94e810711"
+        "https://github.com/ethz-mrl/OKVIS2-X/commit/a246c7addc87840ed5e95e82e2d737b94e810711",
+        "https://github.com/ethz-mrl/OKVIS2-X/commit/f5eede2a728919511108caf7b0abe14ee1720af1"
       ],
       "notes": [
         "November11 official commit a246c7addc87840ed5e95e82e2d737b94e810711 fixes camera/distortion parameter-vector checks from cols() to size() in equidistant, radial-tangential and pinhole-camera code. This is a calibration-parameter handling fix, not a new camera/ERP mode or demonstrated accuracy improvement.",
+        "December5 official commitf5eede2a728919511108caf7b0abe14ee1720af1 applies accelerometer scale vector s_a with cwiseProduct before ROS2 realtimePredict/realtimePredictAndPublish. ThreadedSlam already applies its own scale; raw measurements still enter addImuMeasurement. This corrects real-time prediction units for sensors reporting g (e.g. Livox s_a=9.80665), not a new camera/ERP mode or independently benchmarked ATE gain.",
         "Configured calibrated fusion does not mean arbitrary mono depth can be substituted. ERP loader/model unverified.",
         "Official source and dataset-specific configurations available"
       ],
@@ -12611,7 +13076,7 @@ window.ATLAS_DATA = {
       "imu": true,
       "loopClosure": true,
       "nativePanoramic": false,
-      "sourceChecked": "2026-11-23",
+      "sourceChecked": "2026-12-07",
       "publiclyVerified": true,
       "verificationLevel": "Official paper/repository/documentation read; no local reproduction",
       "codeEntry": "Unknown",
@@ -22987,11 +23452,11 @@ window.ATLAS_DATA = {
   ],
   "stats": {
     "depth": 42,
-    "slam": 41,
+    "slam": 43,
     "datasets": 44,
     "panoramicDepth": 29,
-    "panoramicSLAM": 18,
-    "paperFigures": 83,
+    "panoramicSLAM": 19,
+    "paperFigures": 85,
     "datasetFigures": 44
   }
 };

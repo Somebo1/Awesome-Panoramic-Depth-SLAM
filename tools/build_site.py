@@ -7,7 +7,7 @@ import shutil
 from urllib.parse import urlparse
 
 ROOT=Path(__file__).resolve().parents[1]
-UPDATED='2026-11-30'
+UPDATED='2026-12-07'
 REPO_URL='https://github.com/Somebo1/Awesome-Panoramic-Depth-SLAM'
 
 # Explicit reviewed labels: substring search is not a test of camera support.
@@ -54,7 +54,7 @@ SCALE_OVERRIDES['aprilvins2026']='metric'
 SCALE_OVERRIDES['omnivloc2026']='metric'
 CODE_OVERRIDES={'p2uslam2026':'none','panogsslam2026':'none','panoslam2025':'none',
                 'panoair2026':'none','lfvislam2023':'partial','dreamcube':'partial'}
-CODE_OVERRIDES['aprilvins2026']='none'
+CODE_OVERRIDES['aprilvins2026']='partial'
 CODE_OVERRIDES['omnipoint2026']='unverified'
 CODE_OVERRIDES.update(omniray2026='none',omnivloc2026='none')
 SLAM_DEPTH={'dbafusion2024':'inverse','droidslam2021':'inverse','goslam2023':'inverse',
@@ -77,6 +77,9 @@ NO_DENSE_DEPTH.add('sqrtvins3602026')
 SCALE_OVERRIDES['goldslam2026']='metric'
 CODE_OVERRIDES['goldslam2026']='none'
 SLAM_DEPTH['goldslam2026']='range'
+SCALE_OVERRIDES.update(lop3r2026='relative',stipple2026='metric')
+CODE_OVERRIDES.update(lop3r2026='none',stipple2026='none')
+SLAM_DEPTH.update(lop3r2026='points',stipple2026='unknown')
 DEPTH_METRIC_STATUS={k:('metric_learned' if v[2]=='metric' else 'scale_invariant' if v[2]=='relative' else
                       'mixed_checkpoints' if v[2]=='mixed' else 'unknown') for k,v in DEPTH.items()}
 DEPTH_METRIC_STATUS.update(unifuse='dataset_scale_only',panoformer='dataset_scale_only')
@@ -89,6 +92,7 @@ ALIASES={'depth_anything_v2':['DAv2','DA2 perspective'],'depth_anything_3':['DA3
          'video_depth_anything':['VideoDA','VDA']}
 
 ALIASES.update(eg3602026=['EG360','APPD','SCFF'],s2dfvo2026=['S2D-FVO','S²D-FVO','SBA-guided depth'],cosphereslam2026=['CoSphere','CoSphere-SLAM'],defdvo2026=['DEFDVO','Deformable Deep Visual Odometry'],sqrtvins3602026=['sqrtVINS 360','sqrtVINS Hilti2026','dual-fisheye Hilti'])
+ALIASES.update(lop3r2026=['LoP3R','Long Sequence Panoramic Reconstruction','panoramic pose graph'],stipple2026=['Stipple','Real-Time Incremental Gaussian Splatting with Visual-Inertial Tracking'])
 ALIASES['goldslam2026']=['GOLD-SLAM','GOLD SLAM','DAEP','PBU']
 ALIASES['lingbot_depth2026']=['LingBot-Depth','LingBot Depth','MDM','Masked Depth Modeling','LingBot-Depth v0.5']
 ALIASES.update(pvdepth2026=['PVDepth','PSNI','CRTM'],openvio2026=['OpenVIO','Open VIO'])
@@ -320,8 +324,8 @@ def build():
     for e in records:
         evidence=[v if isinstance(v,str) else v.get('url','') for v in e['evidence']]
         sources.append(f"## {e['name']} ({e['year']})\n\n{e['title']}\n\n"+'\n'.join('- '+v for v in evidence if v)+'\n')
-    (ROOT/'references/sources.md').write_text('# Official-source index\n\nLiterature search cutoff '+UPDATED+'. Incremental method and dataset checks: 2026-11-30; earlier per-record review dates remain distinct. Per-record dates and ledgers describe review scope; no local reproduction is claimed.\n\n'+'\n'.join(sources),encoding='utf-8',newline='\n')
-    camera_lines=['# Camera taxonomy / 相机分类\n\nIncremental classification additions checked 2026-11-30; earlier per-ID review dates are preserved. Main categories describe supported input projections, not internal patches or outputs. Wide FoV and physical multi-camera rigs are independent attributes. A full ERP input can have internal cubemap processing; PAL annular images are not full ERP. Direct means no external cross-projection adapter. A rendered or stitched dataset derivative is labeled separately.\n\nPinhole 指针孔透视输入；Wide-FOV 不作为独立投影分类。名称、广角和内部切片均不能替代输入接口证据。保留既有 perspective enum 与旧链接，新 pinhole 链接为别名。\n']
+    (ROOT/'references/sources.md').write_text('# Official-source index\n\nLiterature search cutoff '+UPDATED+'. Incremental method and dataset checks: 2026-12-07; earlier per-record review dates remain distinct. Per-record dates and ledgers describe review scope; no local reproduction is claimed.\n\n'+'\n'.join(sources),encoding='utf-8',newline='\n')
+    camera_lines=['# Camera taxonomy / 相机分类\n\nIncremental classification additions checked 2026-12-07; earlier per-ID review dates are preserved. Main categories describe supported input projections, not internal patches or outputs. Wide FoV and physical multi-camera rigs are independent attributes. A full ERP input can have internal cubemap processing; PAL annular images are not full ERP. Direct means no external cross-projection adapter. A rendered or stitched dataset derivative is labeled separately.\n\nPinhole 指针孔透视输入；Wide-FOV 不作为独立投影分类。名称、广角和内部切片均不能替代输入接口证据。保留既有 perspective enum 与旧链接，新 pinhole 链接为别名。\n']
     for record in records:
         camera_lines.append('## '+record['name']+'\n\n'+', '.join(record['cameras'])+'\n')
         for support in record['cameraSupport']:

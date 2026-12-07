@@ -522,7 +522,7 @@
   {
     "weights_url": "https://github.com/ethz-mrl/OKVIS2-X#how-do-i-get-set-up",
     "pose_output": "Yes: estimated 6DoF trajectory; wrist/TCP additionally needs extrinsics",
-    "accessed": "2026-11-23",
+    "accessed": "2026-12-07",
     "native_panoramic": false,
     "native_erp": false,
     "panoramic_representation": "Not native ERP",
@@ -562,12 +562,14 @@
       "https://arxiv.org/abs/2510.04612",
       "https://github.com/ethz-mrl/OKVIS2-X",
       "https://github.com/ethz-mrl/OKVIS2-X",
-      "https://github.com/ethz-mrl/OKVIS2-X/commit/a246c7addc87840ed5e95e82e2d737b94e810711"
+      "https://github.com/ethz-mrl/OKVIS2-X/commit/a246c7addc87840ed5e95e82e2d737b94e810711",
+      "https://github.com/ethz-mrl/OKVIS2-X/commit/f5eede2a728919511108caf7b0abe14ee1720af1"
     ],
     "engineering_notes": [
-      "November11 official commit a246c7addc87840ed5e95e82e2d737b94e810711 fixes camera/distortion parameter-vector checks from cols() to size() in equidistant, radial-tangential and pinhole-camera code. This is a calibration-parameter handling fix, not a new camera/ERP mode or demonstrated accuracy improvement."
+      "November11 official commit a246c7addc87840ed5e95e82e2d737b94e810711 fixes camera/distortion parameter-vector checks from cols() to size() in equidistant, radial-tangential and pinhole-camera code. This is a calibration-parameter handling fix, not a new camera/ERP mode or demonstrated accuracy improvement.",
+      "December5 official commitf5eede2a728919511108caf7b0abe14ee1720af1 applies accelerometer scale vector s_a with cwiseProduct before ROS2 realtimePredict/realtimePredictAndPublish. ThreadedSlam already applies its own scale; raw measurements still enter addImuMeasurement. This corrects real-time prediction units for sensors reporting g (e.g. Livox s_a=9.80665), not a new camera/ERP mode or independently benchmarked ATE gain."
     ],
-    "url_verification": "2026-11-23: November11 patch contents reviewed; no new camera support inferred and no local build run."
+    "url_verification": "2026-12-07: exact ROS2 Subscriber.cpp patch inspected; no local estimator build/run."
   },
   {
     "weights_url": "Not applicable: no learned weights required",
@@ -1394,45 +1396,82 @@
     "venue": "arXiv preprint 2610.09857v1, 7 October 2026; submitted to IEEE, acceptance not established",
     "paper_url": "https://arxiv.org/abs/2610.09857",
     "project_url": "https://mild-web.github.io/",
-    "code_url": "Unknown: algorithm release promised after acceptance; public project-page source is not an AprilVINS implementation release",
+    "code_url": "https://github.com/Zjj587/MILD-AprilVINS",
     "weights_url": "Not applicable: no learned weights required for the described estimator",
-    "license": "Unknown: estimator and dataset release terms not yet verified; public paper and website do not establish a software license",
-    "input": "Calibrated fisheye images and synchronized IMU; known AprilTag IDs and physical sizes; camera-body and TCP extrinsics. Sequence-local tag poses are estimated, without a pre-surveyed tag map.",
-    "output": "Visual-inertial body poses, velocity and IMU biases; guarded TCP trajectory after calibrated frame conversion; sequence-local fiducial geometry",
+    "license": {
+      "code": "GPL-3.0 AprilVINS and modified ROS1 VINS-Fisheye; MIT capture/x5 tools and calibration; BSD-2-Clause bundled AprilTag. External Insta360 CameraSDK has separate vendor approval/terms. Dataset distribution terms are separate.",
+      "weights": "No learned weights required for the described tag/VIO estimators; vendor SDK is not a model checkpoint."
+    },
+    "input": {
+      "frames": "Paper: calibrated fisheye and IMU with known tag IDs/sizes. Public X5 routes accept dual1920x1920 fisheyes and IMU; fixed tag geometry is initialized from the current recording, without GT.",
+      "projection": "Released native unstitched dual fisheye, not ERP. Tag PnP uses an internal virtual pinhole plane; this is not an external pinhole estimator interface.",
+      "intrinsics": "Released POLYFISHEYE lens profiles; tagCustom48h12 detection border0.108m (full printed pattern0.180m is different). Known physical size supplies metric geometry.",
+      "resolution": "X5 reference profile splits unstitched3840x1920 into2x1920x1920, nominal30Hz images/500Hz IMU; delivered rates/gaps require checking. Reference profile is not every MILD recording.",
+      "extrinsics": "Known body_T_cam transforms and per-device calibration. Export is IMU/body origin; TCP requires calibrated T_body_tcp and explicit frame multiplication.",
+      "imu": "Required. Published processing converts raw sensor values to rad/s and m/s2.",
+      "gravity": "Offline joint estimator optimizes gravity/biases; paper VIO route has its own initialization/observability conditions.",
+      "synchronization": "Relative SDK camera clock, t_imu=t_image+td. Shared released td=-0.00886767s is a pipeline setting, not proof of identical independently calibrated lens delays."
+    },
+    "output": {
+      "primary": "Paper body/TCP estimates are conditional on calibrated frame conversion. Public offline runner exports T_anchor_tag_body plus optimized tag map; ROS1 exports body odometry in local world or anchor-map coordinates. TCP is not the default export.",
+      "point_map": "Sparse features/tags, not dense depth or dense point-map prediction.",
+      "normal": "No normal prediction.",
+      "confidence": "Convergence/observation gates are not calibrated per-pixel uncertainty or an independent accuracy certificate.",
+      "camera_parameters": "Current public routes estimate body state and tag geometry from input images/IMU; spatial camera/TCP calibration is supplied."
+    },
     "depth_convention": "Sparse geometric feature/tag constraints; no dense range or camera-axis Z-depth prediction",
     "scale": "Metric constraints from calibrated IMU and known physical tag sizes; requires calibration, synchronization and suitable observations. Reported TCP error uses SE(3) alignment without scale fitting.",
-    "pose_output": "Yes: guarded visual-inertial body and TCP trajectory; an exported sample requires an accepted joint solution",
+    "pose_output": "Yes: estimated IMU/body trajectory. Public offline export maps body into the refined anchor-tag frame; TCP requires T_anchor_tcp=T_anchor_body*T_body_tcp. Not an independent ground-truth trajectory.",
     "slam_family": "fiducial-assisted fisheye VIO",
     "camera_support": [
-      "fisheye"
+      "fisheye",
+      "multi-camera"
     ],
     "imu_required": true,
     "loop_closure": "Unknown: no global loop-closure module established by this paper",
     "metric_status": "metric with calibrated IMU, known tag sizes and valid geometry; SE(3)-aligned evaluation",
     "hardware_notes": "VINS-Fisheye fixed-lag sliding window and fiducial front end; official installable runtime and local timing not verified",
-    "runtime": "Unknown: no comparable local measurement or verified full estimator release",
+    "runtime": "Default Python route optimizes the complete recording offline; output node spacing<=0.1s is sampling, not10FPS processing. ROS1 guide defaults to0.25x replay and every-second-frame CPU profile; neither is measured end-to-end throughput. No local build, SDK use, device recording or estimator run.",
     "limitations": "Close-range marker-assisted teaching; no established native ERP or global loop closure. TCP reference comes from robot kinematics/encoders, not independent motion capture. Millimeter SE(3)-aligned error is conditional on the tested AprilTag4 recordings and sequence-specific profiles; not an absolute precision guarantee.",
-    "official_release_status": "Paper and public project available; code, datasets and evaluation manifests promised after acceptance, not released as verified artifacts",
-    "summary_zh": "将鱼眼 VIO 与序列局部 AprilTag 几何结合，分别控制位姿先验接纳和联合状态导出，面向 UMI 近距离示教定位；代码与 MILD 数据待录用后发布。",
+    "official_release_status": "Public X5 capture/calibration, offline tag-IMU optimizer and modified ROS1 VINS-Fisheye source verified at464ed079588890385e6a0ff6f0ff3fd610f90b52. Partial paper/reproduction scope: default optimizer and documented tag-assisted ROS replay are offline; frozen paper configurations, complete MILD sensor/GT and evaluation manifests unverified.",
+    "summary_zh": "标记辅助鱼眼视觉惯性定位；已公开X5标定／采集、离线tag-IMU和ROS1后端源码。公开默认导出为IMU机体位姿，需另转TCP；离线流程不等于论文因果配置已复现，完整MILD基准仍待核实。",
     "native_panoramic": false,
     "native_erp": false,
     "panoramic_representation": "Raw calibrated fisheye observations and unit-sphere tag bearings; full ERP input is not established",
-    "evidence": "Paper IV defines ray residuals, local tag layout and guarded output; V uses SE(3) without scale fitting. Official project footer confirms release after acceptance; public website backend is a pilot/template, not verified estimator source. No local estimator reproduction.",
-    "evidence_level": "Official paper and public project reviewed; method figure visually inspected; estimator and data not locally reproduced",
-    "accessed": "2026-10-19",
+    "evidence": "Original paper plus actual public Python pipeline, ROS1 estimator source and calibration/replay documentation reviewed. Release routes are distinguished from the paper method; no build, inference or accuracy reproduction.",
+    "evidence_level": "L2_original_paper_actual_public_estimator_components_and_calibration_review_no_local_run",
+    "accessed": "2026-12-07",
     "source_urls": [
       "https://arxiv.org/abs/2610.09857",
       "https://arxiv.org/html/2610.09857v1",
       "https://arxiv.org/pdf/2610.09857",
       "https://mild-web.github.io/",
-      "https://github.com/mild-web/mild-web.github.io"
+      "https://github.com/Zjj587/MILD-AprilVINS",
+      "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/README.md",
+      "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/aprilvins/README.md",
+      "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/aprilvins/pipeline.py",
+      "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/ros1/README.md",
+      "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/ros1/src/vins_estimator/src/estimator/estimator.cpp",
+      "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/capture/x5/calibration/x5_1920/README.md",
+      "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/LICENSE"
     ],
     "engineering_notes": [
-      "The paired MILD benchmark is announced; its dataset download, license and manifests remain pending acceptance.",
-      "The public X5 upload pilot requires an access key and processes offline; it is not evidence of an open-source estimator release."
+      "Public release now includes actual Python joint-estimator/pipeline, modified VINS-Fisheye source and X5 calibration/capture tools, not only a website. Source tree316 entries and pinned December1 commit were inspected; no local estimator run.",
+      "Default python -m aprilvins is whole-recording tag-IMU optimization: no natural-feature VIO frontend, fixed-lag window or marginalization prior. ROS1 separately includes those backend components.",
+      "Documented tag-assisted ROS replay uses a fixed tag map and visual initialization estimated from the complete recording, not GT or the final offline trajectory. It is an offline integration route, not a reproduced causal paper configuration.",
+      "Offline trajectory.tum is T_anchor_tag_body with relative device seconds and meter translations; TCP=T_anchor_body*T_body_tcp must be supplied explicitly. Sample spacing<=0.1s, coverage and convergence are not accuracy/throughput measurements.",
+      "Pipeline keeps the last converged stage, fails if the first stage does not converge, and writes input/source provenance. Variables named reference/baseline are current-recording visual initialization, not independent reference truth.",
+      "X5 reference calibration and measured two-hour IMU noise are public. Shared td differs from the two independently fitted single-camera offsets; ROS CPU profile IMU weights are100x measured noise and are separate estimator settings.",
+      "Known tag detection border0.108m differs from full0.180m print pattern. Body/TCP extrinsics, clock alignment and independent executed TCP reference remain necessary for the paper SE(3)-aligned error claim.",
+      "Complete86-recording MILD benchmark, simulation numeric release, robot-reference manifests, frozen evaluation configuration and dataset license remain unverified. Public calibration/software does not release independent depth/trajectory GT."
     ],
-    "code_entry": "Unknown",
-    "environment": "VINS-Fisheye sliding window plus AprilTag front end; installable implementation and dependency versions not released as verified artifacts"
+    "code_entry": "python -m aprilvins; aprilvins/pipeline.py; aprilvins/joint_estimator.py; ros1/prepare_run.py; ros1/src/vins_estimator/src/estimator/estimator.cpp; ros1/export_tum.py; capture/x5/prepare_input.py",
+    "environment": "Offline processing:Linux,Python3.8-3.11,CMake>=3.16 and bundled C AprilTag. Optional ROS1 backend:Ubuntu20.04/Noetic,C++14,Eigen3,OpenCV4,Ceres1.14. Capture only additionally needs external CameraSDK2.1.1.1 Linux x86_64; saved-package processing does not. Not installed/run locally.",
+    "url_verification": "2026-12-07: actual public Python/ROS source and calibration docs read; software scope, frames, timing, license and missing benchmark provenance checked.",
+    "geometry_output": [
+      "camera_poses",
+      "tag_map"
+    ]
   },
   {
     "id": "omnivloc2026",
@@ -2191,5 +2230,199 @@
     "evidence_level": "L2_original_v2_paper_project_repository_tree_and_dataset_card_review_no_local_estimator_run",
     "reproduction_status": "Original v2 paper and actual public files reviewed; complete source page and final Figure2 crop/thumbnail visually inspected. No estimator training/inference reproduced.",
     "url_verification": "2026-11-30: v2 paper, repository tree, project, sensor card and calibration/sequence metadata checked."
+  },
+  {
+    "id": "lop3r2026",
+    "short_name": "LoP3R",
+    "title": "LoP3R: Long Sequence Panoramic 3D Reconstruction",
+    "authors": [
+      "Mungyeom Kim",
+      "Jahyeok Koo",
+      "Jongmin Lee",
+      "Honggyu An",
+      "Minkyeong Jeon",
+      "Jaeyeong Kim",
+      "Wonjun Seong",
+      "Hyeongbok Kim",
+      "Seungryong Kim"
+    ],
+    "institutions": [
+      "KAIST AI",
+      "AIWORKX"
+    ],
+    "year": 2026,
+    "venue": "arXiv2612.04356v1; submitted2026-12-02; no verified formal venue",
+    "paper_url": "https://arxiv.org/abs/2612.04356v1",
+    "project_url": "https://cvlab-kaist.github.io/LoP3R/",
+    "code_url": "https://github.com/cvlab-kaist/LoP3R",
+    "weights_url": null,
+    "category": [
+      "ERP",
+      "long-sequence",
+      "relative-scale",
+      "pose-graph",
+      "loop-closure",
+      "training-free"
+    ],
+    "slam_family": "training-free long-sequence panoramic reconstruction with pose-graph optimization",
+    "camera_support": [
+      "panoramic_erp",
+      "fisheye",
+      "pinhole",
+      "multi-camera"
+    ],
+    "native_panoramic": true,
+    "native_erp": true,
+    "imu_required": false,
+    "loop_closure": true,
+    "input": {
+      "frames": "A long ordered ERP RGB sequence; short overlapping windows are reconstructed with frozen geometry transformers. No measured depth, IMU or deployment poses.",
+      "projection": "Main external input is full ERP, internally projected into six co-centered perspective views. AppendixC.7 additionally evaluates two-fisheye KITTI-360 through perspective extraction and a six-perspective-camera NAVER rig with calibrated rotations.",
+      "intrinsics": "ERP spherical grid and known virtual rotations/intrinsics. Six-camera NAVER requires calibrated rotations; raw-fisheye extraction needs matching calibration. This is not calibration-free arbitrary-lens inference.",
+      "resolution": "Six90-degree horizontal views at60-degree yaw intervals; backbone resolutions688x384(VGGT-Omega),504x280(DA3),518x294(pi3). Chunks contain10 timesteps/60 images with5-timestep overlap. Polar ceiling/floor regions are excluded.",
+      "extrinsics": "Virtual views share one center and fixed rotations. Additional real rigs use calibrated camera rotations; paper does not establish a general baseline-aware rig model or metric scale from that baseline.",
+      "imu": "No",
+      "gravity": "No measured gravity input documented.",
+      "synchronization": "Main single-camera ERP sequence is ordered. NAVER appendix uses synchronized physical cameras; loop chunks use observations around both revisits and global refinement."
+    },
+    "output": {
+      "primary": "Estimated camera-to-world panorama poses, scale-aligned per-view depth and reconstructed point clouds, with loops and global SE(3) pose-graph refinement; one global similarity gauge remains.",
+      "point_map": "Depth predictions from the chosen frozen backbone are backprojected using optimized poses; no newly trained universal point-map or depth head.",
+      "normal": "No separate normal-output head documented.",
+      "confidence": "Backbone confidence selects scale-estimation pixels; not a calibrated physical error bound.",
+      "camera_parameters": "Poses are estimated; virtual camera geometry and real-rig rotations are supplied."
+    },
+    "geometry_output": [
+      "camera_poses",
+      "point_cloud",
+      "per_view_depth"
+    ],
+    "depth_convention": "Backbones predict perspective-view depths used in ratios and backprojection. The paper does not establish one released full-ERP range/Z export convention across all backbones; verify each adapter. Point clouds retain arbitrary global scale, and polar regions are excluded.",
+    "scale": "Relative reconstruction: overlapping predicted-depth ratios align chunk scales but do not observe absolute metric scale. Trajectory evaluation uses Sim(3) alignment; metre-valued ATE is not an unaligned metric guarantee.",
+    "metric_status": "scale_invariant",
+    "pose_output": "Yes: estimated camera-to-world panoramic trajectory, up to one global similarity; per-panorama graph nodes maintain shared-center/fixed-rotation structure.",
+    "innovation": "One pose-graph node per panorama preserves shared camera centers/fixed virtual rotations while per-view relative predictions form local edges; robust depth-ratio scale alignment and adaptive panoramic loop matching refine long sequences.",
+    "summary_zh": "将每张ERP绑定为一个全景位姿节点，以逐视图相对运动、重叠深度比例和全景回环优化长序列；内部透视切片共享光心，仍有全局尺度歧义且排除极区，实现待发布。",
+    "runtime": "AppendixC.6/Table13 reports complete reconstruction, loop, scale-alignment and global-optimization time on selected sequences. These offline sequence costs are not online frame latency or demonstrated end-to-end real-time SLAM. No local timing/accuracy reproduction.",
+    "engineering_notes": [
+      "Full ERP is the main external input, even though the frozen backbone sees perspective crops. The six co-centered virtual views create no stereo baseline.",
+      "AppendixC.7 separately evaluates six perspective views extracted from two KITTI-360 fisheyes and a synchronized six-perspective-camera NAVER rig. The multi-camera attribute refers to these physical inputs, not virtual ERP faces. No general noncentral/baseline-aware metric model is inferred.",
+      "Predicted-depth ratios place chunks in a common arbitrary scale; SE(3) graph optimization and Sim(3)-aligned evaluation do not make inference metric.",
+      "Ceiling/floor polar regions are explicitly excluded. Full ERP input therefore does not imply a valid dense depth prediction for every spherical pixel.",
+      "Uses frozen pi3,VGGT-Omega or DA3 checkpoints plus Grounded-SAM2 human masks. Training-free does not mean weight-free or one common checkpoint/license.",
+      "Global graph optimization and loop chunks require revisits/windows; runtime tables are complete-sequence costs, not demonstrated causal real-time tracking. Hilti pose references remain estimated; downstream paper GT terminology does not change dataset provenance.",
+      "Current repository tree76771ecfa936d58eb6cc8db50cbdcb196cab4867 has three README/asset entries. Inference/evaluation scripts and interactive demo are explicitly unchecked future work. No estimator source/license verified."
+    ],
+    "license": {
+      "code": "No released LoP3R estimator license verified; public README/assets are not inference code.",
+      "weights": "No newly trained LoP3R checkpoint; third-party pi3,VGGT-Omega,DA3 and segmentation weights retain their own terms."
+    },
+    "environment": "Paper uses frozen geometry transformers, ERP projection, robust scale estimation and Levenberg-Marquardt SE(3) graph optimization. No installable inference/evaluation environment verified; no local run.",
+    "code_entry": "No estimator entry released; README checklist promises inference/evaluation code.",
+    "official_release_status": "Paper/project public; actual inference/evaluation source and Hugging Face demo coming soon as checked2026-12-07.",
+    "evidence": [
+      "https://arxiv.org/abs/2612.04356v1",
+      "https://arxiv.org/html/2612.04356v1",
+      "https://cvlab-kaist.github.io/LoP3R/",
+      "https://github.com/cvlab-kaist/LoP3R/tree/76771ecfa936d58eb6cc8db50cbdcb196cab4867"
+    ],
+    "accessed": "2026-12-07",
+    "schema_version": "1.1",
+    "evidence_level": "L2_original_paper_and_visible_release_review_no_local_estimator_run",
+    "reproduction_status": "Original full paper and current release sources reviewed; original Figure2 full page and final crop/thumbnail individually visually inspected. No estimator training/inference reproduced.",
+    "url_verification": "2026-12-07: original paper, external inputs, gauge, evaluation and currently visible release state checked."
+  },
+  {
+    "id": "stipple2026",
+    "short_name": "Stipple",
+    "title": "Stipple: Real-Time Photometric 3DGS with Visual-Inertial SLAM",
+    "authors": [
+      "Kilian Northoff",
+      "Mateo de Mayo",
+      "Daniel Cremers"
+    ],
+    "institutions": [
+      "Technical University of Munich",
+      "Munich Center for Machine Learning"
+    ],
+    "year": 2026,
+    "venue": "arXiv2608.00931v2; original2026-08-02, revised2026-12-03; no verified archival proceedings for this revision",
+    "paper_url": "https://arxiv.org/abs/2608.00931v2",
+    "project_url": null,
+    "code_url": null,
+    "weights_url": null,
+    "category": [
+      "fisheye",
+      "stereo",
+      "IMU",
+      "Gaussian-mapping",
+      "online-photometric-calibration",
+      "loop-closure"
+    ],
+    "slam_family": "tracker-driven visual-inertial Gaussian mapping with raw-camera photometric calibration",
+    "camera_support": [
+      "fisheye",
+      "pinhole",
+      "multi-camera"
+    ],
+    "native_panoramic": false,
+    "native_erp": false,
+    "imu_required": true,
+    "loop_closure": true,
+    "input": {
+      "frames": "A calibrated physical stereo/multi-camera tracking rig (2-N cameras) and synchronized IMU. Dense stereo predictions are computed for selected anchor frames, not supplied measured RGB-D input.",
+      "projection": "Raw KB4 fisheye and RT8 radial-tangential camera models; paper evaluates EuRoC and fisheye tracking rigs. No complete ERP or stitched spherical input is established.",
+      "intrinsics": "Known per-camera projection/distortion and image geometry. Vignette and per-image exposure are optimized, not a calibration-free camera model.",
+      "resolution": "Uses dataset-native sensor grids. Batch bursts train over0.25/0.5/0.75 image scales and idle refinement uses full resolution; no single released universal input shape verified.",
+      "extrinsics": "Known rigid camera-camera baseline and camera-IMU transforms required for stereo depth and VI-SLAM.",
+      "imu": "Required by the VIO tracker and motion-blur estimation.",
+      "gravity": "Constrained through the visual-inertial tracker, subject to observability/initialization.",
+      "synchronization": "Requires calibrated multi-camera/IMU timing. Tracker and Gaussian mapping run asynchronously; new keyframes can wait seconds before map insertion."
+    },
+    "output": {
+      "primary": "Estimated rig/camera trajectory, loop-corrected keyframe pose updates and an incremental Gaussian map with rendered appearance/depth. Mapping does not feed dense geometry back into the CPU tracker.",
+      "point_map": "Gaussian primitive means/scales encode the scene; meshes/point clouds used in evaluation are derived products, not an independent prediction head.",
+      "normal": "No independent normal-output head; anisotropy regularization is not a normal predictor.",
+      "confidence": "Tracker covisibility, blur rejection and seeding probabilities guide mapping, not calibrated per-pixel depth uncertainty.",
+      "camera_parameters": "Tracker estimates poses; trainer optimizes per-image brightness and per-camera vignette. Spatial sensor calibration is supplied."
+    },
+    "geometry_output": [
+      "camera_poses",
+      "gaussian_map",
+      "rendered_depth"
+    ],
+    "depth_convention": "Fast-FoundationStereo predicts dense stereo depth for seeding and an inverse-depth/disparity loss against expected rendered depth. The reviewed paper does not establish a released unified Euclidean-range versus optical-axis-Z export convention for raw KB4/RT8 rendered depth; do not infer it from fisheye geometry or loss names.",
+    "scale": "Metric constraints come from known stereo baseline and visual-inertial tracking. Reported evaluation aligns training poses/maps by Sim(3), and mesh evaluation also uses ICP; these aligned scores do not independently verify unaligned absolute-scale accuracy.",
+    "metric_status": "metric_stereo_inertial",
+    "pose_output": "Yes: visual-inertial estimated rig/camera trajectory and loop/PGBA keyframe corrections; exact public pose-file frame/export format not verified.",
+    "innovation": "Uses tracker keyframes, landmark covisibility and online loop/PGBA corrections to schedule Gaussian updates; stereo-seeded bursts, fixed Gaussian budget and online raw-fisheye vignette/exposure optimization preserve a streamable map.",
+    "summary_zh": "由视觉惯性跟踪的关键帧、共视和回环驱动增量高斯建图，结合双目深度初始化与原始鱼眼曝光／暗角优化；输入为标定实物多相机与IMU，不是ERP深度模型，建图存在秒级滞后。",
+    "runtime": "Authors use Ryzen9 9950X and RTX5060Ti16GB, five runs. Causal evaluation exports at recording end without extra optimization. Figure5 profiles mean VIO latency5.7ms but capture-to-map keyframe latency3.95s (waiting1.70s+batch2.25s); this is not millisecond end-to-end dense mapping. No local reproduction.",
+    "engineering_notes": [
+      "Backfill prompted by the December3 v2 revision of an August2 preprint, not a newly first-published December method. Earlier title: Real-Time Incremental Gaussian Splatting with Visual-Inertial Tracking. Do not duplicate the same arXiv identity.",
+      "Raw KB4 and RT8 camera models are explicit; EuRoC perspective and fisheye-rig evaluations support the two input categories. Physical stereo/multi-camera is not a virtual ERP cubemap; no external full-ERP interface verified.",
+      "RootSLAM-style VIO/mapper supplies keyframes, covisibility, loop closure and online pose-graph BA. Gaussians follow anchor pose corrections; dense mapping is not fed back into the CPU tracker.",
+      "Fast-FoundationStereo supplies predicted anchor depth. Baseline/IMU constrain metric scale, but Sim(3)-aligned rendering/ATE and ICP-aligned mesh comparisons are not independent unaligned metrology.",
+      "Real-time protocol paces frames at capture time and exports when recording ends, while keyframes enter the map about4seconds after capture. Optional additional60second refinement is a separate condition.",
+      "Paper reports5.7ms VIO versus3.95s keyframe-to-map latency in the profiled aggregate. These different boundaries must not be combined into an end-to-end frame rate.",
+      "Brush trainer is GPU-vendor agnostic, but this does not independently verify the complete learned-stereo pipeline on every non-CUDA GPU. Third-party backends and weights retain their own requirements.",
+      "No current official Stipple estimator implementation/checkpoint/license verified. A search-indexed repository endpoint returned404; old snippets contain a mismatched arXiv link and are not used to assert current release or merge another paper identity."
+    ],
+    "license": {
+      "code": "Stipple implementation license unverified; named open-source dependencies do not establish a license/release for this full system.",
+      "weights": "No Stipple-trained checkpoint verified. Fast-FoundationStereo or other stereo backends require their own checkpoints and terms."
+    },
+    "environment": "Paper uses CPU visual-inertial tracking/online PGBA, Brush-based Gaussian training and Fast-FoundationStereo; measured configuration Ryzen9 9950X/RTX5060Ti16GB. Full installable project environment not verified; no run.",
+    "code_entry": "No verified released Stipple estimator entry; paper method/dependency identities only.",
+    "official_release_status": "Original v2 manuscript public; no verified current Stipple estimator source or checkpoint as checked2026-12-07.",
+    "evidence": [
+      "https://arxiv.org/abs/2608.00931v2",
+      "https://arxiv.org/html/2608.00931v2"
+    ],
+    "accessed": "2026-12-07",
+    "schema_version": "1.1",
+    "evidence_level": "L2_original_paper_and_visible_release_review_no_local_estimator_run",
+    "reproduction_status": "Original full paper and current release sources reviewed; original Figure2 full page and final crop/thumbnail individually visually inspected. No estimator training/inference reproduced.",
+    "url_verification": "2026-12-07: original paper, external inputs, gauge, evaluation and currently visible release state checked."
   }
 ]

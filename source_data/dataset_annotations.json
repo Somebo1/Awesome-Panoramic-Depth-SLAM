@@ -1011,15 +1011,16 @@
         "rendered"
       ],
       "note": {
-        "en": "Real TCP references from logged robot kinematics and simulation states are announced; dataset and manifests remain pending release, so availability is unconfirmed.",
-        "zh": "已声明由机器人运动学日志生成真实 TCP 参考及仿真状态，但数据与清单仍待发布，可获取性尚未确认。"
+        "en": "Robot-kinematic TCP and simulated references remain announced/unconfirmed as benchmark archives. New public processing exports estimated body poses, not independent GT or automatic TCP.",
+        "zh": "机器人运动学TCP及仿真参考的基准文件仍待核实；新公开处理流程导出估计机体位姿，不是独立GT或自动TCP。"
       }
     },
     "evidence": [
       "https://mild-web.github.io/",
-      "https://arxiv.org/abs/2610.09857"
+      "https://arxiv.org/abs/2610.09857",
+      "https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/README.md"
     ],
-    "checked": "2026-10-20"
+    "checked": "2026-12-07"
   },
   "ds_rpg_fov": {
     "depth": {
@@ -1190,13 +1191,13 @@
   },
   "ds_egodepth_bench": {
     "depth": {
-      "status": "unknown",
+      "status": "reference",
       "provenance": [
         "estimated"
       ],
       "note": {
-        "en": "Paper/SDK describes camera2 metric Z from learned active-IR stereo with consistency filtering (authors call it GT). Full numeric host returned401, so downloadable depth/mask coverage remains unconfirmed; source is estimated reference, not independent dense measured truth.",
-        "zh": "论文／SDK描述由学习式主动IR双目与一致性筛选生成相机2米制Z（作者称GT）；完整数值入口401，深度／掩码可获取覆盖待核实；来源是估计参考，不是独立稠密实测真值。"
+        "en": "Released camera2 metric optical-axis Z comes from learned active-IR stereo with consistency/visibility filtering. Public arrays/masks verified on12 training anchors; only camera2 and valid support, not every spherical pixel or independent dense measured truth. Full-corpus checksums not executed.",
+        "zh": "已发布相机2米制光轴Z来自学习式主动IR双目及一致性／可见性筛选；已核验12训练锚点数组／掩码。仅相机2有效支持，不是球面全像素或独立稠密实测真值，未做全量校验。"
       }
     },
     "trajectory": {
@@ -1210,8 +1211,10 @@
     "evidence": [
       "https://arxiv.org/abs/2611.30734v1",
       "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md",
-      "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench"
+      "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench",
+      "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/release_manifest.json",
+      "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/downloads/starter_manifest.json"
     ],
-    "checked": "2026-11-30"
+    "checked": "2026-12-07"
   }
 }

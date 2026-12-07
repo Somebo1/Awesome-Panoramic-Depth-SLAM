@@ -1,6 +1,6 @@
 # Camera taxonomy / 相机分类
 
-Incremental classification additions checked 2026-11-30; earlier per-ID review dates are preserved. Main categories describe supported input projections, not internal patches or outputs. Wide FoV and physical multi-camera rigs are independent attributes. A full ERP input can have internal cubemap processing; PAL annular images are not full ERP. Direct means no external cross-projection adapter. A rendered or stitched dataset derivative is labeled separately.
+Incremental classification additions checked 2026-12-07; earlier per-ID review dates are preserved. Main categories describe supported input projections, not internal patches or outputs. Wide FoV and physical multi-camera rigs are independent attributes. A full ERP input can have internal cubemap processing; PAL annular images are not full ERP. Direct means no external cross-projection adapter. A rendered or stitched dataset derivative is labeled separately.
 
 Pinhole 指针孔透视输入；Wide-FOV 不作为独立投影分类。名称、广角和内部切片均不能替代输入接口证据。保留既有 perspective enum 与旧链接，新 pinhole 链接为别名。
 
@@ -522,14 +522,16 @@ Review scope: carried_forward_from_existing_source_review
 
 ## AprilVINS
 
-fisheye
+fisheye, multi
 
-- fisheye / direct: Fisheye observations are documented; camera-specific calibration and valid image domains still apply. 文档明确包含鱼眼观测，仍需使用对应标定与有效成像区域。
+- fisheye / direct: Published X5 routes take two calibrated native fisheyes and IMU. Whole-recording/offline tag-assisted replay differs from the paper causal mapping; no complete ERP or external pinhole entry. 公开X5入口为两路标定原始鱼眼与IMU；整段离线／tag辅助回放区别于论文因果建图，无完整ERP或外部针孔入口。
   - https://arxiv.org/abs/2610.09857
   - https://arxiv.org/html/2610.09857v1
   - https://arxiv.org/pdf/2610.09857
+  - https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/README.md
+  - https://github.com/Zjj587/MILD-AprilVINS/blob/464ed079588890385e6a0ff6f0ff3fd610f90b52/ros1/README.md
 
-Review scope: carried_forward_from_existing_source_review
+Review scope: actual_public_X5_dual_fisheye_input_routes_partial_paper_scope_2026-12-07
 
 ## CoSphere-SLAM
 
@@ -566,11 +568,12 @@ Review scope: released_ERP_source_and_frame_conventions_review_2026-11-30
 
 fisheye, wide, multi
 
-- fisheye / direct: Paper/SDK documents six native double-sphere fisheye views and physical baselines; full numeric acquisition unconfirmed. Wide diagonal FoV does not imply ERP. 论文／SDK明确六路具有物理基线的原始双球鱼眼；完整数值获取未确认，宽对角视场不等于ERP。
+- fisheye / direct: Six native double-sphere fisheye RGB views and physical rig transforms are in the public release;12 numeric training anchors/calibration inspected. Wide diagonal FoV does not imply ERP. 公开发布含六路原始双球鱼眼RGB和实物rig变换；已检查12数值训练锚点及标定，宽对角视场不等于ERP。
   - https://arxiv.org/abs/2611.30734v1
   - https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md
+  - https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/metadata/calibrations.json
 
-Review scope: focused_primary_source_review_2026-11-30
+Review scope: actual_public_inventory_calibration_and12_numeric_samples_review_2026-12-07
 
 ## GOLD-SLAM
 
@@ -620,15 +623,30 @@ panoramic
 
 Review scope: focused_primary_source_recheck_2026-11-02
 
+## LoP3R
+
+panoramic, fisheye, perspective, wide, multi
+
+- panoramic / direct: Main complete ERP entry; perspective crops are internal, with polar depth excluded. 主要入口为完整ERP，透视切片在内部生成，深度排除极区。
+  - https://arxiv.org/abs/2612.04356v1
+  - https://cvlab-kaist.github.io/LoP3R/
+- fisheye / reprojected: AppendixC.7 evaluates two KITTI-360 fisheyes through six perspective views; no standalone raw-fisheye backbone or released loader verified. 附录C.7将KITTI-360双鱼眼提为六透视图评测，未核实独立原始鱼眼骨干或已发布加载器。
+  - https://arxiv.org/abs/2612.04356v1
+- perspective / direct: AppendixC.7 explicitly evaluates a synchronized six-perspective-camera NAVER rig with calibrated rotations. 附录C.7明确评测需标定旋转的同步NAVER六透视相机rig。
+  - https://arxiv.org/abs/2612.04356v1
+
+Review scope: focused_primary_paper_and_visible_release_review_2026-12-07
+
 ## MILD / MILD-Sim
 
 fisheye, wide, multi
 
-- fisheye / direct: Real X5 and simulated fisheye routes are described, but the dataset release is announced for acceptance; no raw ERP release is established. 描述真实X5和仿真鱼眼路线，但数据仍计划录用后发布；未确立原始ERP发布。
+- fisheye / direct: X5 calibration/software is released, but complete real/sim benchmark image archives remain unconfirmed. Fisheye benchmark availability is still announced, not an ERP release. X5标定／软件已发布，但完整真实／仿真基准图像包仍未核实；鱼眼基准可获取性仍为已宣布，不是ERP发布。
   - https://mild-web.github.io/
   - https://arxiv.org/abs/2610.09857
+  - https://github.com/Zjj587/MILD-AprilVINS
 
-Review scope: carried_forward_from_existing_source_review
+Review scope: public_calibration_and_tools_without_verified_benchmark_image_release_2026-12-07
 
 ## ODGS-SLAM
 
@@ -791,6 +809,17 @@ panoramic, perspective
   - https://arxiv.org/html/2611.17318v1
 
 Review scope: focused_primary_source_review_2026-11-23
+
+## Stipple
+
+fisheye, perspective, wide, multi
+
+- fisheye / direct: Paper explicitly trains on raw KB4 fisheye tracking views; known lens/rig calibration required, no ERP inference claimed. 论文明确在原始KB4鱼眼跟踪图上训练建图，需镜头／rig标定，不推断ERP入口。
+  - https://arxiv.org/abs/2608.00931v2
+- perspective / direct: RT8 radial-tangential model and raw EuRoC perspective-camera evaluation are explicit; this is a calibrated physical stereo input. 明确RT8模型及原始EuRoC透视评测，属于已标定实物双目输入。
+  - https://arxiv.org/abs/2608.00931v2
+
+Review scope: focused_primary_paper_and_visible_release_review_2026-12-07
 
 ## SynPano
 

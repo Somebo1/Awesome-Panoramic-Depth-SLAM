@@ -703,16 +703,20 @@
       "en": "UMI teaching localization"
     },
     "reason": {
-      "zh": "论文已介绍，完整数据、代码及评测清单仍待录用后发布。",
-      "en": "Announced benchmark; complete data, code and evaluation manifests await acceptance."
+      "en": "Public X5 calibration and estimator components are useful, but full benchmark sensor/reference archives, evaluation manifests and dataset terms remain unconfirmed; keep pending after mature available benchmarks.",
+      "zh": "X5标定和估计器组件已公开，但完整基准传感器／参考、评测清单和数据条款仍未核实，继续作为待核实资源排在成熟可获取基准之后。"
     },
     "evidence": [
       {
         "url": "https://mild-web.github.io/",
         "title": "Official dataset protocol and release documentation"
+      },
+      {
+        "url": "https://github.com/Zjj587/MILD-AprilVINS",
+        "title": "Scope of current software/calibration release"
       }
     ],
-    "checked": "2026-10-20"
+    "checked": "2026-12-07"
   },
   "ds_panoair": {
     "tier": "pending",
@@ -849,15 +853,15 @@
     "checked": "2026-11-30"
   },
   "ds_egodepth_bench": {
-    "tier": "pending",
-    "rank": 5,
+    "tier": "specialized",
+    "rank": 14,
     "scope": {
       "en": "Native fisheye metric depth and coverage in dynamic egocentric manipulation",
       "zh": "动态第一视角操作的原始鱼眼公制深度与覆盖"
     },
     "reason": {
-      "en": "New specialized resource with public SDK and genuine reference previews; complete numeric access unconfirmed after401. Keep learned-stereo provenance and target coverage explicit, after mature benchmarks.",
-      "zh": "新专项资源公开SDK和真实参考预览，但401后完整数值获取未确认；明确学习式双目来源与目标覆盖，排在成熟基准之后。"
+      "en": "Public numeric release and12 training anchors now verified, so it moves from pending to specialized. Learned-stereo reference provenance and camera2 coverage remain; it follows mature common benchmarks, not a citation/download/performance rank.",
+      "zh": "已核实公开数值发布与12训练锚点，由待核实转专项资源；保留学习式双目来源和相机2覆盖，排在成熟常用基准后，不是引用／下载／性能排名。"
     },
     "evidence": [
       {
@@ -871,8 +875,16 @@
       {
         "url": "https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md",
         "title": "Official SDK geometry, split and acquisition contract"
+      },
+      {
+        "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/README.md",
+        "title": "Verified public release and reference contract"
+      },
+      {
+        "url": "https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/downloads/starter_manifest.json",
+        "title": "Actual sample verification source"
       }
     ],
-    "checked": "2026-11-30"
+    "checked": "2026-12-07"
   }
 }

@@ -406,17 +406,32 @@ Public20-sequence sensor resource, but no released GT/evaluator and unverified d
 - https://huggingface.co/datasets/InSAI-Lab/WHOLE
 - https://huggingface.co/datasets/InSAI-Lab/WHOLE/blob/main/calibration/README.md
 
+### EgoDepth-Bench
+
+动态第一视角操作的原始鱼眼公制深度与覆盖 / Native fisheye metric depth and coverage in dynamic egocentric manipulation
+
+已核实公开数值发布与12训练锚点，由待核实转专项资源；保留学习式双目来源和相机2覆盖，排在成熟常用基准后，不是引用／下载／性能排名。
+
+Public numeric release and12 training anchors now verified, so it moves from pending to specialized. Learned-stereo reference provenance and camera2 coverage remain; it follows mature common benchmarks, not a citation/download/performance rank.
+
+- https://arxiv.org/abs/2611.30734v1
+- https://egodepth-bench.github.io/
+- https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md
+- https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/README.md
+- https://huggingface.co/datasets/genrobot2025/EgoDepth-Bench/blob/71f67b86653d6c2923ba331f771ac365667f2095/downloads/starter_manifest.json
+
 ## 待发布或待核实 / Awaiting release or verification
 
 ### MILD / MILD-Sim
 
 UMI 示教定位 / UMI teaching localization
 
-论文已介绍，完整数据、代码及评测清单仍待录用后发布。
+X5标定和估计器组件已公开，但完整基准传感器／参考、评测清单和数据条款仍未核实，继续作为待核实资源排在成熟可获取基准之后。
 
-Announced benchmark; complete data, code and evaluation manifests await acceptance.
+Public X5 calibration and estimator components are useful, but full benchmark sensor/reference archives, evaluation manifests and dataset terms remain unconfirmed; keep pending after mature available benchmarks.
 
 - https://mild-web.github.io/
+- https://github.com/Zjj587/MILD-AprilVINS
 
 ### PanoAir
 
@@ -449,15 +464,3 @@ A new scene-based multimodal resource with explicit ERP/pinhole geometry, but no
 
 - https://arxiv.org/abs/2611.17318v1
 - https://ranolabs.com/Blog/spatial-foundry
-
-### EgoDepth-Bench
-
-动态第一视角操作的原始鱼眼公制深度与覆盖 / Native fisheye metric depth and coverage in dynamic egocentric manipulation
-
-新专项资源公开SDK和真实参考预览，但401后完整数值获取未确认；明确学习式双目来源与目标覆盖，排在成熟基准之后。
-
-New specialized resource with public SDK and genuine reference previews; complete numeric access unconfirmed after401. Keep learned-stereo provenance and target coverage explicit, after mature benchmarks.
-
-- https://arxiv.org/abs/2611.30734v1
-- https://egodepth-bench.github.io/
-- https://github.com/Chris004869/EgoDepth-Bench/blob/main/docs/DATA.md
